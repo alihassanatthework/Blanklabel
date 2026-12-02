@@ -3,15 +3,18 @@
 import dynamic from "next/dynamic";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ChevronDown, Heart, Menu, Search, ShoppingCart, User } from "lucide-react";
+import { ChevronDown, GitCompareArrows, Heart, Menu, Search, ShoppingCart } from "lucide-react";
 import * as m from "motion/react-m";
 import { useReducedMotion } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 import { NAV_LINKS } from "@/lib/nav";
+import { useAuth } from "@/lib/store/auth";
 import { useCart } from "@/lib/store/cart";
+import { useCompare } from "@/lib/store/compare";
 import { useHydrated, useUi } from "@/lib/store/ui";
 import { useWishlist } from "@/lib/store/wishlist";
 import { cn } from "@/lib/utils";
+import { AccountMenu } from "./AccountMenu";
 import { Logo } from "./Logo";
 import { PrinterMenuPanel, ShopMenuPanel } from "./MegaMenu";
 
@@ -34,6 +37,8 @@ export function Header() {
   const cartCount = useCart((s) => s.lines.reduce((n, l) => n + l.qty, 0));
   const cartVersion = useCart((s) => s.version);
   const wishCount = useWishlist((s) => s.ids.length);
+  const compareCount = useCompare((s) => s.ids.length);
+  const refreshAuth = useAuth((s) => s.refresh);
   const { setCartOpen, setSearchOpen, setNavOpen, searchOpen, navOpen } = useUi();
 
   // Mount lazily on first open, then keep mounted so close animations can run.
@@ -53,10 +58,11 @@ export function Header() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  // Close menus on navigation.
+  // Close menus on navigation; re-check who is signed in (covers login/logout on other pages).
   useEffect(() => {
     setOpen(null);
-  }, [pathname]);
+    void refreshAuth();
+  }, [pathname, refreshAuth]);
 
   // Cmd/Ctrl+K opens search.
   useEffect(() => {
@@ -198,9 +204,13 @@ export function Header() {
             <IconButton label="Search (Ctrl+K)" onClick={() => setSearchOpen(true)}>
               <Search aria-hidden className="size-5" strokeWidth={1.75} />
             </IconButton>
-            <IconLink href="/account" label="My account" className="hidden sm:flex">
-              <User aria-hidden className="size-5" strokeWidth={1.75} />
-            </IconLink>
+            <AccountMenu className="hidden sm:block" iconCls={iconCls} />
+            {hydrated && compareCount > 0 && (
+              <IconLink href="/compare" label={`Compare (${compareCount} items)`} className="hidden sm:flex">
+                <GitCompareArrows aria-hidden className="size-5" strokeWidth={1.75} />
+                <CountBadge n={compareCount} tone="navy" />
+              </IconLink>
+            )}
             <IconLink href="/wishlist" label={`Wishlist (${hydrated ? wishCount : 0} items)`} className="hidden sm:flex">
               <Heart aria-hidden className="size-5" strokeWidth={1.75} />
               {hydrated && wishCount > 0 && <CountBadge n={wishCount} tone="navy" />}

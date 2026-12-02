@@ -1,15 +1,18 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
-import { Heart, Phone, Printer, User } from "lucide-react";
+import { usePathname, useRouter } from "next/navigation";
+import { GitCompareArrows, Heart, LayoutDashboard, LogIn, LogOut, Phone, Printer, User, UserPlus } from "lucide-react";
 import { useEffect, useRef } from "react";
+import { isStaff, useAuth } from "@/lib/store/auth";
+import { useCart } from "@/lib/store/cart";
+import { useCompare } from "@/lib/store/compare";
 import { Accordion } from "@/components/ui/Accordion";
 import { CategoryIcon } from "@/components/ui/icons";
 import { Sheet } from "@/components/ui/Sheet";
 import { categoryHref } from "@/lib/data/categories";
 import { NAV_LINKS, PRINTER_MENU } from "@/lib/nav";
-import { useUi } from "@/lib/store/ui";
+import { useHydrated, useUi } from "@/lib/store/ui";
 import { useCatalog } from "./CatalogProvider";
 
 /** < lg: right slide-in drawer (85% width): category accordion, links, phone and account. */
@@ -17,6 +20,17 @@ export function MobileNav() {
   const { navOpen, setNavOpen } = useUi();
   const { categories, site } = useCatalog();
   const pathname = usePathname();
+  const router = useRouter();
+  const { user, signOut } = useAuth();
+  const hydrated = useHydrated();
+  const compareCount = useCompare((s) => s.ids.length);
+  const doSignOut = async () => {
+    setNavOpen(false);
+    await signOut();
+    useCart.getState().clear();
+    router.push("/");
+    router.refresh();
+  };
   const first = useRef(pathname);
   useEffect(() => {
     if (pathname !== first.current) setNavOpen(false);
@@ -94,14 +108,45 @@ export function MobileNav() {
             <Phone aria-hidden className="size-4 text-navy-700" />
             {site.phone}
           </a>
-          <Link href="/account" className={linkCls}>
-            <User aria-hidden className="size-4 text-navy-700" />
-            My account
-          </Link>
+          {user ? (
+            <>
+              <Link href="/account" className={linkCls}>
+                <User aria-hidden className="size-4 text-navy-700" />
+                My account ({user.name})
+              </Link>
+              {isStaff(user) && (
+                <Link href="/admin" className={linkCls}>
+                  <LayoutDashboard aria-hidden className="size-4 text-navy-700" />
+                  Admin dashboard
+                </Link>
+              )}
+            </>
+          ) : (
+            <>
+              <Link href="/login" className={linkCls}>
+                <LogIn aria-hidden className="size-4 text-navy-700" />
+                Sign in
+              </Link>
+              <Link href="/register" className={linkCls}>
+                <UserPlus aria-hidden className="size-4 text-navy-700" />
+                Create account
+              </Link>
+            </>
+          )}
           <Link href="/wishlist" className={linkCls}>
             <Heart aria-hidden className="size-4 text-navy-700" />
             Wishlist
           </Link>
+          <Link href="/compare" className={linkCls}>
+            <GitCompareArrows aria-hidden className="size-4 text-navy-700" />
+            Compare{hydrated && compareCount > 0 ? ` (${compareCount})` : ""}
+          </Link>
+          {user && (
+            <button type="button" onClick={doSignOut} className={`${linkCls} w-full text-left`}>
+              <LogOut aria-hidden className="size-4 text-navy-700" />
+              Sign out
+            </button>
+          )}
         </div>
       </div>
     </Sheet>
