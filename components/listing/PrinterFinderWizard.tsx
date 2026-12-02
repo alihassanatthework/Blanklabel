@@ -8,7 +8,8 @@ import { toast } from "@/lib/toast";
 import { ProductCard } from "@/components/product/ProductCard";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
-import { getProducts } from "@/lib/data";
+import { useCatalog } from "@/components/layout/CatalogProvider";
+import { queryProducts } from "@/lib/data/client";
 import { MATERIAL_LABEL, USE_LABEL, sizeKey } from "@/lib/filters";
 import { useAccountExtras } from "@/lib/store/account";
 import { cn } from "@/lib/utils";
@@ -30,15 +31,18 @@ export function PrinterFinderWizard({ printers }: { printers: Printer[] }) {
   const [use, setUse] = useState<Use | "unsure" | null>(null);
   const [results, setResults] = useState<Product[]>([]);
   const savePrinter = useAccountExtras((s) => s.savePrinter);
+  const { products } = useCatalog();
 
   useEffect(() => {
     if (step !== 3 || !brand) return;
-    getProducts({
-      printer: [brand.id as PrinterId],
-      model: model ?? undefined,
-      use: use && use !== "unsure" ? use : undefined,
-    }).then((r) => setResults(r.items));
-  }, [step, brand, model, use]);
+    setResults(
+      queryProducts(products, {
+        printer: [brand.id as PrinterId],
+        model: model ?? undefined,
+        use: use && use !== "unsure" ? use : undefined,
+      }).items,
+    );
+  }, [step, brand, model, use, products]);
 
   const printerName = brand ? `${brand.name}${model && model !== "Any model" ? ` ${model}` : ""}` : "";
   const progress = ((step + (step === 3 ? 0 : 0)) / 3) * 100;

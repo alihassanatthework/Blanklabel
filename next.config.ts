@@ -1,14 +1,47 @@
 import type { NextConfig } from "next";
 
+const isProd = process.env.NODE_ENV === "production";
+const noindex = process.env.SITE_ENV !== "production" || process.env.DEMO_NOINDEX === "true";
+
+// Stripe-hosted fields need these origins. 'unsafe-inline' is required by Next.js inline bootstrap scripts without a nonce setup.
+const csp = [
+  "default-src 'self'",
+  `script-src 'self' 'unsafe-inline'${isProd ? "" : " 'unsafe-eval'"} https://js.stripe.com https://challenges.cloudflare.com`,
+  "style-src 'self' 'unsafe-inline'",
+  "img-src 'self' data: blob: https://*.stripe.com",
+  "font-src 'self' data:",
+  "connect-src 'self' https://api.stripe.com https://challenges.cloudflare.com",
+  "frame-src https://js.stripe.com https://hooks.stripe.com https://challenges.cloudflare.com",
+  "object-src 'none'",
+  "base-uri 'self'",
+  "form-action 'self'",
+  "frame-ancestors 'none'",
+  ...(isProd ? ["upgrade-insecure-requests"] : []),
+].join("; ");
+
 const nextConfig: NextConfig = {
+  // Embedded dev database (used only when DATABASE_URL is unset) must not be bundled.
+  serverExternalPackages: ["@electric-sql/pglite", "pg"],
+  poweredByHeader: false,
   async redirects() {
-    // Legacy WordPress / WooCommerce URLs (future migration)
+    // Fixed legacy WordPress / WooCommerce patterns. Per-URL redirects live in the database (/admin/redirects).
     return [{ source: "/shop/category/:path*", destination: "/shop/:path*", permanent: true }];
   },
   async headers() {
-    // Demo deployment is a preview: keep it out of search indexes (DEMO_NOINDEX=false to disable).
-    if (process.env.DEMO_NOINDEX === "false") return [];
-    return [{ source: "/:path*", headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }] }];
+    const security = [
+      { key: "Content-Security-Policy", value: csp },
+      { key: "X-Content-Type-Options", value: "nosniff" },
+      { key: "X-Frame-Options", value: "DENY" },
+      { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+      { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=(), payment=(self \"https://js.stripe.com\")" },
+      ...(isProd ? [{ key: "Strict-Transport-Security", value: "max-age=63072000; includeSubDomains; preload" }] : []),
+      ...(noindex ? [{ key: "X-Robots-Tag", value: "noindex, nofollow" }] : []),
+    ];
+    return [
+      { source: "/:path*", headers: security },
+      // Private pages are never indexed, even at launch.
+      { source: "/(admin|account|checkout|cart|login|register|api)/:path*", headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }] },
+    ];
   },
 };
 

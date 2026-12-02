@@ -4,12 +4,13 @@ import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { LayoutGrid, List, SlidersHorizontal } from "lucide-react";
 import * as m from "motion/react-m";
 import { AnimatePresence } from "motion/react";
-import { Suspense, useEffect, useMemo, useState } from "react";
+import { Suspense, useMemo, useState } from "react";
 import { ProductCard } from "@/components/product/ProductCard";
 import { Button } from "@/components/ui/Button";
 import { SelectControl } from "@/components/ui/Input";
 import { Sheet } from "@/components/ui/Sheet";
-import { getProducts } from "@/lib/data";
+import { useCatalog } from "@/components/layout/CatalogProvider";
+import { queryProducts } from "@/lib/data/client";
 import { SORT_OPTIONS, activeFilterCount, filterFromParams, filterToParams } from "@/lib/filters";
 import { cn } from "@/lib/utils";
 import type { Facet, Product, ProductFilter, SortKey } from "@/types";
@@ -41,15 +42,8 @@ function UrlListing({ categoryId, initial }: { categoryId?: string; initial: Res
   const key = sp.toString();
   const filter = useMemo(() => filterFromParams(new URLSearchParams(key)), [key]);
   const page = Math.max(1, Number(new URLSearchParams(key).get("page")) || 1);
-  const [result, setResult] = useState<Result>(initial);
-
-  useEffect(() => {
-    let alive = true;
-    getProducts({ ...filter, category: categoryId }).then((r) => alive && setResult(r));
-    return () => {
-      alive = false;
-    };
-  }, [filter, categoryId]);
+  const { products } = useCatalog();
+  const result = useMemo<Result>(() => queryProducts(products, { ...filter, category: categoryId }), [products, filter, categoryId]);
 
   const update = (f: ProductFilter, nextPage?: number) => {
     const params = filterToParams(f, { page: nextPage && nextPage > 1 ? String(nextPage) : undefined });

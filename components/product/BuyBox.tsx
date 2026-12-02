@@ -45,6 +45,20 @@ function BuyBoxInner({ product: p, site, initialQty }: { product: Product; site:
   const hydrated = useHydrated();
   const saved = useWishlist((s) => s.ids.includes(p.id));
   const comparing = useCompare((s) => s.ids.includes(p.id));
+  // Live availability from the server (stock changes constantly, so it is never baked into the static page).
+  const [avail, setAvail] = useState<number | null>(null);
+  useEffect(() => {
+    let alive = true;
+    fetch(`/api/stock?ids=${p.id}`, { cache: "no-store" })
+      .then((r) => r.json())
+      .then((d) => alive && setAvail(typeof d[p.id] === "number" ? d[p.id] : null))
+      .catch(() => {});
+    return () => {
+      alive = false;
+    };
+  }, [p.id]);
+  const inCart = useCart((s) => s.lines.find((l) => l.productId === p.id)?.qty ?? 0);
+  const tooMany = avail !== null && qty + inCart > avail;
 
   const addToCart = (from: HTMLElement | null) => {
     add(p.id, qty);
@@ -84,7 +98,7 @@ function BuyBoxInner({ product: p, site, initialQty }: { product: Product; site:
 
       <div className="mt-6 flex flex-wrap items-center gap-3">
         <Stepper value={qty} onChange={setQty} label={`Number of ${p.unitName}s`} />
-        <Button ref={btnRef} onClick={(e) => addToCart(e.currentTarget)} className="min-w-[180px] flex-1 overflow-hidden" aria-live="polite">
+        <Button ref={btnRef} onClick={(e) => addToCart(e.currentTarget)} disabled={tooMany} className="min-w-[180px] flex-1 overflow-hidden" aria-live="polite">
           <AnimatePresence mode="wait" initial={false}>
             {added ? (
               <m.span key="ok" className="flex items-center gap-2" initial={{ opacity: 0, scale: 0.6 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.2 }}>
@@ -120,6 +134,18 @@ function BuyBoxInner({ product: p, site, initialQty }: { product: Product; site:
         </button>
       </div>
 
+      {avail !== null && (
+        <p role="status" className={cn("mt-3 text-sm font-medium", avail === 0 ? "text-danger" : avail <= 25 || tooMany ? "text-action-600" : "text-teal-600")}>
+          {avail === 0
+            ? "Sold out"
+            : tooMany
+              ? `Only ${avail} available${inCart ? ` (${inCart} already in your cart)` : ""} - lower the quantity`
+              : avail <= 25
+                ? `Only ${avail} left in stock`
+                : "In stock - ships from Charlotte, NC"}
+        </p>
+      )}
+
       <ul className="mt-6 space-y-2.5 rounded-[12px] bg-bg p-4 text-sm">
         <li className="flex items-center gap-2.5 font-medium text-navy-900">
           <Truck aria-hidden className="size-4 text-teal-600" />
@@ -150,7 +176,7 @@ function BuyBoxInner({ product: p, site, initialQty }: { product: Product; site:
               {qty} × {p.unitName} · <span className="font-bold text-navy-900">{money(lineTotal(p, qty))}</span>
             </p>
           </div>
-          <Button size="sm" onClick={(e) => addToCart(e.currentTarget)}>
+          <Button size="sm" disabled={tooMany} onClick={(e) => addToCart(e.currentTarget)}>
             {added ? <Check aria-hidden className="size-4" strokeWidth={3} /> : <ShoppingCart aria-hidden className="size-4" />}
             {added ? "Added" : "Add to cart"}
           </Button>

@@ -7,7 +7,8 @@ import { Suspense, useEffect, useState } from "react";
 import { ProductCard } from "@/components/product/ProductCard";
 import { Button } from "@/components/ui/Button";
 import { CategoryIcon } from "@/components/ui/icons";
-import { searchCatalog } from "@/lib/data";
+import { useCatalog } from "@/components/layout/CatalogProvider";
+import { searchProducts } from "@/lib/data/client";
 import type { SearchResult } from "@/types";
 import { EmptyState } from "./EmptyState";
 
@@ -25,6 +26,7 @@ function Inner() {
   const q = sp.get("q") ?? "";
   const [input, setInput] = useState(q);
   const [results, setResults] = useState<SearchResult[] | null>(null);
+  const { products: catalog } = useCatalog();
 
   useEffect(() => {
     setInput(q);
@@ -32,8 +34,8 @@ function Inner() {
       setResults([]);
       return;
     }
-    searchCatalog(q).then(setResults);
-  }, [q]);
+    searchProducts(catalog, q).then(setResults);
+  }, [q, catalog]);
 
   const products = results?.filter((r) => r.type === "product") ?? [];
   const cats = results?.filter((r) => r.type === "category") ?? [];

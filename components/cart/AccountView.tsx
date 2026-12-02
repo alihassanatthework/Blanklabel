@@ -1,36 +1,84 @@
 "use client";
 
 import Link from "next/link";
-import { CalendarClock, MapPin, Package, Printer as PrinterIcon, RefreshCw, ShoppingCart, Trash2 } from "lucide-react";
+import { Printer as PrinterIcon, RefreshCw, ShoppingCart, Trash2 } from "lucide-react";
+import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { toast } from "@/lib/toast";
 import { useCatalog } from "@/components/layout/CatalogProvider";
 import { ProductVisual, visualProps } from "@/components/product/ProductVisual";
-import { Badge } from "@/components/ui/Badge";
 import { Button, ButtonLink } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
-import { DemoBanner } from "@/components/ui/misc";
 import { Tabs } from "@/components/ui/Tabs";
-import { getDemoAccount } from "@/lib/data/actions";
 import { useAccountExtras } from "@/lib/store/account";
 import { useCart } from "@/lib/store/cart";
 import { useUi } from "@/lib/store/ui";
 import { cn, money } from "@/lib/utils";
-import type { Account, Order } from "@/types";
+import type { Order } from "@/types";
+
+interface AccountData {
+  name: string;
+  firstName: string;
+  email: string;
+  company: string;
+  emailVerified: boolean;
+  savedPrinters: string[];
+  orders: Order[];
+}
+
+const STATUS_LABEL: Record<string, string> = {
+  paid: "Paid",
+  processing: "Processing",
+  shipped: "Shipped",
+  delivered: "Delivered",
+  refunded: "Refunded",
+  needs_review: "Under review",
+};
 
 const fmt = (iso: string) => new Date(iso).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
 
 export function AccountView() {
-  const [account, setAccount] = useState<Account | null>(null);
+  const router = useRouter();
+  const [account, setAccount] = useState<AccountData | null>(null);
   const { byId } = useCatalog();
   const addMany = useCart((s) => s.addMany);
   const add = useCart((s) => s.add);
   const setCartOpen = useUi((s) => s.setCartOpen);
-  const { savedPrinters, removePrinter, replenishWeeks, setReplenish } = useAccountExtras();
+  const { savedPrinters, removePrinter } = useAccountExtras();
 
   useEffect(() => {
-    getDemoAccount().then(setAccount);
-  }, []);
+    let alive = true;
+    fetch("/api/account", { cache: "no-store" }).then(async (res) => {
+      if (!alive) return;
+      if (res.status === 401) return router.replace("/login?next=/account");
+      const d = await res.json();
+      setAccount({
+        name: d.user.name,
+        firstName: (d.user.name as string).split(" ")[0] || "there",
+        email: d.user.email,
+        company: d.user.company ?? "",
+        emailVerified: d.user.emailVerified,
+        savedPrinters: d.user.savedPrinters ?? [],
+        orders: d.orders.map((o: { orderNumber: string; date: string; status: string; totalCents: number; lines: Order["lines"] }) => ({
+          orderNumber: o.orderNumber,
+          date: o.date,
+          status: STATUS_LABEL[o.status] ?? o.status,
+          lines: o.lines,
+          total: o.totalCents / 100,
+        })),
+      });
+    });
+    return () => {
+      alive = false;
+    };
+  }, [router]);
+
+  const signOut = async () => {
+    await fetch("/api/auth/logout", { method: "POST" });
+    useCart.getState().clear();
+    router.push("/");
+    router.refresh();
+  };
 
   if (!account) return <div className="mt-8 h-96 animate-pulse rounded-[16px] bg-white" aria-hidden />;
 
@@ -65,7 +113,17 @@ export function AccountView() {
 
   return (
     <div className="mt-6">
-      <DemoBanner message={`Demo account - Welcome back, ${account.firstName} (${account.persona}).`} />
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <p className="text-lg text-ink-600">Welcome back, {account.firstName}.</p>
+        <Button variant="secondary" size="sm" onClick={signOut}>
+          Sign out
+        </Button>
+      </div>
+      {!account.emailVerified && (
+        <p role="status" className="mt-4 rounded-[10px] bg-action-500/10 p-3 text-sm text-navy-900">
+          Please confirm your email address - we sent you a link when you signed up.
+        </p>
+      )}
       <Tabs
         className="mt-6"
         label="Account sections"
@@ -103,12 +161,16 @@ export function AccountView() {
                       <dd className="font-medium">{account.name}</dd>
                     </div>
                     <div>
+                      <dt className="text-sm text-ink-600">Email</dt>
+                      <dd className="font-medium">{account.email}</dd>
+                    </div>
+                    <div>
                       <dt className="text-sm text-ink-600">Company</dt>
-                      <dd className="font-medium">{account.company}</dd>
+                      <dd className="font-medium">{account.company || "-"}</dd>
                     </div>
                     <div>
                       <dt className="text-sm text-ink-600">Saved printer</dt>
-                      <dd className="font-medium">{printers.join(", ")}</dd>
+                      <dd className="font-medium">{printers.length ? printers.join(", ") : "None saved yet"}</dd>
                     </div>
                     <div>
                       <dt className="text-sm text-ink-600">Orders</dt>
@@ -133,7 +195,7 @@ export function AccountView() {
                         <span
                           className={cn(
                             "mt-1 inline-block rounded-full px-2 py-0.5 text-xs font-semibold",
-                            o.status === "Delivered" ? "bg-teal-600/10 text-teal-600" : "bg-navy-50 text-navy-700",
+                            o.status === "Delivered" || o.status === "Shipped" ? "bg-teal-600/10 text-teal-600" : "bg-navy-50 text-navy-700",
                           )}
                         >
                           {o.status}
@@ -218,69 +280,6 @@ export function AccountView() {
                   Add a printer
                 </ButtonLink>
               </div>
-            ),
-          },
-          {
-            id: "addresses",
-            label: "Addresses",
-            content: (
-              <ul className="grid gap-4 sm:grid-cols-2">
-                {account.addresses.map((a) => (
-                  <li key={a.id}>
-                    <Card className="flex gap-3 p-5">
-                      <MapPin aria-hidden className="mt-0.5 size-5 shrink-0 text-navy-700" />
-                      <div>
-                        <p className="text-sm font-semibold text-ink-600">{a.label}</p>
-                        <p className="mt-1 font-medium">{a.name}</p>
-                        <p className="text-ink-600">
-                          {a.line1}
-                          <br />
-                          {a.city}, {a.state} {a.zip}
-                        </p>
-                      </div>
-                    </Card>
-                  </li>
-                ))}
-              </ul>
-            ),
-          },
-          {
-            id: "replenish",
-            label: "Auto-replenish",
-            content: (
-              <Card className="max-w-2xl p-6">
-                <div className="flex flex-wrap items-center gap-3">
-                  <CalendarClock aria-hidden className="size-6 text-navy-700" />
-                  <h2 className="text-h4">Auto-replenish</h2>
-                  <Badge variant="demo">Coming after approval</Badge>
-                </div>
-                <p className="mt-3 text-ink-600">
-                  Never run out of labels. Choose how often to resend your usual order - you can pause or skip any delivery.
-                </p>
-                <fieldset className="mt-5">
-                  <legend className="mb-2 text-sm font-medium">Resend {last?.orderNumber} every</legend>
-                  <div className="flex flex-wrap gap-2">
-                    {([4, 6, 8] as const).map((w) => (
-                      <button
-                        key={w}
-                        type="button"
-                        aria-pressed={replenishWeeks === w}
-                        onClick={() => setReplenish(replenishWeeks === w ? null : w)}
-                        className={cn(
-                          "h-11 rounded-[10px] border-[1.5px] px-5 font-semibold",
-                          replenishWeeks === w ? "border-navy-700 bg-navy-50 text-navy-900" : "border-line text-ink-600 hover:border-navy-700/40",
-                        )}
-                      >
-                        {w} weeks
-                      </button>
-                    ))}
-                  </div>
-                </fieldset>
-                <p className="mt-4 flex items-center gap-2 text-sm text-ink-600">
-                  <Package aria-hidden className="size-4" />
-                  {replenishWeeks ? `Preview: next delivery in ${replenishWeeks} weeks. No order will be placed in this demo.` : "No schedule set."}
-                </p>
-              </Card>
             ),
           },
         ]}

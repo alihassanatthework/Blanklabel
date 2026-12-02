@@ -1,65 +1,98 @@
 "use client";
 
 import { zodResolver } from "@hookform/resolvers/zod";
+import { Elements, PaymentElement, useElements, useStripe } from "@stripe/react-stripe-js";
+import { loadStripe, type Stripe } from "@stripe/stripe-js";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { Check, CreditCard, Loader2, Lock, Pencil, ShoppingCart, Smartphone, Wallet } from "lucide-react";
+import { AlertTriangle, Check, Loader2, Lock, Pencil, ShoppingCart } from "lucide-react";
 import * as m from "motion/react-m";
 import { AnimatePresence } from "motion/react";
-import { useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useForm, type FieldPath } from "react-hook-form";
-import { z } from "zod";
 import { FreeShippingNote, OrderSummaryRows, useCartTotals } from "@/components/cart/CartParts";
-import { useCatalog } from "@/components/layout/CatalogProvider";
 import { ProductVisual, visualProps } from "@/components/product/ProductVisual";
 import { Button, ButtonLink } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import { Input } from "@/components/ui/Input";
-import { DemoBanner } from "@/components/ui/misc";
-import { placeOrder } from "@/lib/data/actions";
-import { lineTotal } from "@/lib/pricing";
-import { checkoutSchema } from "@/lib/schemas";
-import { useCart } from "@/lib/store/cart";
+import { checkoutSchema, type CheckoutFormValues } from "@/lib/schemas";
+import { useCatalog } from "@/components/layout/CatalogProvider";
 import { useHydrated } from "@/lib/store/ui";
 import { cn, money } from "@/lib/utils";
 
-// Card fields are required only when paying by card (no real payment is taken).
-const schema = checkoutSchema.superRefine((v, ctx) => {
-  if (v.payment !== "card") return;
-  if (!v.cardName?.trim()) ctx.addIssue({ code: "custom", path: ["cardName"], message: "Name on card is required" });
-  if (!/^\d{12,19}$/.test((v.cardNumber ?? "").replace(/\s/g, "")))
-    ctx.addIssue({ code: "custom", path: ["cardNumber"], message: "Enter a valid card number" });
-  if (!/^(0[1-9]|1[0-2])\s?\/\s?\d{2}$/.test(v.cardExpiry ?? "")) ctx.addIssue({ code: "custom", path: ["cardExpiry"], message: "Use MM/YY" });
-  if (!/^\d{3,4}$/.test(v.cardCvc ?? "")) ctx.addIssue({ code: "custom", path: ["cardCvc"], message: "3 or 4 digits" });
-});
-type Values = z.infer<typeof schema>;
+type Values = CheckoutFormValues;
+const STEP_FIELDS: FieldPath<Values>[][] = [["email", "phone", "firstName", "lastName", "address", "city", "state", "zip"], ["delivery"]];
 
-const STEP_FIELDS: FieldPath<Values>[][] = [
-  ["email", "phone", "firstName", "lastName", "address", "city", "state", "zip"],
-  ["delivery"],
-  ["payment", "cardName", "cardNumber", "cardExpiry", "cardCvc"],
-];
+type Config = { provider: "stripe" | "mock" | "unavailable"; publishableKey: string | null };
+interface Bridge {
+  validate: () => Promise<string | null>;
+  confirm: (clientSecret: string, returnUrl: string) => Promise<string | null>;
+}
+interface Pending {
+  orderNumber: string;
+  token: string;
+  clientSecret: string | null;
+  provider: string;
+  fingerprint: string;
+}
+
+/** Lives inside <Elements>: renders Stripe's hosted payment fields and exposes validate/confirm to the form. */
+function StripeBridge({ bridge }: { bridge: React.RefObject<Bridge | null> }) {
+  const stripe = useStripe();
+  const elements = useElements();
+  useEffect(() => {
+    if (!stripe || !elements) return;
+    bridge.current = {
+      validate: async () => (await elements.submit()).error?.message ?? null,
+      confirm: async (clientSecret, returnUrl) => {
+        const r = await stripe.confirmPayment({ elements, clientSecret, confirmParams: { return_url: returnUrl } });
+        return r.error?.message ?? null;
+      },
+    };
+    return () => {
+      bridge.current = null;
+    };
+  }, [stripe, elements, bridge]);
+  return <PaymentElement options={{ layout: "tabs" }} />;
+}
 
 export function CheckoutForm() {
   const router = useRouter();
   const hydrated = useHydrated();
   const { site } = useCatalog();
-  const clear = useCart((s) => s.clear);
   const [step, setStep] = useState(0);
   const [processing, setProcessing] = useState(false);
+  const [payError, setPayError] = useState<string | null>(null);
+  const [config, setConfig] = useState<Config | null>(null);
+  const bridge = useRef<Bridge | null>(null);
+  const pending = useRef<Pending | null>(null);
+
   const {
     register,
     handleSubmit,
     trigger,
     watch,
-    setValue,
+    setError,
     getValues,
     formState: { errors },
-  } = useForm<Values>({ resolver: zodResolver(schema), defaultValues: { delivery: "ground", payment: "card", company: "" } });
+  } = useForm<Values>({ resolver: zodResolver(checkoutSchema), defaultValues: { delivery: "ground", company: "" } });
   const delivery = watch("delivery");
-  const payment = watch("payment");
-  const shippingCost = delivery === "expedited" ? site.expeditedShipping : 0;
-  const { lines, promo, subtotal, discount, shipping, total } = useCartTotals(shippingCost);
+  const state = watch("state");
+  const { lines, promo, subtotal, discount, shipping, tax, taxKnown, total, stock, stockOk, ready } = useCartTotals({
+    delivery,
+    state: /^[A-Za-z]{2}$/.test(state ?? "") ? state : null,
+  });
+
+  useEffect(() => {
+    fetch("/api/checkout/config")
+      .then((r) => r.json())
+      .then(setConfig)
+      .catch(() => setConfig({ provider: "unavailable", publishableKey: null }));
+  }, []);
+  const stripePromise = useMemo<Promise<Stripe | null> | null>(
+    () => (config?.provider === "stripe" && config.publishableKey ? loadStripe(config.publishableKey) : null),
+    [config],
+  );
 
   if (!hydrated) return <div className="mt-8 h-96 animate-pulse rounded-[16px] bg-white" aria-hidden />;
   if (lines.length === 0)
@@ -75,29 +108,67 @@ export function CheckoutForm() {
     if (await trigger(STEP_FIELDS[i])) setStep(i + 1);
   };
 
-  const fillDemo = () => {
-    const demo: Partial<Values> = {
-      email: "sarah@example.com",
-      phone: "919-555-0142",
-      firstName: "Sarah",
-      lastName: "Mitchell",
-      company: "Sarah's Closet Resale",
-      address: "1420 Elm Street",
-      city: "Raleigh",
-      state: "NC",
-      zip: "27601",
-    };
-    Object.entries(demo).forEach(([k, v]) => setValue(k as keyof Values, v as never, { shouldValidate: false }));
-  };
-
   const onSubmit = handleSubmit(async (v) => {
+    setPayError(null);
+    if (!stockOk) {
+      setPayError("Some items in your cart are no longer available in that quantity. Please review your cart.");
+      return;
+    }
     setProcessing(true);
-    const { orderNumber } = await placeOrder({ ...v, lines: lines.map(({ productId, qty }) => ({ productId, qty })), total });
-    clear();
-    router.push(`/checkout/success?order=${orderNumber}`);
+    try {
+      if (config?.provider === "stripe") {
+        const err = await bridge.current?.validate();
+        if (err) throw new Error(err);
+      }
+      // Reuse the unpaid order on a retry (e.g. after a card decline) so it never double-reserves stock.
+      const fingerprint = JSON.stringify([v, lines.map((l) => [l.productId, l.qty]), promo]);
+      let order = pending.current;
+      if (!order || order.fingerprint !== fingerprint) {
+        const res = await fetch("/api/checkout", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            ...v,
+            lines: lines.map(({ productId, qty }) => ({ productId, qty })),
+            promo,
+            replaces: order ? { orderNumber: order.orderNumber, token: order.token } : undefined,
+          }),
+        });
+        const body = await res.json();
+        if (!res.ok) {
+          pending.current = null;
+          if (body.fields) {
+            for (const [k, msg] of Object.entries(body.fields as Record<string, string>)) setError(k as FieldPath<Values>, { message: msg });
+            setStep(0);
+          }
+          throw new Error(body.error ?? "We couldn't place your order.");
+        }
+        order = { orderNumber: body.orderNumber, token: body.lookupToken, clientSecret: body.clientSecret, provider: body.provider, fingerprint };
+        pending.current = order;
+      }
+
+      const returnUrl = `${window.location.origin}/checkout/success?order=${order.orderNumber}&token=${order.token}`;
+      if (order.provider === "stripe" && order.clientSecret) {
+        const err = await bridge.current?.confirm(order.clientSecret, returnUrl);
+        if (err) throw new Error(err); // declined etc.; success redirects away
+        return;
+      }
+      // Local-development mock provider (no Stripe keys): runs the same mark-as-paid path as the real webhook.
+      const pay = await fetch("/api/checkout/mock-pay", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ orderNumber: order.orderNumber, token: order.token }),
+      });
+      if (!pay.ok) throw new Error((await pay.json()).error ?? "Payment failed");
+      router.push(returnUrl); // the success page empties the cart once the order is confirmed paid
+    } catch (e) {
+      setPayError(e instanceof Error ? e.message : "Something went wrong. You have not been charged.");
+    } finally {
+      setProcessing(false);
+    }
   });
 
-  const header = (i: number, title: string, summary?: string) => (
+  const header = (i: number, title: string) => (
     <div className="flex items-center justify-between gap-4">
       <h2 className="flex items-center gap-3 text-h4">
         <span
@@ -116,15 +187,35 @@ export function CheckoutForm() {
           <span className="sr-only">{title}</span>
         </button>
       )}
-      {summary && step > i && <p className="sr-only">{summary}</p>}
     </div>
   );
 
   const v = getValues();
+  const paymentBlock =
+    config === null ? (
+      <div className="mt-5 h-24 animate-pulse rounded-[10px] bg-bg" aria-hidden />
+    ) : config.provider === "stripe" && stripePromise ? (
+      <div className="mt-5">
+        <Elements
+          stripe={stripePromise}
+          options={{ mode: "payment", amount: Math.max(50, Math.round(total * 100)), currency: "usd", appearance: { theme: "stripe" } }}
+        >
+          <StripeBridge bridge={bridge} />
+        </Elements>
+      </div>
+    ) : config.provider === "mock" ? (
+      <p className="mt-5 rounded-[10px] border border-dashed border-line bg-bg p-4 text-sm text-ink-600">
+        <strong className="text-navy-900">Development mode:</strong> no Stripe keys are configured, so no card is taken. Placing the order runs the full order, stock and email flow
+        with a simulated payment. Set <code>STRIPE_SECRET_KEY</code> and <code>STRIPE_PUBLISHABLE_KEY</code> to enable real payments.
+      </p>
+    ) : (
+      <p role="alert" className="mt-5 rounded-[10px] bg-danger/10 p-4 text-sm text-danger">
+        Online payment is temporarily unavailable. Please call us to place your order.
+      </p>
+    );
 
   return (
     <div className="mt-6">
-      <DemoBanner message="Demo checkout - no payment will be taken." className="mb-8" />
       <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_400px]">
         <form noValidate onSubmit={onSubmit} className="space-y-4" aria-label="Checkout">
           {/* Step 1 */}
@@ -137,11 +228,6 @@ export function CheckoutForm() {
             )}
             <Collapse open={step === 0}>
               <div className="mt-5 grid gap-4 sm:grid-cols-2">
-                <div className="sm:col-span-2">
-                  <button type="button" onClick={fillDemo} className="text-sm font-semibold text-navy-700 underline">
-                    Fill demo customer details
-                  </button>
-                </div>
                 <Input label="Email" type="email" required autoComplete="email" error={errors.email?.message} {...register("email")} />
                 <Input label="Phone" type="tel" autoComplete="tel" error={errors.phone?.message} {...register("phone")} />
                 <Input label="First name" required autoComplete="given-name" error={errors.firstName?.message} {...register("firstName")} />
@@ -163,15 +249,13 @@ export function CheckoutForm() {
           {/* Step 2 */}
           <Card className="p-5 sm:p-6">
             {header(1, "Delivery")}
-            {step > 1 && (
-              <p className="mt-3 pl-11 text-sm text-ink-600">{delivery === "expedited" ? `Expedited - ${money(site.expeditedShipping)}` : "Free ground"}</p>
-            )}
+            {step > 1 && <p className="mt-3 pl-11 text-sm text-ink-600">{delivery === "expedited" ? `Expedited - ${money(shipping)}` : shipping === 0 ? "Free ground" : `Ground - ${money(shipping)}`}</p>}
             <Collapse open={step === 1}>
               <fieldset className="mt-5 space-y-3">
                 <legend className="sr-only">Delivery method</legend>
                 {[
-                  { id: "ground", title: "Free ground", note: "2-5 business days", price: "Free" },
-                  { id: "expedited", title: "Expedited", note: "1-2 business days", price: money(site.expeditedShipping) },
+                  { id: "ground", title: "Ground", note: "2-5 business days" },
+                  { id: "expedited", title: "Expedited", note: "1-2 business days" },
                 ].map((o) => (
                   <label
                     key={o.id}
@@ -185,7 +269,7 @@ export function CheckoutForm() {
                       <span className="block font-semibold text-navy-900">{o.title}</span>
                       <span className="text-sm text-ink-600">{o.note}</span>
                     </span>
-                    <span className={cn("font-semibold", o.price === "Free" ? "text-teal-600" : "text-navy-900")}>{o.price}</span>
+                    <span className="text-sm font-semibold text-ink-600">{o.id === delivery && ready ? (shipping === 0 ? "Free" : money(shipping)) : o.id === "expedited" ? money(site.expeditedShipping) : "Free"}</span>
                   </label>
                 ))}
                 <Button onClick={() => next(1)}>Continue to payment</Button>
@@ -197,55 +281,26 @@ export function CheckoutForm() {
           <Card className="p-5 sm:p-6">
             {header(2, "Payment")}
             <Collapse open={step === 2}>
-              <div className="mt-5">
-                <fieldset>
-                  <legend className="mb-3 text-sm font-medium">Payment method</legend>
-                  <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
-                    {[
-                      { id: "card", label: "Card", icon: CreditCard },
-                      { id: "paypal", label: "PayPal", icon: Wallet },
-                      { id: "apple", label: "Apple Pay", icon: Smartphone },
-                      { id: "google", label: "Google Pay", icon: Smartphone },
-                    ].map(({ id, label, icon: Icon }) => (
-                      <label
-                        key={id}
-                        className={cn(
-                          "flex h-12 cursor-pointer items-center justify-center gap-2 rounded-[10px] border-[1.5px] text-sm font-semibold has-[:focus-visible]:ring-[3px] has-[:focus-visible]:ring-navy-700/30",
-                          payment === id ? "border-navy-700 bg-navy-50 text-navy-900" : "border-line text-ink-600 hover:border-navy-700/40",
-                        )}
-                      >
-                        <input type="radio" value={id} {...register("payment")} className="sr-only" />
-                        <Icon aria-hidden className="size-4" />
-                        {label}
-                      </label>
-                    ))}
-                  </div>
-                </fieldset>
-                {payment === "card" ? (
-                  <div className="mt-5 grid gap-4 sm:grid-cols-2">
-                    <Input label="Name on card" autoComplete="off" className="sm:col-span-2" error={errors.cardName?.message} {...register("cardName")} />
-                    <Input
-                      label="Card number"
-                      inputMode="numeric"
-                      autoComplete="off"
-                      hint="Demo - use a test number such as 4242 4242 4242 4242"
-                      className="sm:col-span-2"
-                      error={errors.cardNumber?.message}
-                      {...register("cardNumber")}
-                    />
-                    <Input label="Expiry (MM/YY)" autoComplete="off" error={errors.cardExpiry?.message} {...register("cardExpiry")} />
-                    <Input label="CVC" inputMode="numeric" autoComplete="off" error={errors.cardCvc?.message} {...register("cardCvc")} />
-                  </div>
-                ) : (
-                  <p className="mt-5 rounded-[10px] bg-bg p-4 text-sm text-ink-600">
-                    In the live store you would continue to {payment === "paypal" ? "PayPal" : payment === "apple" ? "Apple Pay" : "Google Pay"} here. In this demo,
-                    placing the order completes immediately.
+              <div>
+                {paymentBlock}
+                {!stockOk && ready && (
+                  <p role="alert" className="mt-4 flex items-start gap-2 rounded-[10px] bg-danger/10 p-3 text-sm text-danger">
+                    <AlertTriangle aria-hidden className="mt-0.5 size-4 shrink-0" />
+                    <span>
+                      Some items are no longer available in that quantity. <Link href="/cart" className="font-semibold underline">Review your cart</Link>.
+                    </span>
                   </p>
                 )}
-                <Button type="submit" className="mt-6 w-full sm:w-auto" disabled={processing}>
+                {payError && (
+                  <p role="alert" className="mt-4 rounded-[10px] bg-danger/10 p-3 text-sm text-danger">
+                    {payError}
+                  </p>
+                )}
+                <Button type="submit" className="mt-6 w-full sm:w-auto" disabled={processing || config?.provider === "unavailable" || !ready || !stockOk}>
                   {processing ? <Loader2 aria-hidden className="size-4 animate-spin" /> : <Lock aria-hidden className="size-4" />}
-                  {processing ? "Processing order..." : `Place order - ${money(total)}`}
+                  {processing ? "Processing..." : `Pay ${money(total)}`}
                 </Button>
+                <p className="mt-3 text-xs text-ink-600">Card details are handled by Stripe and never touch our servers.</p>
               </div>
             </Collapse>
           </Card>
@@ -268,13 +323,15 @@ export function CheckoutForm() {
                       {l.qty}
                     </span>
                   </span>
-                  <span className="min-w-0 flex-1 truncate text-sm font-medium">{l.product.shortName}</span>
-                  <span className="text-sm font-semibold tabular-nums">{money(lineTotal(l.product, l.qty))}</span>
+                  <span className="min-w-0 flex-1 truncate text-sm font-medium">
+                    {l.product.shortName}
+                    {stock[l.productId] && !stock[l.productId].ok && <span className="block text-xs text-danger">Only {stock[l.productId].available} left</span>}
+                  </span>
                 </li>
               ))}
             </ul>
-            {shipping === 0 && <FreeShippingNote />}
-            <OrderSummaryRows subtotal={subtotal} discount={discount} shipping={shipping} total={total} promo={promo} taxNote="$0.00 (demo)" />
+            {shipping === 0 && ready && <FreeShippingNote />}
+            <OrderSummaryRows subtotal={subtotal} discount={discount} shipping={shipping} total={total} promo={promo} tax={tax} taxKnown={taxKnown} />
           </Card>
         </aside>
       </div>
@@ -291,7 +348,7 @@ export function CheckoutForm() {
           >
             <div className="flex flex-col items-center gap-4">
               <Loader2 aria-hidden className="size-10 animate-spin text-navy-700" />
-              <p className="font-semibold text-navy-900">Processing your demo order...</p>
+              <p className="font-semibold text-navy-900">Processing your payment. Please don&apos;t close this page.</p>
             </div>
           </m.div>
         )}

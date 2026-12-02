@@ -4,12 +4,12 @@ Every order ships **{{shippingLabel}}** - no minimum order, no surcharge. Orders
 
 ## Processing time
 
-Orders placed before 2pm ET on a business day usually leave our factory the same day. Orders placed after 2pm, on weekends or on holidays ship the next business day.
+Orders placed before {{dispatchCutoff}} on a business day usually leave our factory the same day. Orders placed after 2pm, on weekends or on holidays ship the next business day.
 
 ## Delivery options
 
-- **Free ground** - typically 2-5 business days within the contiguous US.
-- **Expedited** - {{expedited}} per order, typically 1-2 business days.
+- **Free ground** - typically {{groundDays}} business days within the contiguous US.
+- **Expedited** - {{expedited}} per order, typically {{expeditedDays}} business days.
 
 ## Tracking
 

@@ -9,5 +9,8 @@ export const SITE_URL = "https://www.blanklabels.com";
 
 export const titleFor = (page: string) => `${page} | BlankLabels.com - Made in USA Labels`;
 
-/** The demo deployment is a preview and stays out of search indexes. Set DEMO_NOINDEX=false for SEO audits or launch. */
-export const NOINDEX = process.env.DEMO_NOINDEX !== "false";
+/**
+ * Launch switch (plan F-35). Every non-production deployment stays noindex. Set SITE_ENV=production on the live
+ * deployment (at build and run time) to allow indexing; DEMO_NOINDEX=true still forces noindex.
+ */
+export const NOINDEX = process.env.SITE_ENV !== "production" || process.env.DEMO_NOINDEX === "true";

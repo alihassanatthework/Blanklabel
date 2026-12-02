@@ -7,7 +7,8 @@ import { useEffect, useState } from "react";
 import { ProductVisual, visualProps } from "@/components/product/ProductVisual";
 import { CategoryIcon } from "@/components/ui/icons";
 import { Sheet } from "@/components/ui/Sheet";
-import { searchCatalog } from "@/lib/data";
+import { useCatalog } from "@/components/layout/CatalogProvider";
+import { searchProducts } from "@/lib/data/client";
 import { fromPerLabel } from "@/lib/pricing";
 import { useUi } from "@/lib/store/ui";
 import { perLabelMoney } from "@/lib/utils";
@@ -21,6 +22,7 @@ export function SearchOverlay() {
   const router = useRouter();
   const [q, setQ] = useState("");
   const [results, setResults] = useState<SearchResult[]>([]);
+  const { products: catalog } = useCatalog();
 
   useEffect(() => {
     let alive = true;
@@ -28,11 +30,11 @@ export function SearchOverlay() {
       setResults([]);
       return;
     }
-    searchCatalog(q).then((r) => alive && setResults(r));
+    searchProducts(catalog, q).then((r) => alive && setResults(r));
     return () => {
       alive = false;
     };
-  }, [q]);
+  }, [q, catalog]);
 
   const products = results.filter((r) => r.type === "product").slice(0, 6);
   const cats = results.filter((r) => r.type === "category").slice(0, 4);

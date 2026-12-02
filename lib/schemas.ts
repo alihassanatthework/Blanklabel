@@ -44,6 +44,7 @@ export type ContactInput = z.infer<typeof contactSchema>;
 
 export const newsletterSchema = z.object({ email });
 
+// Customer/shipping fields only. Payment details are collected by Stripe's hosted fields and never touch our code or servers.
 export const checkoutSchema = z.object({
   email,
   phone,
@@ -55,13 +56,5 @@ export const checkoutSchema = z.object({
   state: z.string().trim().length(2, "Use a 2-letter state code"),
   zip: z.string().trim().regex(/^\d{5}(-\d{4})?$/, "Enter a 5-digit ZIP"),
   delivery: z.enum(["ground", "expedited"]),
-  payment: z.enum(["card", "paypal", "apple", "google"]),
-  cardName: z.string().optional(),
-  cardNumber: z.string().optional(),
-  cardExpiry: z.string().optional(),
-  cardCvc: z.string().optional(),
 });
-export type CheckoutInput = z.infer<typeof checkoutSchema> & {
-  lines: { productId: string; qty: number }[];
-  total: number;
-};
+export type CheckoutFormValues = z.infer<typeof checkoutSchema>;

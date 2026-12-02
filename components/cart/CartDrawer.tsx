@@ -12,7 +12,7 @@ import { CartLine, FreeShippingNote, OrderSummaryRows, PromoCode, useCartTotals 
 export function CartDrawer() {
   const { cartOpen, setCartOpen } = useUi();
   const hydrated = useHydrated();
-  const { lines, promo, subtotal, discount, shipping, total } = useCartTotals();
+  const { lines, promo, subtotal, discount, shipping, total, tax, taxKnown, stock } = useCartTotals();
   const pathname = usePathname();
   const first = useRef(pathname);
   useEffect(() => {
@@ -32,7 +32,7 @@ export function CartDrawer() {
       footer={
         !empty && (
           <div className="space-y-4">
-            <OrderSummaryRows subtotal={subtotal} discount={discount} shipping={shipping} total={total} promo={promo} />
+            <OrderSummaryRows subtotal={subtotal} discount={discount} shipping={shipping} total={total} promo={promo} tax={tax} taxKnown={taxKnown} />
             <div className="grid gap-2">
               <ButtonLink href="/checkout">Checkout</ButtonLink>
               <ButtonLink href="/cart" variant="secondary">
@@ -58,7 +58,7 @@ export function CartDrawer() {
           <FreeShippingNote className="mt-4" />
           <ul className="divide-y divide-line">
             {lines.map((l) => (
-              <CartLine key={l.productId} line={l} compact />
+              <CartLine key={l.productId} line={l} compact stock={stock[l.productId]} />
             ))}
           </ul>
           <div className="border-t border-line py-4">

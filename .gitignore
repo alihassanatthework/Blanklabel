@@ -42,3 +42,8 @@ next-env.d.ts
 
 # local tooling
 .claude/
+
+!.env.example
+
+.pgdata/
+.pgpw.tmp

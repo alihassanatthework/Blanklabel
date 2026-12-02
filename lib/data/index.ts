@@ -1,22 +1,13 @@
-// Data access API - the seam for the future backend (spec 8.5).
-// Components never import JSON directly. Today these read local JSON; after approval
-// each function becomes a fetch() to the commerce API with the same signature.
-import type {
-  Category,
-  Facet,
-  Faq,
-  NewsArticle,
-  Printer,
-  Product,
-  ProductFilter,
-  Review,
-  SearchResult,
-  SiteConfig,
-} from "@/types";
-import { buildFacets, filterProducts } from "@/lib/filters";
+// Server data access API. Catalogue, pricing and policies come from Postgres (lib/server); static content from JSON/Markdown.
+// Client components never import this file: they read the catalogue from CatalogProvider and use lib/data/client.
+import "server-only";
+import { unstable_cache } from "next/cache";
+import type { Category, Faq, NewsArticle, Printer, Product, ProductFilter, Review, SiteConfig } from "@/types";
+import { filterProducts, buildFacets } from "@/lib/filters";
+import { getSettings } from "@/lib/server/settings";
 import { categories, findByPath, leafIdsOf } from "./categories";
 import { faqs, materials, news, printers, reviews, site, swatches } from "./content";
-import { productById, productBySlug, products } from "./products";
+import { loadProducts } from "./products";
 
 export async function getCategories(): Promise<Category[]> {
   return categories;
@@ -26,51 +17,33 @@ export async function getCategoryBySlugPath(path: string[]): Promise<Category | 
   return findByPath(path);
 }
 
-export async function getProducts(
-  filter: ProductFilter = {},
-): Promise<{ items: Product[]; total: number; facets: Facet[] }> {
-  const scope = filter.category
-    ? products.filter((p) => leafIdsOf(filter.category!).includes(p.categoryId))
-    : products;
+export async function getAllProducts(): Promise<Product[]> {
+  return loadProducts();
+}
+
+export async function getProducts(filter: ProductFilter = {}) {
+  const all = await loadProducts();
+  const scope = filter.category ? all.filter((p) => leafIdsOf(filter.category!).includes(p.categoryId)) : all;
   const items = filterProducts(scope, filter);
   return { items, total: items.length, facets: buildFacets(scope, filter) };
 }
 
-export async function getAllProducts(): Promise<Product[]> {
-  return products;
-}
-
 export async function getProductBySlug(slug: string): Promise<Product | null> {
-  return productBySlug(slug);
-}
-
-export async function getProductsByIds(ids: string[]): Promise<Product[]> {
-  return ids.map(productById).filter((p): p is Product => !!p);
+  return (await loadProducts()).find((p) => p.slug === slug) ?? null;
 }
 
 export async function getRelatedProducts(id: string, limit = 6): Promise<Product[]> {
-  const p = productById(id);
+  const products = await loadProducts();
+  const p = products.find((x) => x.id === id);
   if (!p) return [];
-  const related = p.relatedIds.map(productById).filter((x): x is Product => !!x);
+  const related = p.relatedIds.map((rid) => products.find((x) => x.id === rid)).filter((x): x is Product => !!x);
   const sameCat = products.filter((x) => x.categoryId === p.categoryId && x.id !== id && !p.relatedIds.includes(x.id));
-  const sameMat = products.filter(
-    (x) => x.material === p.material && x.id !== id && !related.includes(x) && !sameCat.includes(x),
-  );
+  const sameMat = products.filter((x) => x.material === p.material && x.id !== id && !related.includes(x) && !sameCat.includes(x));
   return [...related, ...sameCat, ...sameMat].slice(0, limit);
 }
 
 export async function getPrinters(): Promise<Printer[]> {
   return printers;
-}
-
-let searcher: ((q: string) => SearchResult[]) | null = null;
-export async function searchCatalog(q: string): Promise<SearchResult[]> {
-  // The search engine (Fuse.js) loads on first use, keeping it out of the initial bundle.
-  if (!searcher) {
-    const { createSearch } = await import("@/lib/search");
-    searcher = createSearch(products, categories);
-  }
-  return searcher(q);
 }
 
 export async function getFaqs(scope: Faq["scope"] = "home"): Promise<Faq[]> {
@@ -89,20 +62,25 @@ export async function getNewsArticle(slug: string): Promise<NewsArticle | null> 
   return news.find((n) => n.slug === slug) ?? null;
 }
 
-export async function getSiteConfig(): Promise<SiteConfig> {
-  return site;
-}
+/** Static contact facts from site.json; shipping/returns promises from the policy settings (single source, plan F-30). */
+export const getSiteConfig = unstable_cache(
+  async (): Promise<SiteConfig> => {
+    const s = await getSettings();
+    const free = s.shipping.freeGroundMinCents === 0 && s.shipping.groundCents === 0;
+    return {
+      ...site,
+      freeShipping: free,
+      shippingLabel: free ? "Free US shipping" : `Free US shipping over $${(s.shipping.freeGroundMinCents / 100).toFixed(0)}`,
+      returnsDays: s.policy.returnsDays,
+      returnsLabel: `${s.policy.returnsDays}-day returns`,
+      expeditedShipping: s.shipping.expeditedCents / 100,
+      promoCodes: {}, // promo codes are validated by the server, never shipped to the browser
+    };
+  },
+  ["site-config"],
+  { revalidate: 60, tags: ["settings"] },
+);
 
 export async function getMaterials() {
   return { materials, swatches };
 }
-
-// Simulated actions live in ./actions so client forms don't bundle the whole catalogue.
-export {
-  submitQuote,
-  submitSample,
-  submitContact,
-  subscribeNewsletter,
-  placeOrder,
-  getDemoAccount,
-} from "./actions";

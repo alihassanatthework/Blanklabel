@@ -6,7 +6,8 @@ import { useEffect, useId, useState } from "react";
 import { AnimatedNumber } from "@/components/ui/AnimatedNumber";
 import { Button } from "@/components/ui/Button";
 import { SelectControl } from "@/components/ui/Input";
-import { getProducts } from "@/lib/data";
+import { useCatalog } from "@/components/layout/CatalogProvider";
+import { queryProducts } from "@/lib/data/client";
 import { SIZE_OPTIONS } from "@/lib/filters";
 import { cn } from "@/lib/utils";
 import type { Printer, PrinterId } from "@/types";
@@ -18,17 +19,16 @@ export function PrinterFinderCard({ printers, className }: { printers: Printer[]
   const [size, setSize] = useState("");
   const [count, setCount] = useState(16);
   const uid = useId();
+  const { products } = useCatalog();
 
   useEffect(() => {
-    let alive = true;
-    getProducts({
-      printer: brand ? [brand] : undefined,
-      size: size && size !== "Other" ? size : undefined,
-    }).then((r) => alive && setCount(r.total));
-    return () => {
-      alive = false;
-    };
-  }, [brand, size]);
+    setCount(
+      queryProducts(products, {
+        printer: brand ? [brand] : undefined,
+        size: size && size !== "Other" ? size : undefined,
+      }).total,
+    );
+  }, [brand, size, products]);
 
   const go = () => {
     const sp = new URLSearchParams();

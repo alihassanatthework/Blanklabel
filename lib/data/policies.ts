@@ -4,7 +4,8 @@ import path from "node:path";
 import { marked } from "marked";
 import { fullAddress } from "@/lib/config";
 import { money } from "@/lib/utils";
-import { site } from "./content";
+import { getSiteConfig } from "./index";
+import { getSettings } from "@/lib/server/settings";
 
 // Policy pages render content/*.md; shipping/returns values come from site config (ASSUMPTION A3).
 export const POLICIES = {
@@ -26,12 +27,18 @@ const slugify = (s: string) =>
 
 export async function getPolicy(slug: string) {
   if (!(slug in POLICIES)) return null;
+  const [site, settings] = await Promise.all([getSiteConfig(), getSettings()]);
   const raw = await readFile(path.join(process.cwd(), "content", `${slug}.md`), "utf8");
   const tokens: Record<string, string> = {
     shippingLabel: site.shippingLabel,
     returnsLabel: site.returnsLabel,
     returnsDays: String(site.returnsDays),
     expedited: money(site.expeditedShipping),
+    dispatchCutoff: settings.policy.dispatchCutoff,
+    groundDays: settings.policy.groundDays,
+    expeditedDays: settings.policy.expeditedDays,
+    restockingFee: settings.policy.restockingFeePct ? `A restocking fee of ${settings.policy.restockingFeePct}% may apply.` : "There is no restocking fee.",
+    returnLabel: settings.policy.returnLabelPrepaid ? "We send you a prepaid return label." : "Return postage is paid by the customer.",
     phone: site.phone,
     email: site.email,
     address: fullAddress,

@@ -9,7 +9,7 @@ If a label does not fit or feed in your printer, contact us. We will help you se
 ## How to start a return
 
 1. Email {{email}} or call {{phone}} with your order number.
-2. We send you a prepaid return label.
+2. {{returnLabel}} {{restockingFee}}
 3. Once the labels arrive, we refund your original payment method within 3-5 business days.
 
 ## Custom printed labels

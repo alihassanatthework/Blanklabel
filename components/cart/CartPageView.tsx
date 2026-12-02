@@ -8,7 +8,7 @@ import { CartLine, FreeShippingNote, OrderSummaryRows, PromoCode, useCartTotals 
 
 export function CartPageView() {
   const hydrated = useHydrated();
-  const { lines, promo, subtotal, discount, shipping, total } = useCartTotals();
+  const { lines, promo, subtotal, discount, shipping, total, tax, taxKnown, stock } = useCartTotals();
 
   if (!hydrated) return <div className="mt-8 h-64 animate-pulse rounded-[16px] bg-white" aria-hidden />;
 
@@ -29,7 +29,7 @@ export function CartPageView() {
         <FreeShippingNote className="mt-5" />
         <ul className="divide-y divide-line">
           {lines.map((l) => (
-            <CartLine key={l.productId} line={l} />
+            <CartLine key={l.productId} line={l} stock={stock[l.productId]} />
           ))}
         </ul>
       </Card>
@@ -37,7 +37,7 @@ export function CartPageView() {
         <Card className="space-y-5 p-6">
           <h2 className="text-h4">Order summary</h2>
           <PromoCode />
-          <OrderSummaryRows subtotal={subtotal} discount={discount} shipping={shipping} total={total} promo={promo} />
+          <OrderSummaryRows subtotal={subtotal} discount={discount} shipping={shipping} total={total} promo={promo} tax={tax} taxKnown={taxKnown} />
           <ButtonLink href="/checkout" className="w-full">
             Checkout
           </ButtonLink>

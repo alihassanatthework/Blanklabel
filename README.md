@@ -65,6 +65,42 @@ Every simulated result shows a "Demo" indicator.
 | Reviews | Static demo reviews (`source: "demo"`) | `data/reviews.json` |
 | Search | Fuse.js over local data | — |
 
+
+## Production backend (P0 launch blockers, plan section 4)
+
+The storefront now runs on a real backend inside this Next.js app: Postgres, server-side pricing, stock reservation, Stripe, email, accounts and an admin area.
+Copy `.env.example` to `.env.local` and fill it in.
+
+| Plan ID | What | Where |
+| --- | --- | --- |
+| F-01, F-05, F-06 | Catalogue, product page, tier pricing from Postgres; live stock; prices recalculated on the server | `lib/data`, `lib/server/commerce.ts`, `app/api/stock` |
+| F-09 | Cart: instant local cart + server quote (price, promo, stock) + saved cart for signed-in users, merged at login | `lib/store/quote.ts`, `app/api/cart`, `components/cart` |
+| F-11, F-12 | Checkout: pending order + atomic stock reservation + Stripe PaymentIntent; paid **only** from the verified webhook | `app/api/checkout`, `app/api/webhooks/stripe`, `lib/server/orders.ts` |
+| F-13, F-14 | Sales tax (state rate table, editable) and shipping rules (free threshold, expedited, remote surcharge) | `lib/server/commerce.ts`, `/admin/settings` |
+| F-15 | Order confirmation, shipped, verify and reset emails (Resend, or console log without a key) | `lib/server/email.ts` |
+| F-16 | Accounts: scrypt hashing, httpOnly session cookie, email verification, reset, lockout, order history, reorder | `app/api/auth`, `app/(auth)`, `components/cart/AccountView.tsx` |
+| F-23 | Contact form: stored, emailed to staff, auto-reply, honeypot, rate limit, optional Turnstile | `app/api/forms/contact` |
+| F-30 | One source for returns/shipping/dispatch promises, shown on banners, product pages and policy pages | `lib/server/settings.ts`, `/admin/settings` |
+| F-33, F-34, F-35 | Metadata and sitemap from the database; redirects table; indexing allowed only with `SITE_ENV=production` | `app/[...slug]`, `lib/config.ts`, `next.config.ts` |
+| F-38, F-39 | Admin: dashboard, orders (ship, refund, cancel), inventory ledger, products and tiers, promos, messages, redirects, settings | `app/admin` |
+| F-42 | CSP and security headers, origin check on mutations, Postgres rate limits, zod on every body, RBAC re-checked in every admin page and action, audit log | `next.config.ts`, `lib/server/http.ts`, `lib/server/auth.ts` |
+
+### Overselling (two buyers, one unit)
+
+Checkout reserves stock with a single conditional `UPDATE inventory SET reserved = reserved + n WHERE on_hand - reserved - safety >= n`; the second buyer matches zero rows and is told it just sold out.
+Reservations last 30 minutes (`/api/cron/expire` frees abandoned ones). A payment that lands after its reservation expired is re-checked against free stock; if it is gone the order is auto-refunded and flagged. A database `CHECK (reserved <= on_hand)` is the last line of defence.
+Run `npm run test:stock` (uses `DATABASE_URL` if set).
+
+### Database
+
+Set `DATABASE_URL` to a Postgres connection string; migrations (`lib/server/migrations.ts`) run automatically and an empty database is seeded with the catalogue, promo codes and redirects.
+Without `DATABASE_URL`, development uses an in-memory embedded Postgres (data is lost on restart; a dev admin login is printed to the console). Production refuses to start without it.
+In production seed stock is 0: import real stock from the admin Inventory page (or set `SEED_STOCK`).
+
+### Not done yet (not P0, or needs your decision/accounts)
+
+Two-factor auth for staff, PayPal, AvaTax/Stripe Tax, ShipStation, address validation, CSV product import, product image management, real quote/sample forms and reviews (P1+), the exact list of live 404 redirects (needs Search Console), and client sign-off on the policy values.
+
 ## Swapping in the real backend
 
 Components never import JSON. They call the async functions in `lib/data/index.ts` (catalogue, content, search) and `lib/data/actions.ts` (simulated submits, re-exported from the index). Each function already returns a Promise, so replacing its body with a `fetch()` to the commerce API needs no component changes:
