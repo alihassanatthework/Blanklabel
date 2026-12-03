@@ -1,10 +1,10 @@
 "use client";
 
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { LayoutGrid, List, SlidersHorizontal } from "lucide-react";
+import { ChevronLeft, ChevronRight, LayoutGrid, List, SlidersHorizontal } from "lucide-react";
 import * as m from "motion/react-m";
 import { AnimatePresence } from "motion/react";
-import { Suspense, useMemo, useState } from "react";
+import { Suspense, useMemo, useRef, useState } from "react";
 import { ProductCard } from "@/components/product/ProductCard";
 import { Button } from "@/components/ui/Button";
 import { SelectControl } from "@/components/ui/Input";
@@ -48,7 +48,10 @@ function UrlListing({ categoryId, initial }: { categoryId?: string; initial: Res
   const update = (f: ProductFilter, nextPage?: number) => {
     const params = filterToParams(f, { page: nextPage && nextPage > 1 ? String(nextPage) : undefined });
     const qs = params.toString();
-    router.replace(qs ? `${pathname}?${qs}` : pathname, { scroll: false });
+    const url = qs ? `${pathname}?${qs}` : pathname;
+    // Page changes are real history entries (Back works); filter changes replace.
+    if (nextPage) router.push(url, { scroll: false });
+    else router.replace(url, { scroll: false });
   };
 
   return <ListingView categoryId={categoryId} initial={initial} filter={filter} result={result} page={page} onChange={update} />;
@@ -70,7 +73,14 @@ function ListingView({
   const [view, setView] = useState<"grid" | "list">("grid");
   const [sheetOpen, setSheetOpen] = useState(false);
   const change = (f: ProductFilter) => onChange?.(f);
-  const shown = result.items.slice(0, page * PAGE);
+  const totalPages = Math.max(1, Math.ceil(result.total / PAGE));
+  const current = Math.min(page, totalPages);
+  const shown = result.items.slice((current - 1) * PAGE, current * PAGE);
+  const listTop = useRef<HTMLDivElement>(null);
+  const goTo = (n: number) => {
+    onChange?.(filter, n);
+    listTop.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
   const active = activeFilterCount(filter);
 
   return (
@@ -89,7 +99,7 @@ function ListingView({
         </div>
       </aside>
 
-      <div className="min-w-0">
+      <div ref={listTop} className="min-w-0 scroll-mt-28">
         <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
           <p className="text-[15px] text-ink-600" aria-live="polite">
             <strong className="text-navy-900">{result.total}</strong> product{result.total === 1 ? "" : "s"}
@@ -150,16 +160,7 @@ function ListingView({
                 ))}
               </AnimatePresence>
             </m.ul>
-            {shown.length < result.total && (
-              <div className="mt-10 flex flex-col items-center gap-2">
-                <p className="text-sm text-ink-600">
-                  Showing {shown.length} of {result.total}
-                </p>
-                <Button variant="secondary" onClick={() => onChange?.(filter, page + 1)}>
-                  Load more
-                </Button>
-              </div>
-            )}
+            <Pagination current={current} totalPages={totalPages} total={result.total} from={(current - 1) * PAGE + 1} to={(current - 1) * PAGE + shown.length} onGo={goTo} />
           </>
         )}
       </div>
@@ -185,5 +186,62 @@ function ListingView({
         </div>
       </Sheet>
     </div>
+  );
+}
+
+function pageList(current: number, total: number): (number | "gap")[] {
+  if (total <= 7) return Array.from({ length: total }, (_, i) => i + 1);
+  const set = new Set([1, total, current - 1, current, current + 1]);
+  if (current <= 3) [2, 3, 4].forEach((n) => set.add(n));
+  if (current >= total - 2) [total - 1, total - 2, total - 3].forEach((n) => set.add(n));
+  const nums = [...set].filter((n) => n >= 1 && n <= total).sort((a, b) => a - b);
+  const out: (number | "gap")[] = [];
+  nums.forEach((n, i) => {
+    if (i > 0 && n - nums[i - 1] > 1) out.push("gap");
+    out.push(n);
+  });
+  return out;
+}
+
+function Pagination({ current, totalPages, total, from, to, onGo }: { current: number; totalPages: number; total: number; from: number; to: number; onGo: (n: number) => void }) {
+  if (totalPages <= 1) return null;
+  const btn = "flex size-10 items-center justify-center rounded-[10px] border text-sm font-semibold transition-colors";
+  return (
+    <nav aria-label="Pagination" className="mt-10 flex flex-col items-center gap-3">
+      <p className="text-sm text-ink-600">
+        Showing {from}-{to} of {total}
+      </p>
+      <ul className="flex flex-wrap items-center justify-center gap-1.5">
+        <li>
+          <button type="button" aria-label="Previous page" disabled={current === 1} onClick={() => onGo(current - 1)} className={cn(btn, "border-line bg-white text-navy-900 hover:bg-navy-50 disabled:cursor-not-allowed disabled:opacity-40")}>
+            <ChevronLeft aria-hidden className="size-4" />
+          </button>
+        </li>
+        {pageList(current, totalPages).map((n, i) =>
+          n === "gap" ? (
+            <li key={`gap-${i}`} aria-hidden className="flex size-10 items-center justify-center text-ink-600">
+              …
+            </li>
+          ) : (
+            <li key={n}>
+              <button
+                type="button"
+                aria-label={`Page ${n}`}
+                aria-current={n === current ? "page" : undefined}
+                onClick={() => n !== current && onGo(n)}
+                className={cn(btn, n === current ? "border-navy-700 bg-navy-700 text-white" : "border-line bg-white text-navy-900 hover:bg-navy-50")}
+              >
+                {n}
+              </button>
+            </li>
+          ),
+        )}
+        <li>
+          <button type="button" aria-label="Next page" disabled={current === totalPages} onClick={() => onGo(current + 1)} className={cn(btn, "border-line bg-white text-navy-900 hover:bg-navy-50 disabled:cursor-not-allowed disabled:opacity-40")}>
+            <ChevronRight aria-hidden className="size-4" />
+          </button>
+        </li>
+      </ul>
+    </nav>
   );
 }

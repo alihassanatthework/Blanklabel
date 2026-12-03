@@ -1,7 +1,7 @@
 "use client";
 
 import { useSearchParams } from "next/navigation";
-import { Loader2, RefreshCw, TriangleAlert } from "lucide-react";
+import { Loader2, TriangleAlert } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { SuccessCheck } from "@/components/forms/FormSuccess";
 import { ButtonLink } from "@/components/ui/Button";
@@ -139,18 +139,6 @@ export function OrderSuccess() {
         </li>
       </ul>
 
-      {paid && !failed && (
-        <div className="mt-8 rounded-[16px] border border-navy-700/20 bg-navy-50 p-5 text-left">
-          <p className="flex items-center gap-2 font-semibold text-navy-900">
-            <RefreshCw aria-hidden className="size-4 text-navy-700" />
-            Create an account to reorder in one click
-          </p>
-          <p className="mt-1 text-sm text-ink-600">Use the same email and see this order, tracking and reorder it with a single button.</p>
-          <ButtonLink href={`/register?email=${encodeURIComponent(order.email)}`} className="mt-4" size="sm">
-            Create account
-          </ButtonLink>
-        </div>
-      )}
       <div className="mt-6 flex flex-col items-center gap-3">
         <ButtonLink href="/shop" variant="secondary">
           Continue shopping

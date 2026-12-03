@@ -57,8 +57,6 @@ export const FOOTER_COMPANY = [
 ];
 
 export const FOOTER_SHOP = [
-  { label: "Login / Register", href: "/login" },
-  { label: "My Account", href: "/account" },
   { label: "Cart", href: "/cart" },
   { label: "Returns and Refunds", href: "/returns" },
   { label: "Shipping and Deliveries", href: "/shipping" },

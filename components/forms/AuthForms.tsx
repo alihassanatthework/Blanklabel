@@ -27,7 +27,7 @@ async function mergeCart() {
 }
 
 const COPY: Record<Mode, { title: string; cta: string; sub: string }> = {
-  login: { title: "Sign in", cta: "Sign in", sub: "Reorder in one click and track your orders." },
+  login: { title: "Sign in", cta: "Sign in", sub: "Staff sign in." },
   register: { title: "Create your account", cta: "Create account", sub: "Save your printer, track orders and reorder in one click." },
   forgot: { title: "Reset your password", cta: "Send reset link", sub: "We'll email you a link that works for one hour." },
   reset: { title: "Choose a new password", cta: "Save new password", sub: "At least 10 characters." },
@@ -37,7 +37,7 @@ export function AuthForm({ mode }: { mode: Mode }) {
   const router = useRouter();
   const sp = useSearchParams();
   const next = sp.get("next");
-  const safeNext = next && next.startsWith("/") && !next.startsWith("//") ? next : "/account";
+  const safeNext = next && next.startsWith("/") && !next.startsWith("//") ? next : "/admin";
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [fields, setFields] = useState<Record<string, string>>({});
@@ -66,7 +66,7 @@ export function AuthForm({ mode }: { mode: Mode }) {
           return setError(r.data.error ?? "Couldn't create your account.");
         }
         await mergeCart();
-        router.push("/account");
+        router.push("/");
         router.refresh();
       } else if (mode === "forgot") {
         const r = await post("forgot", { email: get("email") });
@@ -140,9 +140,6 @@ export function AuthForm({ mode }: { mode: Mode }) {
           <>
             <p>
               <Link href="/forgot-password" className="font-semibold text-navy-700 hover:underline">Forgot your password?</Link>
-            </p>
-            <p>
-              New here? <Link href="/register" className="font-semibold text-navy-700 hover:underline">Create an account</Link>
             </p>
           </>
         )}

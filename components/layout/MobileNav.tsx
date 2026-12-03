@@ -1,11 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname, useRouter } from "next/navigation";
-import { CreditCard, GitCompareArrows, Heart, LayoutDashboard, LogIn, LogOut, Phone, Printer, ShoppingCart, User, UserPlus } from "lucide-react";
+import { usePathname } from "next/navigation";
+import { CreditCard, GitCompareArrows, Heart, Phone, Printer, ShoppingCart } from "lucide-react";
 import { useEffect, useRef } from "react";
-import { isStaff, useAuth } from "@/lib/store/auth";
-import { useCart } from "@/lib/store/cart";
 import { useCompare } from "@/lib/store/compare";
 import { Accordion } from "@/components/ui/Accordion";
 import { CategoryIcon } from "@/components/ui/icons";
@@ -20,17 +18,8 @@ export function MobileNav() {
   const { navOpen, setNavOpen } = useUi();
   const { categories, site } = useCatalog();
   const pathname = usePathname();
-  const router = useRouter();
-  const { user, signOut } = useAuth();
   const hydrated = useHydrated();
   const compareCount = useCompare((s) => s.ids.length);
-  const doSignOut = async () => {
-    setNavOpen(false);
-    await signOut();
-    useCart.getState().clear();
-    router.push("/");
-    router.refresh();
-  };
   const first = useRef(pathname);
   useEffect(() => {
     if (pathname !== first.current) setNavOpen(false);
@@ -130,32 +119,6 @@ export function MobileNav() {
             <Phone aria-hidden className="size-4 text-navy-700" />
             {site.phone}
           </a>
-          <p className="px-2 pt-2 text-xs font-semibold tracking-[0.12em] text-ink-600 uppercase">My account</p>
-          {user ? (
-            <>
-              <Link href="/account" className={linkCls}>
-                <User aria-hidden className="size-4 text-navy-700" />
-                My account ({user.name})
-              </Link>
-              {isStaff(user) && (
-                <Link href="/admin" className={linkCls}>
-                  <LayoutDashboard aria-hidden className="size-4 text-navy-700" />
-                  Admin dashboard
-                </Link>
-              )}
-            </>
-          ) : (
-            <>
-              <Link href="/login" className={linkCls}>
-                <LogIn aria-hidden className="size-4 text-navy-700" />
-                Sign in
-              </Link>
-              <Link href="/register" className={linkCls}>
-                <UserPlus aria-hidden className="size-4 text-navy-700" />
-                Create account
-              </Link>
-            </>
-          )}
           <Link href="/cart" className={linkCls}>
             <ShoppingCart aria-hidden className="size-4 text-navy-700" />
             Cart
@@ -172,12 +135,6 @@ export function MobileNav() {
             <GitCompareArrows aria-hidden className="size-4 text-navy-700" />
             Compare{hydrated && compareCount > 0 ? ` (${compareCount})` : ""}
           </Link>
-          {user && (
-            <button type="button" onClick={doSignOut} className={`${linkCls} w-full text-left`}>
-              <LogOut aria-hidden className="size-4 text-navy-700" />
-              Sign out
-            </button>
-          )}
         </div>
       </div>
     </Sheet>

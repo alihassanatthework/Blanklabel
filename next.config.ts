@@ -25,7 +25,13 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   async redirects() {
     // Fixed legacy WordPress / WooCommerce patterns. Per-URL redirects live in the database (/admin/redirects).
-    return [{ source: "/shop/category/:path*", destination: "/shop/:path*", permanent: true }];
+    return [
+      { source: "/shop/category/:path*", destination: "/shop/:path*", permanent: true },
+      // Customer accounts were removed; staff sign in at /login.
+      { source: "/account", destination: "/", permanent: false },
+      { source: "/register", destination: "/", permanent: false },
+      { source: "/verify-email", destination: "/", permanent: false },
+    ];
   },
   async headers() {
     const security = [

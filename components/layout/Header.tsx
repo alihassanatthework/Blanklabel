@@ -8,13 +8,11 @@ import * as m from "motion/react-m";
 import { useReducedMotion } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 import { ABOUT_MENU, CONTACT_LINK, NAV_LINKS } from "@/lib/nav";
-import { useAuth } from "@/lib/store/auth";
 import { useCart } from "@/lib/store/cart";
 import { useCompare } from "@/lib/store/compare";
 import { useHydrated, useUi } from "@/lib/store/ui";
 import { useWishlist } from "@/lib/store/wishlist";
 import { cn } from "@/lib/utils";
-import { AccountMenu } from "./AccountMenu";
 import { Logo } from "./Logo";
 import { PrinterMenuPanel, ShopMenuPanel } from "./MegaMenu";
 
@@ -38,7 +36,6 @@ export function Header() {
   const cartVersion = useCart((s) => s.version);
   const wishCount = useWishlist((s) => s.ids.length);
   const compareCount = useCompare((s) => s.ids.length);
-  const refreshAuth = useAuth((s) => s.refresh);
   const { setCartOpen, setSearchOpen, setNavOpen, searchOpen, navOpen } = useUi();
 
   // Mount lazily on first open, then keep mounted so close animations can run.
@@ -58,11 +55,10 @@ export function Header() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  // Close menus on navigation; re-check who is signed in (covers login/logout on other pages).
+  // Close menus on navigation.
   useEffect(() => {
     setOpen(null);
-    void refreshAuth();
-  }, [pathname, refreshAuth]);
+  }, [pathname]);
 
   // Cmd/Ctrl+K opens search.
   useEffect(() => {
@@ -257,7 +253,6 @@ export function Header() {
             <IconButton label="Search (Ctrl+K)" onClick={() => setSearchOpen(true)}>
               <Search aria-hidden className="size-5" strokeWidth={1.75} />
             </IconButton>
-            <AccountMenu className="hidden sm:block" iconCls={iconCls} />
             {hydrated && compareCount > 0 && (
               <IconLink href="/compare" label={`Compare (${compareCount} items)`} className="hidden sm:flex">
                 <GitCompareArrows aria-hidden className="size-5" strokeWidth={1.75} />
