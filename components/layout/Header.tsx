@@ -184,7 +184,7 @@ export function Header() {
       <header
         className={cn(
           "sticky top-0 z-40 border-b bg-white transition-[height,box-shadow,border-color] duration-200",
-          scrolled ? "h-[60px] border-transparent shadow-md" : "h-[72px] border-line",
+          scrolled ? "h-[72px] border-transparent shadow-md" : "h-[92px] border-line",
         )}
       >
         <div className="container-x flex h-full items-center gap-4">

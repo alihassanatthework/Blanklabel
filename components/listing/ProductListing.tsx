@@ -86,7 +86,7 @@ function ListingView({
   return (
     <div className="grid gap-8 lg:grid-cols-[280px_minmax(0,1fr)]">
       <aside aria-label="Filters" className="hidden lg:block">
-        <div className="sticky top-[84px] max-h-[calc(100dvh-100px)] overflow-y-auto rounded-[16px] border border-line bg-white px-4 py-2 shadow-sm">
+        <div className="sticky top-[100px] max-h-[calc(100dvh-116px)] overflow-y-auto rounded-[16px] border border-line bg-white px-4 py-2 shadow-sm">
           <div className="flex items-center justify-between border-b border-line py-3">
             <h2 className="text-h4">Filters</h2>
             {active > 0 && (
@@ -99,7 +99,7 @@ function ListingView({
         </div>
       </aside>
 
-      <div ref={listTop} className="min-w-0 scroll-mt-28">
+      <div ref={listTop} className="min-w-0 scroll-mt-32">
         <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
           <p className="text-[15px] text-ink-600" aria-live="polite">
             <strong className="text-navy-900">{result.total}</strong> product{result.total === 1 ? "" : "s"}

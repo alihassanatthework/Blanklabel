@@ -81,6 +81,9 @@ export function ProductCard({
           <p className="text-xs font-medium text-ink-600">
             {formatSize(p.widthIn, p.lengthIn)} in · {MATERIAL_LABEL[p.material]}
           </p>
+          <p className="mt-1 text-xs font-semibold tracking-wide text-ink-600">
+            SKU: <span className="font-bold text-navy-900">{p.sku}</span>
+          </p>
           <h3 className={cn("mt-1 leading-snug", compact ? "text-[15px]" : "text-base")} style={{ fontFamily: "var(--font-sans)" }}>
             <Link
               href={`/product/${p.slug}`}

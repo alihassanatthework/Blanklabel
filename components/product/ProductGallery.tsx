@@ -16,7 +16,7 @@ const VIEWS = [
 export function ProductGallery({ product: p }: { product: Product }) {
   const [view, setView] = useState<(typeof VIEWS)[number]["id"]>("front");
   return (
-    <div className="lg:sticky lg:top-[84px]">
+    <div className="lg:sticky lg:top-[100px]">
       <div className="relative mx-auto max-w-md overflow-hidden rounded-[20px] border border-line bg-white p-6 sm:p-10 lg:max-w-none">
         <AnimatePresence mode="wait" initial={false}>
           <m.div key={view} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.15 }}>
