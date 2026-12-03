@@ -33,6 +33,8 @@ export const metadata: Metadata = pageMetadata({
 });
 
 // Homepage: 16 blocks in spec order (announcement bar, header and footer come from the layout).
+export const revalidate = 60;
+
 export default async function Home() {
   const [products, categories, printers, site, faqs, reviews, news, featured] = await Promise.all([
     getAllProducts(),

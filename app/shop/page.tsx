@@ -11,6 +11,8 @@ export const metadata: Metadata = pageMetadata({
   path: "/shop",
 });
 
+export const revalidate = 60;
+
 export default async function ShopPage() {
   const initial = await getProducts();
   return (

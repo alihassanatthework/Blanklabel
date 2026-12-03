@@ -16,6 +16,8 @@ import { perLabelMoney } from "@/lib/utils";
 type Params = { slug: string };
 
 // Unknown slugs render on demand so old product URLs can be redirected (WooCommerce slugs, earlier demo slugs).
+export const revalidate = 60;
+
 export const dynamicParams = true;
 
 export async function generateStaticParams(): Promise<Params[]> {
