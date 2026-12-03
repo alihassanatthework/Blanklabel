@@ -11,6 +11,7 @@ import { Button, ButtonLink } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import { Tabs } from "@/components/ui/Tabs";
 import { useAccountExtras } from "@/lib/store/account";
+import { lineOption } from "@/lib/pricing";
 import { useCart } from "@/lib/store/cart";
 import { useUi } from "@/lib/store/ui";
 import { cn, money } from "@/lib/utils";
@@ -99,11 +100,11 @@ export function AccountView() {
         const p = byId(l.productId);
         return (
           p && (
-            <li key={l.productId} className="flex items-center gap-2 rounded-[10px] bg-bg py-1 pr-3 pl-1 text-sm">
+            <li key={`${l.productId}:${l.option ?? ""}`} className="flex items-center gap-2 rounded-[10px] bg-bg py-1 pr-3 pl-1 text-sm">
               <span className="w-10 rounded-[6px] bg-white p-0.5">
                 <ProductVisual {...visualProps(p)} size="sm" />
               </span>
-              {l.qty} × {p.shortName}
+              {l.qty} × {p.shortName} ({lineOption(p, l.option).label})
             </li>
           )
         );
@@ -236,7 +237,7 @@ export function AccountView() {
                           size="sm"
                           className="mt-2"
                           onClick={() => {
-                            add(p.id, p.tiers[0].minQty);
+                            add(p.id, 1, p.tiers[0].minQty);
                             setCartOpen(true);
                           }}
                         >

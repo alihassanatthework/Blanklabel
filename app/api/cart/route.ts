@@ -2,13 +2,15 @@ import { NextResponse } from "next/server";
 import { z } from "zod";
 import { getCurrentUser } from "@/lib/server/auth";
 import { getDb } from "@/lib/server/db";
+import { cartLineSchema } from "@/lib/server/commerce";
 import { fail, parseBody, sameOrigin } from "@/lib/server/http";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
-type Line = { productId: string; qty: number };
-const lines = z.array(z.object({ productId: z.string().min(1).max(64), qty: z.number().int().min(1).max(10_000) })).max(100);
+type Line = { productId: string; qty: number; option?: number };
+const lines = z.array(cartLineSchema).max(100);
+const key = (l: Line) => `${l.productId}:${l.option ?? ""}`;
 
 /** GET /api/cart - the signed-in customer's saved cart (cross-device). */
 export async function GET() {
@@ -32,9 +34,13 @@ export async function POST(req: Request) {
   if ("res" in p) return p.res;
   const db = await getDb();
   const { rows } = await db.query<{ lines: Line[]; promo: string | null }>("select lines, promo from carts where user_id = $1", [user.id]);
-  const merged = new Map<string, number>((rows[0]?.lines ?? []).map((l) => [l.productId, l.qty]));
-  for (const l of p.data.lines) merged.set(l.productId, Math.max(merged.get(l.productId) ?? 0, l.qty));
-  const out = [...merged].map(([productId, qty]) => ({ productId, qty }));
+  // Same product + option: keep the larger quantity.
+  const merged = new Map<string, Line>((rows[0]?.lines ?? []).map((l) => [key(l), l]));
+  for (const l of p.data.lines) {
+    const prev = merged.get(key(l));
+    merged.set(key(l), { ...l, qty: Math.max(prev?.qty ?? 0, l.qty) });
+  }
+  const out = [...merged.values()];
   const promo = p.data.promo ?? rows[0]?.promo ?? null;
   await db.query(
     `insert into carts(user_id, lines, promo) values($1,$2::jsonb,$3)

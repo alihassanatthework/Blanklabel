@@ -4,39 +4,59 @@
     "sku": "BL-INT-PP",
     "slug": "ebay-paypal-labels-with-paper-receipts",
     "name": "eBay / PayPal Labels with Paper Receipts",
-    "shortName": "eBay/PayPal Integrated (100)",
+    "shortName": "eBay/PayPal Integrated",
     "categoryId": "integrated-shipping-labels",
     "format": "integrated",
     "material": "laser-inkjet",
     "widthIn": 8.5,
     "lengthIn": 11,
     "coreIn": null,
-    "labelsPerUnit": 100,
-    "unitName": "pack",
+    "labelsPerUnit": 1,
+    "unitName": "sheet",
     "labelsPerSheet": 1,
     "printers": [
       "laser-inkjet"
     ],
     "tiers": [
       {
-        "minQty": 1,
-        "unitPrice": 12.97,
-        "label": "1 pack"
+        "minQty": 25,
+        "unitPrice": 0.5188,
+        "label": "25 Sheets"
       },
       {
-        "minQty": 4,
-        "unitPrice": 11.67,
-        "label": "4 packs"
+        "minQty": 50,
+        "unitPrice": 0.3024,
+        "label": "50 Sheets"
       },
       {
-        "minQty": 10,
-        "unitPrice": 10.7,
-        "label": "10 packs"
+        "minQty": 100,
+        "unitPrice": 0.2163,
+        "label": "100 Sheets"
       },
       {
-        "minQty": 20,
-        "unitPrice": 9.73,
-        "label": "20 packs"
+        "minQty": 250,
+        "unitPrice": 0.1428,
+        "label": "250 Sheets"
+      },
+      {
+        "minQty": 500,
+        "unitPrice": 0.12548,
+        "label": "500 Sheets"
+      },
+      {
+        "minQty": 1000,
+        "unitPrice": 0.10274,
+        "label": "1,000 Sheets"
+      },
+      {
+        "minQty": 2000,
+        "unitPrice": 0.09733499999999999,
+        "label": "2,000 Sheets"
+      },
+      {
+        "minQty": 6000,
+        "unitPrice": 0.090125,
+        "label": "6,000 Sheets"
       }
     ],
     "uses": [
@@ -52,9 +72,11 @@
     ],
     "specs": {
       "Material": "Laser/inkjet label paper",
+      "Label size": "4.50 x 7.50 in",
       "Sheet size": "8.5 x 11 in",
-      "Labels per sheet": "1 label + receipt",
-      "Sheets per pack": "100",
+      "Labels & paper receipts per sheet": "1",
+      "Type": "Self-adhesive with paper receipt",
+      "Compatible software": "PayPal, eBay, ShipStation",
       "Adhesive": "Permanent"
     },
     "badges": [
@@ -73,46 +95,67 @@
     ],
     "sortRank": 4,
     "createdAt": "2024-03-02",
-    "isDemoPrice": true
+    "optionName": "Sheet Quantity",
+    "isDemoPrice": false
   },
   {
     "id": "p-int-fe",
     "sku": "BL-INT-FE",
-    "slug": "universal-shipping-labels-fedex-ups-paper-receipts",
+    "slug": "universal-shipping-labels-for-fedex-ups-with-paper-receipts",
     "name": "Universal Shipping Labels for FedEx / UPS with Paper Receipts",
-    "shortName": "FedEx/UPS Integrated (100)",
+    "shortName": "FedEx/UPS Integrated",
     "categoryId": "integrated-shipping-labels",
     "format": "integrated",
     "material": "laser-inkjet",
     "widthIn": 8.5,
     "lengthIn": 11,
     "coreIn": null,
-    "labelsPerUnit": 100,
-    "unitName": "pack",
+    "labelsPerUnit": 1,
+    "unitName": "sheet",
     "labelsPerSheet": 1,
     "printers": [
       "laser-inkjet"
     ],
     "tiers": [
       {
-        "minQty": 1,
-        "unitPrice": 12.97,
-        "label": "1 pack"
+        "minQty": 25,
+        "unitPrice": 0.5188,
+        "label": "25 Sheets"
       },
       {
-        "minQty": 4,
-        "unitPrice": 11.67,
-        "label": "4 packs"
+        "minQty": 50,
+        "unitPrice": 0.3024,
+        "label": "50 Sheets"
       },
       {
-        "minQty": 10,
-        "unitPrice": 10.7,
-        "label": "10 packs"
+        "minQty": 100,
+        "unitPrice": 0.2163,
+        "label": "100 Sheets"
       },
       {
-        "minQty": 20,
-        "unitPrice": 9.73,
-        "label": "20 packs"
+        "minQty": 250,
+        "unitPrice": 0.1428,
+        "label": "250 Sheets"
+      },
+      {
+        "minQty": 500,
+        "unitPrice": 0.12548,
+        "label": "500 Sheets"
+      },
+      {
+        "minQty": 1000,
+        "unitPrice": 0.10274,
+        "label": "1,000 Sheets"
+      },
+      {
+        "minQty": 2000,
+        "unitPrice": 0.09733499999999999,
+        "label": "2,000 Sheets"
+      },
+      {
+        "minQty": 6000,
+        "unitPrice": 0.090125,
+        "label": "6,000 Sheets"
       }
     ],
     "uses": [
@@ -130,7 +173,6 @@
       "Material": "Laser/inkjet label paper",
       "Sheet size": "8.5 x 11 in",
       "Labels per sheet": "1 label + receipt",
-      "Sheets per pack": "100",
       "Adhesive": "Permanent"
     },
     "badges": [
@@ -146,46 +188,67 @@
     ],
     "sortRank": 9,
     "createdAt": "2024-03-02",
+    "optionName": "Sheet Quantity",
     "isDemoPrice": true
   },
   {
     "id": "p-int-cns",
     "sku": "BL-INT-CNS",
-    "slug": "usps-click-n-ship-labels-paper-receipts",
+    "slug": "usps-click-n-ship-labels-with-paper-receipts",
     "name": "USPS Click-N-Ship Labels with Paper Receipts",
-    "shortName": "USPS Click-N-Ship Integrated (100)",
+    "shortName": "USPS Click-N-Ship Integrated",
     "categoryId": "integrated-shipping-labels",
     "format": "integrated",
     "material": "laser-inkjet",
     "widthIn": 8.5,
     "lengthIn": 11,
     "coreIn": null,
-    "labelsPerUnit": 100,
-    "unitName": "pack",
+    "labelsPerUnit": 1,
+    "unitName": "sheet",
     "labelsPerSheet": 1,
     "printers": [
       "laser-inkjet"
     ],
     "tiers": [
       {
-        "minQty": 1,
-        "unitPrice": 12.97,
-        "label": "1 pack"
+        "minQty": 25,
+        "unitPrice": 0.5188,
+        "label": "25 Sheets"
       },
       {
-        "minQty": 4,
-        "unitPrice": 11.67,
-        "label": "4 packs"
+        "minQty": 50,
+        "unitPrice": 0.3024,
+        "label": "50 Sheets"
       },
       {
-        "minQty": 10,
-        "unitPrice": 10.7,
-        "label": "10 packs"
+        "minQty": 100,
+        "unitPrice": 0.2163,
+        "label": "100 Sheets"
       },
       {
-        "minQty": 20,
-        "unitPrice": 9.73,
-        "label": "20 packs"
+        "minQty": 250,
+        "unitPrice": 0.1428,
+        "label": "250 Sheets"
+      },
+      {
+        "minQty": 500,
+        "unitPrice": 0.12548,
+        "label": "500 Sheets"
+      },
+      {
+        "minQty": 1000,
+        "unitPrice": 0.10274,
+        "label": "1,000 Sheets"
+      },
+      {
+        "minQty": 2000,
+        "unitPrice": 0.09733499999999999,
+        "label": "2,000 Sheets"
+      },
+      {
+        "minQty": 6000,
+        "unitPrice": 0.090125,
+        "label": "6,000 Sheets"
       }
     ],
     "uses": [
@@ -203,7 +266,6 @@
       "Material": "Laser/inkjet label paper",
       "Sheet size": "8.5 x 11 in",
       "Labels per sheet": "1 label + receipt",
-      "Sheets per pack": "100",
       "Adhesive": "Permanent"
     },
     "badges": [
@@ -219,46 +281,67 @@
     ],
     "sortRank": 10,
     "createdAt": "2024-03-02",
+    "optionName": "Sheet Quantity",
     "isDemoPrice": true
   },
   {
     "id": "p-sl-1v",
     "sku": "BL-SL-1V",
-    "slug": "1-label-per-sheet-single-vertical-back-cut-8-5x11",
+    "slug": "1-label-per-sheet-with-single-vertical-back-cut-8-50-x-11-00",
     "name": "1 Label Per Sheet with Single Vertical Back Cut - 8.50 x 11.00",
-    "shortName": "Full Sheet 8.5x11 (100)",
+    "shortName": "Full Sheet 8.5x11",
     "categoryId": "sheet-labels",
     "format": "sheet",
     "material": "laser-inkjet",
     "widthIn": 8.5,
     "lengthIn": 11,
     "coreIn": null,
-    "labelsPerUnit": 100,
-    "unitName": "pack",
+    "labelsPerUnit": 1,
+    "unitName": "sheet",
     "labelsPerSheet": 1,
     "printers": [
       "laser-inkjet"
     ],
     "tiers": [
       {
-        "minQty": 1,
-        "unitPrice": 12.97,
-        "label": "1 pack"
+        "minQty": 25,
+        "unitPrice": 0.5188,
+        "label": "25 Sheets"
       },
       {
-        "minQty": 4,
-        "unitPrice": 11.67,
-        "label": "4 packs"
+        "minQty": 50,
+        "unitPrice": 0.3024,
+        "label": "50 Sheets"
       },
       {
-        "minQty": 10,
-        "unitPrice": 10.7,
-        "label": "10 packs"
+        "minQty": 100,
+        "unitPrice": 0.2163,
+        "label": "100 Sheets"
       },
       {
-        "minQty": 20,
-        "unitPrice": 9.73,
-        "label": "20 packs"
+        "minQty": 250,
+        "unitPrice": 0.1428,
+        "label": "250 Sheets"
+      },
+      {
+        "minQty": 500,
+        "unitPrice": 0.12548,
+        "label": "500 Sheets"
+      },
+      {
+        "minQty": 1000,
+        "unitPrice": 0.10274,
+        "label": "1,000 Sheets"
+      },
+      {
+        "minQty": 2000,
+        "unitPrice": 0.09733499999999999,
+        "label": "2,000 Sheets"
+      },
+      {
+        "minQty": 6000,
+        "unitPrice": 0.090125,
+        "label": "6,000 Sheets"
       }
     ],
     "uses": [
@@ -277,7 +360,6 @@
       "Material": "Laser/inkjet label paper",
       "Label size": "8.5 x 11 in",
       "Labels per sheet": "1",
-      "Sheets per pack": "100",
       "Back cut": "Single vertical"
     },
     "badges": [
@@ -294,12 +376,13 @@
     ],
     "sortRank": 12,
     "createdAt": "2023-11-10",
+    "optionName": "Sheet Quantity",
     "isDemoPrice": true
   },
   {
     "id": "p-dtr-1-20010",
     "sku": "BL-DTR-1-20010",
-    "slug": "2x1-direct-thermal-labels-1-inch-cores-32-rolls",
+    "slug": "2-x-1-direct-thermal-labels-on-1-cores-32-rolls-in-case",
     "name": "2 x 1 Direct Thermal Labels on 1 inch Cores (32 Rolls in Case)",
     "shortName": "2x1 DT Rolls (case of 32)",
     "categoryId": "direct-thermal-rolls",
@@ -308,7 +391,7 @@
     "widthIn": 2,
     "lengthIn": 1,
     "coreIn": 1,
-    "labelsPerUnit": 41600,
+    "labelsPerUnit": 44000,
     "unitName": "case",
     "rollsPerCase": 32,
     "printers": [
@@ -320,22 +403,22 @@
       {
         "minQty": 1,
         "unitPrice": 173.04,
-        "label": "1 case"
+        "label": "1 Case"
       },
       {
         "minQty": 2,
-        "unitPrice": 162.66,
-        "label": "2 cases"
+        "unitPrice": 162.225,
+        "label": "2 Cases"
       },
       {
-        "minQty": 4,
-        "unitPrice": 154.01,
-        "label": "4 cases"
+        "minQty": 30,
+        "unitPrice": 171.23766666666668,
+        "label": "30 Cases on a Pallet"
       },
       {
-        "minQty": 8,
-        "unitPrice": 145.35,
-        "label": "8 cases"
+        "minQty": 60,
+        "unitPrice": 162.225,
+        "label": "60 Cases on a Pallet"
       }
     ],
     "uses": [
@@ -345,7 +428,7 @@
     "features": [
       "No ribbon or ink needed",
       "1-inch core fits desktop printers",
-      "1,300 labels per roll, 32 rolls per case",
+      "1,375 labels per roll, 32 rolls per case",
       "Bright white direct thermal face paper",
       "Made in Charlotte, NC"
     ],
@@ -353,7 +436,7 @@
       "Material": "Direct thermal paper",
       "Label size": "2 x 1 in",
       "Core": "1 in",
-      "Labels per roll": "1,300",
+      "Labels per roll": "1,375",
       "Rolls per case": "32",
       "Adhesive": "Permanent",
       "Perforated": "Yes"
@@ -374,12 +457,13 @@
     ],
     "sortRank": 5,
     "createdAt": "2023-06-15",
-    "isDemoPrice": true
+    "optionName": "Case Quantity",
+    "isDemoPrice": false
   },
   {
     "id": "p-ttr-3-20010",
     "sku": "BL-TTR-3-20010",
-    "slug": "2x1-thermal-transfer-labels-3-inch-cores",
+    "slug": "2-x-1-thermal-transfer-labels-on-3-cores",
     "name": "2 x 1 Thermal Transfer Labels on 3 inch Cores",
     "shortName": "2x1 TT Rolls (case)",
     "categoryId": "thermal-transfer-rolls",
@@ -398,22 +482,22 @@
       {
         "minQty": 1,
         "unitPrice": 86.52,
-        "label": "1 case"
+        "label": "1 Case"
       },
       {
         "minQty": 2,
         "unitPrice": 81.33,
-        "label": "2 cases"
+        "label": "2 Cases"
       },
       {
         "minQty": 4,
         "unitPrice": 77,
-        "label": "4 cases"
+        "label": "4 Cases"
       },
       {
         "minQty": 8,
         "unitPrice": 72.68,
-        "label": "8 cases"
+        "label": "8 Cases"
       }
     ],
     "uses": [
@@ -450,6 +534,7 @@
     ],
     "sortRank": 11,
     "createdAt": "2023-06-15",
+    "optionName": "Case Quantity",
     "isDemoPrice": true
   },
   {
@@ -477,22 +562,22 @@
       {
         "minQty": 1,
         "unitPrice": 19.95,
-        "label": "1 stack"
+        "label": "1 Stack"
       },
       {
         "minQty": 4,
         "unitPrice": 17.95,
-        "label": "4 stacks"
+        "label": "4 Stacks"
       },
       {
         "minQty": 12,
         "unitPrice": 16.45,
-        "label": "12 stacks"
+        "label": "12 Stacks"
       },
       {
         "minQty": 24,
         "unitPrice": 14.95,
-        "label": "24 stacks (case)"
+        "label": "24 Stacks (Case)"
       }
     ],
     "uses": [
@@ -527,6 +612,7 @@
     ],
     "sortRank": 1,
     "createdAt": "2024-01-20",
+    "optionName": "Stack Quantity",
     "isDemoPrice": true
   },
   {
@@ -554,22 +640,22 @@
       {
         "minQty": 1,
         "unitPrice": 64.95,
-        "label": "1 stack"
+        "label": "1 Stack"
       },
       {
         "minQty": 4,
         "unitPrice": 58.46,
-        "label": "4 stacks"
+        "label": "4 Stacks"
       },
       {
         "minQty": 8,
         "unitPrice": 53.58,
-        "label": "8 stacks"
+        "label": "8 Stacks"
       },
       {
         "minQty": 16,
         "unitPrice": 48.71,
-        "label": "16 stacks (case)"
+        "label": "16 Stacks (Case)"
       }
     ],
     "uses": [
@@ -606,6 +692,7 @@
     ],
     "sortRank": 2,
     "createdAt": "2024-05-08",
+    "optionName": "Stack Quantity",
     "isDemoPrice": true
   },
   {
@@ -630,22 +717,22 @@
       {
         "minQty": 1,
         "unitPrice": 49.95,
-        "label": "1 stack"
+        "label": "1 Stack"
       },
       {
         "minQty": 4,
         "unitPrice": 44.96,
-        "label": "4 stacks"
+        "label": "4 Stacks"
       },
       {
         "minQty": 12,
         "unitPrice": 41.21,
-        "label": "12 stacks"
+        "label": "12 Stacks"
       },
       {
         "minQty": 24,
         "unitPrice": 37.46,
-        "label": "24 stacks (case)"
+        "label": "24 Stacks (Case)"
       }
     ],
     "uses": [
@@ -681,6 +768,7 @@
     ],
     "sortRank": 13,
     "createdAt": "2024-07-01",
+    "optionName": "Stack Quantity",
     "isDemoPrice": true
   },
   {
@@ -709,22 +797,22 @@
       {
         "minQty": 1,
         "unitPrice": 9.95,
-        "label": "1 roll"
+        "label": "1 Roll"
       },
       {
         "minQty": 4,
         "unitPrice": 8.96,
-        "label": "4 rolls"
+        "label": "4 Rolls"
       },
       {
         "minQty": 12,
         "unitPrice": 8.21,
-        "label": "12 rolls"
+        "label": "12 Rolls"
       },
       {
         "minQty": 24,
         "unitPrice": 7.46,
-        "label": "24 rolls (case)"
+        "label": "24 Rolls (Case)"
       }
     ],
     "uses": [
@@ -761,6 +849,7 @@
     ],
     "sortRank": 3,
     "createdAt": "2024-02-12",
+    "optionName": "Roll Quantity",
     "isDemoPrice": true
   },
   {
@@ -784,22 +873,22 @@
       {
         "minQty": 1,
         "unitPrice": 29.95,
-        "label": "1 roll"
+        "label": "1 Roll"
       },
       {
         "minQty": 4,
         "unitPrice": 26.96,
-        "label": "4 rolls"
+        "label": "4 Rolls"
       },
       {
         "minQty": 12,
         "unitPrice": 24.71,
-        "label": "12 rolls"
+        "label": "12 Rolls"
       },
       {
         "minQty": 24,
         "unitPrice": 22.46,
-        "label": "24 rolls (case)"
+        "label": "24 Rolls (Case)"
       }
     ],
     "uses": [
@@ -835,6 +924,7 @@
     ],
     "sortRank": 7,
     "createdAt": "2024-04-18",
+    "optionName": "Roll Quantity",
     "isDemoPrice": true
   },
   {
@@ -860,22 +950,22 @@
       {
         "minQty": 1,
         "unitPrice": 8.95,
-        "label": "1 roll"
+        "label": "1 Roll"
       },
       {
         "minQty": 4,
         "unitPrice": 8.06,
-        "label": "4 rolls"
+        "label": "4 Rolls"
       },
       {
         "minQty": 12,
         "unitPrice": 7.38,
-        "label": "12 rolls"
+        "label": "12 Rolls"
       },
       {
         "minQty": 24,
         "unitPrice": 6.71,
-        "label": "24 rolls (case)"
+        "label": "24 Rolls (Case)"
       }
     ],
     "uses": [
@@ -912,6 +1002,7 @@
     ],
     "sortRank": 6,
     "createdAt": "2024-06-03",
+    "optionName": "Roll Quantity",
     "isDemoPrice": true
   },
   {
@@ -935,22 +1026,22 @@
       {
         "minQty": 1,
         "unitPrice": 34.95,
-        "label": "1 roll"
+        "label": "1 Roll"
       },
       {
         "minQty": 4,
         "unitPrice": 31.46,
-        "label": "4 rolls"
+        "label": "4 Rolls"
       },
       {
         "minQty": 12,
         "unitPrice": 28.83,
-        "label": "12 rolls"
+        "label": "12 Rolls"
       },
       {
         "minQty": 24,
         "unitPrice": 26.21,
-        "label": "24 rolls (case)"
+        "label": "24 Rolls (Case)"
       }
     ],
     "uses": [
@@ -986,6 +1077,7 @@
     ],
     "sortRank": 15,
     "createdAt": "2025-09-01",
+    "optionName": "Roll Quantity",
     "isDemoPrice": true
   },
   {
@@ -993,39 +1085,59 @@
     "sku": "BL-SL-30",
     "slug": "2-625x1-address-labels-30-per-sheet",
     "name": "2.625 x 1 Address Labels - 30 per Sheet",
-    "shortName": "Address Labels 30/sheet (100)",
+    "shortName": "Address Labels 30/sheet",
     "categoryId": "sheet-labels",
     "format": "sheet",
     "material": "laser-inkjet",
     "widthIn": 2.625,
     "lengthIn": 1,
     "coreIn": null,
-    "labelsPerUnit": 3000,
-    "unitName": "pack",
+    "labelsPerUnit": 30,
+    "unitName": "sheet",
     "labelsPerSheet": 30,
     "printers": [
       "laser-inkjet"
     ],
     "tiers": [
       {
-        "minQty": 1,
-        "unitPrice": 12.97,
-        "label": "1 pack"
+        "minQty": 25,
+        "unitPrice": 0.5188,
+        "label": "25 Sheets"
       },
       {
-        "minQty": 4,
-        "unitPrice": 11.67,
-        "label": "4 packs"
+        "minQty": 50,
+        "unitPrice": 0.3024,
+        "label": "50 Sheets"
       },
       {
-        "minQty": 10,
-        "unitPrice": 10.7,
-        "label": "10 packs"
+        "minQty": 100,
+        "unitPrice": 0.2163,
+        "label": "100 Sheets"
       },
       {
-        "minQty": 20,
-        "unitPrice": 9.73,
-        "label": "20 packs"
+        "minQty": 250,
+        "unitPrice": 0.1428,
+        "label": "250 Sheets"
+      },
+      {
+        "minQty": 500,
+        "unitPrice": 0.12548,
+        "label": "500 Sheets"
+      },
+      {
+        "minQty": 1000,
+        "unitPrice": 0.10274,
+        "label": "1,000 Sheets"
+      },
+      {
+        "minQty": 2000,
+        "unitPrice": 0.09733499999999999,
+        "label": "2,000 Sheets"
+      },
+      {
+        "minQty": 6000,
+        "unitPrice": 0.090125,
+        "label": "6,000 Sheets"
       }
     ],
     "uses": [
@@ -1033,7 +1145,7 @@
     ],
     "description": "Standard 30-up 2.625 x 1 address labels on 8.5 x 11 sheets - compatible with the most common address label templates in Word and Google Docs.",
     "features": [
-      "30 labels per sheet, 3,000 per pack",
+      "30 labels per sheet",
       "Matches common 30-up templates",
       "Works in laser and inkjet printers",
       "Bright white face stock",
@@ -1043,7 +1155,6 @@
       "Material": "Laser/inkjet label paper",
       "Label size": "2.625 x 1 in",
       "Labels per sheet": "30",
-      "Sheets per pack": "100",
       "Adhesive": "Permanent"
     },
     "badges": [
@@ -1061,6 +1172,7 @@
     ],
     "sortRank": 8,
     "createdAt": "2024-08-20",
+    "optionName": "Sheet Quantity",
     "isDemoPrice": true
   },
   {
@@ -1068,39 +1180,59 @@
     "sku": "BL-SL-6FBA",
     "slug": "4x3-33-labels-6-per-sheet-fba",
     "name": "4 x 3.33 Labels - 6 per Sheet (FBA template)",
-    "shortName": "FBA Labels 6/sheet (100)",
+    "shortName": "FBA Labels 6/sheet",
     "categoryId": "sheet-labels",
     "format": "sheet",
     "material": "laser-inkjet",
     "widthIn": 4,
     "lengthIn": 3.33,
     "coreIn": null,
-    "labelsPerUnit": 600,
-    "unitName": "pack",
+    "labelsPerUnit": 6,
+    "unitName": "sheet",
     "labelsPerSheet": 6,
     "printers": [
       "laser-inkjet"
     ],
     "tiers": [
       {
-        "minQty": 1,
-        "unitPrice": 15.97,
-        "label": "1 pack"
+        "minQty": 25,
+        "unitPrice": 0.6388,
+        "label": "25 Sheets"
       },
       {
-        "minQty": 4,
-        "unitPrice": 14.37,
-        "label": "4 packs"
+        "minQty": 50,
+        "unitPrice": 0.3724,
+        "label": "50 Sheets"
       },
       {
-        "minQty": 10,
-        "unitPrice": 13.18,
-        "label": "10 packs"
+        "minQty": 100,
+        "unitPrice": 0.2663,
+        "label": "100 Sheets"
       },
       {
-        "minQty": 20,
-        "unitPrice": 11.98,
-        "label": "20 packs"
+        "minQty": 250,
+        "unitPrice": 0.17584,
+        "label": "250 Sheets"
+      },
+      {
+        "minQty": 500,
+        "unitPrice": 0.1545,
+        "label": "500 Sheets"
+      },
+      {
+        "minQty": 1000,
+        "unitPrice": 0.1265,
+        "label": "1,000 Sheets"
+      },
+      {
+        "minQty": 2000,
+        "unitPrice": 0.11985,
+        "label": "2,000 Sheets"
+      },
+      {
+        "minQty": 6000,
+        "unitPrice": 0.11097166666666668,
+        "label": "6,000 Sheets"
       }
     ],
     "uses": [
@@ -1109,7 +1241,7 @@
     ],
     "description": "Six 4 x 3.33 labels per 8.5 x 11 sheet - the Amazon FBA box-label layout. Print carton IDs and shipment labels straight from Seller Central.",
     "features": [
-      "6 labels per sheet, 600 per pack",
+      "6 labels per sheet",
       "Amazon FBA carton label layout",
       "Works in laser and inkjet printers",
       "High-tack permanent adhesive",
@@ -1119,7 +1251,6 @@
       "Material": "Laser/inkjet label paper",
       "Label size": "4 x 3.33 in",
       "Labels per sheet": "6",
-      "Sheets per pack": "100",
       "Adhesive": "Permanent"
     },
     "badges": [
@@ -1137,6 +1268,7 @@
     ],
     "sortRank": 6.5,
     "createdAt": "2024-09-14",
+    "optionName": "Sheet Quantity",
     "isDemoPrice": true
   },
   {
@@ -1144,39 +1276,59 @@
     "sku": "BL-SL-2H",
     "slug": "8-5x5-5-half-sheet-shipping-labels-2-per-sheet",
     "name": "8.5 x 5.5 Half-Sheet Shipping Labels - 2 per Sheet",
-    "shortName": "Half-Sheet 2/sheet (100)",
+    "shortName": "Half-Sheet 2/sheet",
     "categoryId": "sheet-labels",
     "format": "sheet",
     "material": "laser-inkjet",
     "widthIn": 8.5,
     "lengthIn": 5.5,
     "coreIn": null,
-    "labelsPerUnit": 200,
-    "unitName": "pack",
+    "labelsPerUnit": 2,
+    "unitName": "sheet",
     "labelsPerSheet": 2,
     "printers": [
       "laser-inkjet"
     ],
     "tiers": [
       {
-        "minQty": 1,
-        "unitPrice": 14.97,
-        "label": "1 pack"
+        "minQty": 25,
+        "unitPrice": 0.5988,
+        "label": "25 Sheets"
       },
       {
-        "minQty": 4,
-        "unitPrice": 13.47,
-        "label": "4 packs"
+        "minQty": 50,
+        "unitPrice": 0.349,
+        "label": "50 Sheets"
       },
       {
-        "minQty": 10,
-        "unitPrice": 12.35,
-        "label": "10 packs"
+        "minQty": 100,
+        "unitPrice": 0.24969999999999998,
+        "label": "100 Sheets"
       },
       {
-        "minQty": 20,
-        "unitPrice": 11.23,
-        "label": "20 packs"
+        "minQty": 250,
+        "unitPrice": 0.16484000000000001,
+        "label": "250 Sheets"
+      },
+      {
+        "minQty": 500,
+        "unitPrice": 0.14482,
+        "label": "500 Sheets"
+      },
+      {
+        "minQty": 1000,
+        "unitPrice": 0.11858,
+        "label": "1,000 Sheets"
+      },
+      {
+        "minQty": 2000,
+        "unitPrice": 0.112345,
+        "label": "2,000 Sheets"
+      },
+      {
+        "minQty": 6000,
+        "unitPrice": 0.10402166666666667,
+        "label": "6,000 Sheets"
       }
     ],
     "uses": [
@@ -1184,7 +1336,7 @@
     ],
     "description": "Two 8.5 x 5.5 half-sheet shipping labels per sheet - print two shipping labels at once on any office laser or inkjet printer.",
     "features": [
-      "2 labels per sheet, 200 per pack",
+      "2 labels per sheet",
       "Print two shipping labels per page",
       "Works in laser and inkjet printers",
       "Easy-release liner",
@@ -1194,7 +1346,6 @@
       "Material": "Laser/inkjet label paper",
       "Label size": "8.5 x 5.5 in",
       "Labels per sheet": "2",
-      "Sheets per pack": "100",
       "Adhesive": "Permanent"
     },
     "badges": [
@@ -1211,6 +1362,7 @@
     ],
     "sortRank": 14,
     "createdAt": "2025-10-01",
+    "optionName": "Sheet Quantity",
     "isDemoPrice": true
   }
 ]

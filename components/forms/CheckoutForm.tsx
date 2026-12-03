@@ -17,6 +17,8 @@ import { Card } from "@/components/ui/Card";
 import { Input } from "@/components/ui/Input";
 import { checkoutSchema, type CheckoutFormValues } from "@/lib/schemas";
 import { useCatalog } from "@/components/layout/CatalogProvider";
+import { lineOption } from "@/lib/pricing";
+import { lineKey } from "@/lib/store/cart";
 import { useHydrated } from "@/lib/store/ui";
 import { cn, money } from "@/lib/utils";
 
@@ -121,7 +123,7 @@ export function CheckoutForm() {
         if (err) throw new Error(err);
       }
       // Reuse the unpaid order on a retry (e.g. after a card decline) so it never double-reserves stock.
-      const fingerprint = JSON.stringify([v, lines.map((l) => [l.productId, l.qty]), promo]);
+      const fingerprint = JSON.stringify([v, lines.map((l) => [l.productId, l.option, l.qty]), promo]);
       let order = pending.current;
       if (!order || order.fingerprint !== fingerprint) {
         const res = await fetch("/api/checkout", {
@@ -129,7 +131,7 @@ export function CheckoutForm() {
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
             ...v,
-            lines: lines.map(({ productId, qty }) => ({ productId, qty })),
+            lines: lines.map(({ productId, qty, option }) => ({ productId, qty, option })),
             promo,
             replaces: order ? { orderNumber: order.orderNumber, token: order.token } : undefined,
           }),
@@ -316,7 +318,7 @@ export function CheckoutForm() {
             </div>
             <ul className="space-y-3">
               {lines.map((l) => (
-                <li key={l.productId} className="flex items-center gap-3">
+                <li key={lineKey(l)} className="flex items-center gap-3">
                   <span className="relative w-14 shrink-0 rounded-[8px] border border-line bg-bg p-1">
                     <ProductVisual {...visualProps(l.product)} size="sm" />
                     <span className="absolute -top-2 -right-2 flex size-5 items-center justify-center rounded-full bg-navy-700 text-[11px] font-bold text-white">
@@ -325,7 +327,12 @@ export function CheckoutForm() {
                   </span>
                   <span className="min-w-0 flex-1 truncate text-sm font-medium">
                     {l.product.shortName}
-                    {stock[l.productId] && !stock[l.productId].ok && <span className="block text-xs text-danger">Only {stock[l.productId].available} left</span>}
+                    <span className="block text-xs font-normal text-ink-600">{lineOption(l.product, l.option).label}</span>
+                    {stock[lineKey(l)] && !stock[lineKey(l)].ok && (
+                      <span className="block text-xs text-danger">
+                        Only {stock[lineKey(l)].available.toLocaleString("en-US")} {l.product.unitName}s left
+                      </span>
+                    )}
                   </span>
                 </li>
               ))}

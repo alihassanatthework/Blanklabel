@@ -66,6 +66,20 @@ Every simulated result shows a "Demo" indicator.
 | Search | Fuse.js over local data | — |
 
 
+## Continuity with the live store
+
+Returning customers should recognise their store. These parts deliberately follow blanklabels.com (checked December 2026):
+
+| Area | Live store | Here |
+| --- | --- | --- |
+| Header | Home · About ▾ (News, Materials & Colors) · Shop ▾ (Fanfold, Integrated, Rolls, Sheet) · My account ▾ (Cart, Checkout, Wishlist, Compare) · Contact Us · "0 Items" | Same items and names; "Shop" and "About" open their pages and their menus. Added: Shop by Printer, Custom Labels, Bulk & Business. Below 1280 px, Home and Bulk & Business move to the logo and the Shop menu (space). |
+| Footer | Company / Shop (Login / Register, My Account, Cart, Returns and Refunds, Shipping and Deliveries) / Contact (Address, Phone, E-Mail) | Same columns and link names, plus a Products column. `#contact` anchors still land on the contact details. |
+| Product options | A named dropdown per product: **Sheet Quantity** 25 / 50 / 100 / 250 / 500 / 1,000 / 2,000 / 6,000 Sheets, **Case Quantity** 1 Case / 2 Cases / 30 or 60 Cases on a Pallet; then Quantity; then Add to Cart | Same option names, option sets and order of steps, shown as cards with per-label price and savings. Each option has its exact price; the cart line stores the option (`option` = base units) and quantity, and the server prices `option price × quantity`. |
+| URLs | `/product/{slug}`, `/shop/category/...`, `/refund_returns`, `/wp-login.php`, `/my-account/...` | Live product slugs kept; old paths 301 to their pages (redirects table + `next.config.ts`). |
+
+Prices for eBay / PayPal Labels and the 2 x 1 direct thermal case are the live prices (`isDemoPrice: false`). Other products reuse the same option sets with assumed prices until the WooCommerce export is imported (plan F-01).
+Stock is counted in base units (sheets, stacks, rolls, cases). Migration 3 converts earlier pack-based data, saved carts and order lines.
+
 ## Production backend (P0 launch blockers, plan section 4)
 
 The storefront now runs on a real backend inside this Next.js app: Postgres, server-side pricing, stock reservation, Stripe, email, accounts and an admin area.

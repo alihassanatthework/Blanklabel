@@ -40,7 +40,8 @@ export interface OrderRow {
   email: string;
   status: string;
   paymentStatus: string;
-  lines: { productId: string; sku: string; name: string; qty: number; unitCents: number; lineCents: number }[];
+  /** qty = quantity of the option; option/units are base units per option and in total (absent on orders placed before options). */
+  lines: { productId: string; sku: string; name: string; qty: number; unitCents: number; lineCents: number; option?: number; optionLabel?: string; units?: number }[];
   subtotalCents: number;
   discountCents: number;
   shippingCents: number;
@@ -98,7 +99,7 @@ export async function createPendingOrder(input: CheckoutInput, userId: string | 
       const short = quote.lines.filter((l) => !l.ok);
       if (short.length)
         throw new CheckoutError("Some items just sold out or have limited stock.", 409, {
-          stock: short.map((l) => ({ productId: l.productId, name: l.name, requested: l.qty, available: l.available })),
+          stock: short.map((l) => ({ productId: l.productId, option: l.option, name: l.name, requested: l.units, available: l.available })),
         });
 
       if (quote.promo?.valid) {
@@ -116,13 +117,20 @@ export async function createPendingOrder(input: CheckoutInput, userId: string | 
          values('BL-' || nextval('order_seq'), $1,$2,$3,$4::jsonb,$5,$6,$7,$8,$9,$10,$11,$12::jsonb,$13::jsonb,$14,$15::jsonb)
          returning *`,
         [
-          lookupToken, userId, input.email, JSON.stringify(quote.lines.map(({ productId, sku, name, qty, unitCents, lineCents }) => ({ productId, sku, name, qty, unitCents, lineCents }))),
+          lookupToken, userId, input.email, JSON.stringify(
+            quote.lines.map(({ productId, sku, name, qty, option, optionLabel, units, unitCents, lineCents }) => ({
+              productId, sku, name, qty, option, optionLabel, units, unitCents, lineCents,
+            })),
+          ),
           quote.subtotalCents, quote.discountCents, quote.shippingCents, quote.taxCents, quote.totalCents,
           quote.promo?.valid ? quote.promo.code : null, input.delivery, JSON.stringify(customer), JSON.stringify(address), expires, event("Order created, awaiting payment"),
         ],
       );
       const order = mapOrder(rows[0]);
-      await reserveStock(t, order.id, quote.lines.map((l) => ({ sku: l.sku, qty: l.qty })));
+      // Stock is held in base units (sheets, cases ...): one reservation per SKU for all its option lines.
+      const unitsBySku = new Map<string, number>();
+      for (const l of quote.lines) unitsBySku.set(l.sku, (unitsBySku.get(l.sku) ?? 0) + l.units);
+      await reserveStock(t, order.id, [...unitsBySku].map(([sku, qty]) => ({ sku, qty })));
       return { order, quote };
     });
   } catch (e) {
@@ -245,8 +253,9 @@ export async function refundOrder(orderId: string, amountCents: number | null, r
     );
     if (restock && full) {
       for (const l of o.lines) {
-        await t.query("update inventory set on_hand = on_hand + $2 where sku = $1", [l.sku, l.qty]);
-        await t.query("insert into inventory_movements(sku, qty, type, ref_type, ref_id, user_id, note) values($1,$2,'return','order',$3,$4,$5)", [l.sku, l.qty, orderId, userId, reason]);
+        const units = l.units ?? l.qty; // base units; orders placed before options stored units in qty
+        await t.query("update inventory set on_hand = on_hand + $2 where sku = $1", [l.sku, units]);
+        await t.query("insert into inventory_movements(sku, qty, type, ref_type, ref_id, user_id, note) values($1,$2,'return','order',$3,$4,$5)", [l.sku, units, orderId, userId, reason]);
       }
     }
   });

@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
 import { BoughtTogether } from "@/components/product/BoughtTogether";
 import { BuyBox } from "@/components/product/BuyBox";
 import { ProductHeader } from "@/components/product/ProductHeader";
@@ -9,13 +8,15 @@ import { ProductTabs } from "@/components/product/ProductTabs";
 import { Breadcrumbs } from "@/components/ui/misc";
 import { getAllProducts, getCategories, getProductBySlug, getRelatedProducts, getReviews, getSiteConfig } from "@/lib/data";
 import { categoryHref } from "@/lib/data/categories";
+import { redirectOrNotFound } from "@/lib/server/redirects";
 import { breadcrumbJsonLd, JsonLd, pageMetadata, productJsonLd } from "@/lib/seo";
 import { fromPerLabel } from "@/lib/pricing";
 import { perLabelMoney } from "@/lib/utils";
 
 type Params = { slug: string };
 
-export const dynamicParams = false;
+// Unknown slugs render on demand so old product URLs can be redirected (WooCommerce slugs, earlier demo slugs).
+export const dynamicParams = true;
 
 export async function generateStaticParams(): Promise<Params[]> {
   return (await getAllProducts()).map((p) => ({ slug: p.slug }));
@@ -32,8 +33,9 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
 }
 
 export default async function ProductPage({ params }: { params: Promise<Params> }) {
-  const p = await getProductBySlug((await params).slug);
-  if (!p) notFound();
+  const { slug } = await params;
+  const p = await getProductBySlug(slug);
+  if (!p) return redirectOrNotFound(`/product/${slug}`);
   const [categories, related, site, reviews] = await Promise.all([getCategories(), getRelatedProducts(p.id, 8), getSiteConfig(), getReviews()]);
   const cat = categories.find((c) => c.id === p.categoryId)!;
   const parent = categories.find((c) => c.id === cat.parentId);

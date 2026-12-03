@@ -27,3 +27,7 @@ export function randomRef(prefix: string, digits: number) {
 }
 
 export const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
+
+/** "1 label per sheet" / "500 labels per stack". */
+export const labelsPer = (p: { labelsPerUnit: number; unitName: string }) =>
+  `${formatInt(p.labelsPerUnit)} ${p.labelsPerUnit === 1 ? "label" : "labels"} per ${p.unitName}`;

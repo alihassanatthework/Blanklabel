@@ -16,6 +16,11 @@ const LEGACY_REDIRECTS: [string, string][] = [
   ["/shipping-policy", "/shipping"],
   ["/privacy", "/privacy-policy"],
   ["/terms", "/terms-and-conditions"],
+  // Live-store links (footer and My account menu) that are not real routes here.
+  ["/refund_returns", "/returns"],
+  ["/wp-login.php", "/login"],
+  ["/my-account/wishlist", "/wishlist"],
+  ["/my-account/compare", "/compare"],
 ];
 
 /** Seeds an empty database. Never touches existing data. */
@@ -34,9 +39,11 @@ export async function seedIfEmpty(db: Db) {
         p.categoryId,
         JSON.stringify(p),
       ]);
-      await t.query(`insert into inventory(sku, on_hand) values($1,$2)`, [p.sku, stock]);
-      if (stock > 0)
-        await t.query(`insert into inventory_movements(sku, qty, type, note) values($1,$2,'receipt','Initial seed stock')`, [p.sku, stock]);
+      // Stock is held in base units (sheets, cases ...); SEED_STOCK counts the product's smallest option.
+      const units = stock * p.tiers[0].minQty;
+      await t.query(`insert into inventory(sku, on_hand) values($1,$2)`, [p.sku, units]);
+      if (units > 0)
+        await t.query(`insert into inventory_movements(sku, qty, type, note) values($1,$2,'receipt','Initial seed stock')`, [p.sku, units]);
     }
     for (const [code, rate] of Object.entries(siteJson.promoCodes as Record<string, number>)) {
       await t.query(`insert into promo_codes(code, type, value) values($1,'percent',$2) on conflict do nothing`, [code, Math.round(rate * 100)]);

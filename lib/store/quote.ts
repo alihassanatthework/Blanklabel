@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { useCart } from "./cart";
 
 export interface ServerQuote {
-  lines: { productId: string; qty: number; unitCents: number; lineCents: number; available: number; ok: boolean }[];
+  lines: { productId: string; qty: number; option?: number; units: number; unitCents: number; lineCents: number; available: number; ok: boolean }[];
   subtotalCents: number;
   discountCents: number;
   shippingCents: number;
@@ -16,7 +16,7 @@ export interface ServerQuote {
 }
 
 export async function fetchQuote(body: {
-  lines: { productId: string; qty: number }[];
+  lines: { productId: string; qty: number; option?: number }[];
   promo?: string | null;
   delivery?: "ground" | "expedited";
   state?: string | null;

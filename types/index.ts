@@ -37,7 +37,9 @@ export interface Product {
   lengthIn: number;
   coreIn?: 1 | 3 | null;
   labelsPerUnit: number;
-  unitName: string; // 'stack' | 'roll' | 'case' | 'pack'
+  unitName: string; // base unit: 'sheet' | 'stack' | 'roll' | 'case'
+  /** Live store's option label, e.g. "Sheet Quantity" / "Case Quantity". Each tier is one option. */
+  optionName: string;
   labelsPerSheet?: number;
   rollsPerCase?: number;
   printers: PrinterId[];
@@ -153,7 +155,10 @@ export interface Swatch {
 
 export interface OrderLine {
   productId: string;
+  /** Number of the chosen option (WooCommerce-style quantity). */
   qty: number;
+  /** Base units in the chosen option (e.g. 500 for "500 Sheets"); identifies the variant. */
+  option?: number;
 }
 
 export interface Order {

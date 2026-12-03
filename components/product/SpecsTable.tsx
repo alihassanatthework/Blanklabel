@@ -1,5 +1,5 @@
 import { MATERIAL_LABEL } from "@/lib/filters";
-import { formatInt, formatSize } from "@/lib/utils";
+import { formatSize, labelsPer } from "@/lib/utils";
 import type { Product } from "@/types";
 
 export function SpecsTable({ product: p }: { product: Product }) {
@@ -9,7 +9,8 @@ export function SpecsTable({ product: p }: { product: Product }) {
     ["Format", p.format === "roll" ? "Roll" : p.format === "fanfold" ? "Fanfold stack" : p.format === "sheet" ? "Sheet" : "Integrated sheet"],
     ...(p.specs["Label size"] ? [] : ([["Label size", `${formatSize(p.widthIn, p.lengthIn)} in`]] as [string, string][])),
     ...(p.specs.Material ? [] : ([["Material", MATERIAL_LABEL[p.material]]] as [string, string][])),
-    ["Sold by", `${p.unitName} (${formatInt(p.labelsPerUnit)} labels)`],
+    [p.optionName, p.tiers.map((t) => t.label).join(", ")],
+    ["Labels", labelsPer(p)],
   ];
   return (
     <div className="overflow-x-auto rounded-[12px] border border-line">

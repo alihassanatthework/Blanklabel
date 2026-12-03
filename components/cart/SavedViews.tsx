@@ -13,7 +13,7 @@ import { COMPARE_MAX, useCompare } from "@/lib/store/compare";
 import { useCart } from "@/lib/store/cart";
 import { useHydrated, useUi } from "@/lib/store/ui";
 import { useWishlist } from "@/lib/store/wishlist";
-import { formatInt, formatSize, perLabelMoney } from "@/lib/utils";
+import { formatSize, perLabelMoney, labelsPer } from "@/lib/utils";
 import type { Product } from "@/types";
 
 function Empty({ icon: Icon, title, text }: { icon: typeof Heart; title: string; text: string }) {
@@ -63,7 +63,8 @@ export function CompareView() {
     { label: "Material", get: (p) => MATERIAL_LABEL[p.material] },
     { label: "Size", get: (p) => `${formatSize(p.widthIn, p.lengthIn)} in` },
     { label: "Core", get: (p) => (p.coreIn ? `${p.coreIn} in` : "N/A") },
-    { label: "Labels per pack", get: (p) => `${formatInt(p.labelsPerUnit)} per ${p.unitName}` },
+    { label: "Labels", get: (p) => labelsPer(p) },
+    { label: "Options", get: (p) => `${p.optionName}: ${p.tiers.map((t) => t.label).join(", ")}` },
     { label: "Printers", get: (p) => p.printers.map((x) => PRINTER_LABEL[x]).join(", ") },
   ];
 
@@ -104,7 +105,7 @@ export function CompareView() {
                       size="sm"
                       className="mt-3 w-full"
                       onClick={() => {
-                        add(p.id, p.tiers[0].minQty);
+                        add(p.id, 1, p.tiers[0].minQty);
                         setCartOpen(true);
                       }}
                     >

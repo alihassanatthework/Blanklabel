@@ -100,8 +100,9 @@ export async function saveProduct(fd: FormData) {
   const before = rows[0].data;
   const tiers = before.tiers.map((t, i) => {
     const price = num(fd.get(`tier${i}`));
-    if (!Number.isFinite(price) || price <= 0 || price > 100_000) throw new Error(`Invalid price for tier ${i + 1}`);
-    return { ...t, unitPrice: Math.round(price * 100) / 100 };
+    // The form edits the option price ("500 Sheets" = $62.74); stored per base unit so price x units is exact.
+    if (!Number.isFinite(price) || price <= 0 || price > 1_000_000) throw new Error(`Invalid price for ${t.label}`);
+    return { ...t, unitPrice: Math.round(price * 100) / 100 / t.minQty };
   });
   const after: Product = { ...before, tiers, name: String(fd.get("name") ?? before.name).trim().slice(0, 200) || before.name, description: String(fd.get("description") ?? before.description).slice(0, 4000) };
   await db.query("update products set data = $2::jsonb, status = $3, updated_at = now() where id = $1", [id, JSON.stringify(after), status]);
