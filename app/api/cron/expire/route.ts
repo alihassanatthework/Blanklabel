@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { getDb } from "@/lib/server/db";
+import { runDueJobs } from "@/lib/server/jobs";
 import { expireStaleOrders } from "@/lib/server/orders";
 
 export const runtime = "nodejs";
@@ -14,5 +15,6 @@ export async function GET(req: Request) {
   await db.query("delete from sessions where expires_at < now()");
   await db.query("delete from rate_limits where reset_at < now()");
   await db.query("delete from user_tokens where expires_at < now() - interval '7 days'");
-  return NextResponse.json({ expiredOrders: expired });
+  const jobs = await runDueJobs();
+  return NextResponse.json({ expiredOrders: expired, jobs });
 }

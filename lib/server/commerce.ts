@@ -26,6 +26,7 @@ export interface QuoteInput {
   promo?: string | null;
   delivery: "ground" | "expedited";
   state?: string | null;
+  email?: string | null;
 }
 
 export interface PricedLine {
@@ -77,30 +78,47 @@ interface PromoResult {
   info: { code: string; valid: boolean; message: string };
 }
 
-export async function evaluatePromo(q: Queryable, code: string | null | undefined, subtotalCents: number): Promise<PromoResult | null> {
+export interface PromoLine { productId: string; categoryId?: string; onSale?: boolean; qty: number; lineCents: number }
+type PromoRow = {
+  type: "percent" | "fixed" | "fixed_product" | "free_shipping"; value: number; min_spend_cents: number; max_spend_cents: number | null; usage_limit: number | null; used: number;
+  starts_at: Date | null; ends_at: Date | null; active: boolean; trashed_at: Date | null; individual_use: boolean; exclude_sale: boolean; product_ids: string[]; excluded_product_ids: string[];
+  category_ids: string[]; excluded_category_ids: string[]; allowed_emails: string[]; per_user_limit: number | null; limit_items: number | null; free_shipping: boolean; used_by: string[];
+};
+
+export async function evaluatePromo(q: Queryable, code: string | null | undefined, subtotalCents: number, ctx: { lines?: PromoLine[]; email?: string | null } = {}): Promise<PromoResult | null> {
   if (!code?.trim()) return null;
   const c = code.trim().toUpperCase();
-  const { rows } = await q.query<{
-    type: "percent" | "fixed" | "free_shipping";
-    value: number;
-    min_spend_cents: number;
-    usage_limit: number | null;
-    used: number;
-    starts_at: Date | null;
-    ends_at: Date | null;
-    active: boolean;
-  }>("select type, value, min_spend_cents, usage_limit, used, starts_at, ends_at, active from promo_codes where code = $1", [c]);
+  const { rows } = await q.query<PromoRow>("select * from promo_codes where code = $1", [c]);
   const p = rows[0];
   const bad = (message: string): PromoResult => ({ discountCents: 0, freeShipping: false, info: { code: c, valid: false, message } });
   const now = Date.now();
-  if (!p || !p.active) return bad("That code isn't valid.");
+  if (!p || !p.active || p.trashed_at) return bad("That code isn't valid.");
   if (p.starts_at && new Date(p.starts_at).getTime() > now) return bad("That code isn't active yet.");
   if (p.ends_at && new Date(p.ends_at).getTime() < now) return bad("That code has expired.");
   if (p.usage_limit !== null && p.used >= p.usage_limit) return bad("That code has reached its usage limit.");
   if (subtotalCents < p.min_spend_cents) return bad(`Spend $${(p.min_spend_cents / 100).toFixed(2)} or more to use this code.`);
-  const discountCents =
-    p.type === "percent" ? Math.round((subtotalCents * p.value) / 100) : p.type === "fixed" ? Math.min(p.value, subtotalCents) : 0;
-  return { discountCents, freeShipping: p.type === "free_shipping", info: { code: c, valid: true, message: "Code applied." } };
+  if (p.max_spend_cents && subtotalCents > p.max_spend_cents) return bad(`This code is only valid for orders up to $${(p.max_spend_cents / 100).toFixed(2)}.`);
+  const email = ctx.email?.trim().toLowerCase();
+  if (p.allowed_emails?.length && email && !p.allowed_emails.map((e) => e.toLowerCase()).some((e) => e === email || (e.startsWith("*@") && email.endsWith(e.slice(1))))) return bad("That code isn't available for your email address.");
+  if (p.per_user_limit && email && (p.used_by ?? []).filter((e) => e === email).length >= p.per_user_limit) return bad("You have already used this code the maximum number of times.");
+  // Eligible lines (product / category restrictions and the exclude-sale-items rule).
+  const lines = ctx.lines ?? [];
+  const eligible = lines.filter((l) =>
+    (!p.product_ids?.length || p.product_ids.includes(l.productId)) && !(p.excluded_product_ids ?? []).includes(l.productId) &&
+    (!p.category_ids?.length || (l.categoryId && p.category_ids.includes(l.categoryId))) && !(l.categoryId && (p.excluded_category_ids ?? []).includes(l.categoryId)) &&
+    !(p.exclude_sale && l.onSale));
+  const restricted = !!(p.product_ids?.length || p.excluded_product_ids?.length || p.category_ids?.length || p.excluded_category_ids?.length || p.exclude_sale);
+  if (restricted && lines.length && eligible.length === 0) return bad("This code doesn't apply to the items in your cart.");
+  const base = restricted && lines.length ? eligible.reduce((s, l) => s + l.lineCents, 0) : subtotalCents;
+  let discountCents = 0;
+  if (p.type === "percent") discountCents = Math.round((base * p.value) / 100);
+  else if (p.type === "fixed") discountCents = Math.min(p.value, base);
+  else if (p.type === "fixed_product") {
+    let items = eligible.reduce((s, l) => s + l.qty, 0);
+    if (p.limit_items) items = Math.min(items, p.limit_items);
+    discountCents = Math.min(p.value * items, base);
+  }
+  return { discountCents, freeShipping: p.type === "free_shipping" || p.free_shipping, info: { code: c, valid: true, message: "Code applied." } };
 }
 
 export function shippingFor(s: AppSettings["shipping"], delivery: "ground" | "expedited", state: string | null | undefined, subtotalAfterDiscount: number, freeShippingPromo: boolean) {
@@ -155,7 +173,8 @@ export async function priceCart(input: QuoteInput, q?: Queryable): Promise<Quote
   for (const l of lines) unitsByProduct.set(l.productId, (unitsByProduct.get(l.productId) ?? 0) + l.units);
   for (const l of lines) l.ok = unitsByProduct.get(l.productId)! <= l.available;
   const subtotalCents = lines.reduce((s, l) => s + l.lineCents, 0);
-  const promo = await evaluatePromo(db, input.promo, subtotalCents);
+  const promoLines: PromoLine[] = lines.map((l) => ({ productId: l.productId, categoryId: products.get(l.productId)?.data.categoryId, onSale: !!products.get(l.productId)?.data.onSale, qty: l.qty, lineCents: l.lineCents }));
+  const promo = await evaluatePromo(db, input.promo, subtotalCents, { lines: promoLines, email: input.email });
   const discountCents = Math.min(promo?.discountCents ?? 0, subtotalCents);
   const state = input.state?.toUpperCase() ?? null;
   const shippingCents = lines.length ? shippingFor(settings.shipping, input.delivery, state, subtotalCents - discountCents, !!promo?.freeShipping) : 0;

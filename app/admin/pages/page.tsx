@@ -1,0 +1,6 @@
+import { PostList } from "@/components/admin/posts";
+import type { SP } from "@/lib/server/kit";
+
+export default async function Page({ searchParams }: { searchParams: Promise<SP> }) {
+  return <PostList type="page" sp={await searchParams} />;
+}

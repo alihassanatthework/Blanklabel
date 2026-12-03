@@ -5,6 +5,7 @@ import { getDb } from "@/lib/server/db";
 import { sendResetEmail, sendVerifyEmail } from "@/lib/server/email";
 import { audit, clientIp, fail, parseBody, rateLimit, sameOrigin } from "@/lib/server/http";
 import { hashPassword, newToken, sha256, verifyPassword } from "@/lib/server/password";
+import { verifyTotp } from "@/lib/server/totp";
 
 export const runtime = "nodejs";
 
@@ -19,7 +20,7 @@ const registerSchema = z.object({
   phone: z.string().trim().max(30).optional().default(""),
   website: z.string().max(0).optional(), // honeypot
 });
-const loginSchema = z.object({ email, password: z.string().min(1).max(200) });
+const loginSchema = z.object({ email, password: z.string().min(1).max(200), code: z.string().trim().max(40).optional() });
 const forgotSchema = z.object({ email });
 const resetSchema = z.object({ token: z.string().min(10).max(200), password });
 const verifySchema = z.object({ token: z.string().min(10).max(200) });
@@ -62,10 +63,12 @@ export async function POST(req: Request, ctx: { params: Promise<{ action: string
     case "login": {
       const p = await parseBody(req, loginSchema);
       if ("res" in p) return p.res;
-      const { email: em, password: pw } = p.data;
+      const { email: em, password: pw, code } = p.data;
+      const blocked = await db.query("select 1 from ip_blocks where ip = $1", [ip]);
+      if (blocked.rows[0]) return fail(403, "Access from this address is blocked.");
       if (!(await rateLimit(`login:${ip}`, 30, 900)) || !(await rateLimit(`login:${em}`, 10, 900))) return fail(429, "Too many sign-in attempts. Try again in a few minutes.");
-      const { rows } = await db.query<{ id: string; password_hash: string; failed_logins: number; locked_until: Date | null }>(
-        "select id, password_hash, failed_logins, locked_until from users where email = $1",
+      const { rows } = await db.query<{ id: string; password_hash: string; failed_logins: number; locked_until: Date | null; totp_enabled: boolean; totp_secret: string | null; recovery_codes: string[] }>(
+        "select id, password_hash, failed_logins, locked_until, totp_enabled, totp_secret, recovery_codes from users where email = $1 and trashed_at is null",
         [em],
       );
       const u = rows[0];
@@ -82,10 +85,18 @@ export async function POST(req: Request, ctx: { params: Promise<{ action: string
            where id = $1`,
           [u.id, MAX_FAILS, String(LOCK_MINUTES)],
         );
+        await audit(u.id, "login.failed", "user", u.id, undefined, undefined, ip);
         return generic();
       }
-      await db.query("update users set failed_logins = 0, locked_until = null where id = $1", [u.id]);
-      await startSession(u.id);
+      if (u.totp_enabled && u.totp_secret) {
+        if (!code) return fail(401, "Enter the 6-digit code from your authenticator app.", { needs2fa: true });
+        const recovery = (u.recovery_codes ?? []).includes(code.toLowerCase());
+        if (!verifyTotp(u.totp_secret, code) && !recovery) return fail(401, "That code is not correct.", { needs2fa: true });
+        if (recovery) await db.query("update users set recovery_codes = recovery_codes - $2 where id = $1", [u.id, code.toLowerCase()]);
+      }
+      await db.query("update users set failed_logins = 0, locked_until = null, last_login_at = now() where id = $1", [u.id]);
+      await audit(u.id, "login", "user", u.id, undefined, undefined, ip);
+      await startSession(u.id, { ua: req.headers.get("user-agent"), ip });
       return NextResponse.json({ ok: true });
     }
 

@@ -3,6 +3,7 @@ import { randomBytes } from "node:crypto";
 import { z } from "zod";
 import { cartLinesSchema, priceCart, US_STATES, type Quote } from "./commerce";
 import { getDb, type Queryable } from "./db";
+import { dispatch } from "./webhooks";
 import { sendOrderConfirmation, sendStaffNotice } from "./email";
 import { commitReservations, OutOfStockError, releaseReservations, reserveStock, StockShortageError } from "./inventory";
 import { cancelPayment, createPayment, refundPayment, type PaymentHandle } from "./payments";
@@ -95,7 +96,7 @@ export async function createPendingOrder(input: CheckoutInput, userId: string | 
   const settings = await getSettings(db);
   try {
     return await db.tx(async (t) => {
-      const quote = await priceCart({ lines: input.lines, promo: input.promo, delivery: input.delivery, state: input.state }, t);
+      const quote = await priceCart({ lines: input.lines, promo: input.promo, delivery: input.delivery, state: input.state, email: input.email }, t);
       if (quote.lines.length === 0) throw new CheckoutError("Those products are no longer available.", 409);
       if (quote.promo && !quote.promo.valid) throw new CheckoutError(quote.promo.message, 422, { field: "promo" });
       const short = quote.lines.filter((l) => !l.ok);
@@ -105,7 +106,7 @@ export async function createPendingOrder(input: CheckoutInput, userId: string | 
         });
 
       if (quote.promo?.valid) {
-        const u = await t.query("update promo_codes set used = used + 1 where code = $1 and (usage_limit is null or used < usage_limit)", [quote.promo.code]);
+        const u = await t.query("update promo_codes set used = used + 1, used_by = used_by || to_jsonb($2::text) where code = $1 and (usage_limit is null or used < usage_limit)", [quote.promo.code, input.email.trim().toLowerCase()]);
         if (u.rowCount === 0) throw new CheckoutError("That code has reached its usage limit.", 422, { field: "promo" });
       }
 
@@ -230,6 +231,7 @@ export async function markOrderPaid(orderId: string, paidCents: number, provider
       shippingCents: o.shippingCents, taxCents: o.taxCents, totalCents: o.totalCents, address: o.shippingAddress,
       lines: o.lines.map((l) => ({ name: l.name, qty: l.qty, lineCents: l.lineCents })),
     });
+    await dispatch("order.paid", { number: o.number, total_cents: o.totalCents, email: o.email, lines: o.lines });
     await sendStaffNotice(`New order ${o.number}`, `${o.customer.firstName} ${o.customer.lastName} - $${(o.totalCents / 100).toFixed(2)} - ${o.lines.length} line(s)`);
   }
   return outcome;

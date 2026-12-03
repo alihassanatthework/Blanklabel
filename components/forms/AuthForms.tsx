@@ -14,7 +14,7 @@ type Mode = "login" | "register" | "forgot" | "reset";
 async function post(action: string, body: unknown) {
   const res = await fetch(`/api/auth/${action}`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
   const data = await res.json().catch(() => ({}));
-  return { ok: res.ok, data: data as { error?: string; fields?: Record<string, string> } };
+  return { ok: res.ok, data: data as { error?: string; fields?: Record<string, string>; needs2fa?: boolean } };
 }
 
 /** Merge this device's cart into the saved cart, then adopt the merged result (cross-device cart). */
@@ -42,6 +42,7 @@ export function AuthForm({ mode }: { mode: Mode }) {
   const [error, setError] = useState<string | null>(null);
   const [fields, setFields] = useState<Record<string, string>>({});
   const [sent, setSent] = useState(false);
+  const [needs2fa, setNeeds2fa] = useState(false);
   const honeypot = useRef<HTMLInputElement>(null);
   const c = COPY[mode];
 
@@ -54,7 +55,8 @@ export function AuthForm({ mode }: { mode: Mode }) {
     setBusy(true);
     try {
       if (mode === "login") {
-        const r = await post("login", { email: get("email"), password: get("password") });
+        const r = await post("login", { email: get("email"), password: get("password"), code: get("code") || undefined });
+        if (r.data.needs2fa) setNeeds2fa(true);
         if (!r.ok) return setError(r.data.error ?? "Couldn't sign in.");
         await mergeCart();
         router.push(safeNext);
@@ -124,6 +126,9 @@ export function AuthForm({ mode }: { mode: Mode }) {
             hint={mode === "login" ? undefined : "At least 10 characters"}
             error={fields.password}
           />
+        )}
+        {mode === "login" && needs2fa && (
+          <Input name="code" label="Authentication code" autoComplete="one-time-code" inputMode="numeric" hint="From your authenticator app, or a recovery code" />
         )}
         {error && (
           <p role="alert" className="rounded-[10px] bg-danger/10 p-3 text-sm text-danger">

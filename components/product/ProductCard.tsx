@@ -48,7 +48,12 @@ export function ProductCard({
     >
       <div className={cn("relative bg-bg", list ? "sm:w-60 sm:shrink-0" : "", compact ? "p-4" : "p-5")}>
         <div className="transition-transform duration-[220ms] motion-safe:group-hover:scale-[1.04]">
-          <ProductVisual {...visualProps(p)} size={compact ? "sm" : "md"} />
+          {p.images?.[0] ? (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img src={p.images[0]} alt={p.name} loading="lazy" className="mx-auto aspect-[4/3] w-full object-contain" />
+          ) : (
+            <ProductVisual {...visualProps(p)} size={compact ? "sm" : "md"} />
+          )}
         </div>
         <div className="absolute top-3 left-3 flex flex-wrap gap-1.5">
           {p.badges

@@ -23,6 +23,8 @@ import {
   getSiteConfig,
 } from "@/lib/data";
 import { pageMetadata } from "@/lib/seo";
+import { BlockRenderer } from "@/components/blocks/BlockRenderer";
+import { homepageCfg, sectionActive, staticHomepage } from "@/lib/server/homepage";
 
 export const metadata: Metadata = pageMetadata({
   title: "Made in USA Shipping & Thermal Labels | BlankLabels.com",
@@ -45,22 +47,27 @@ export default async function Home() {
     getProductBySlug("4-x-6-direct-thermal-labels-fanfolded"),
   ]);
   const bestSellers = products.filter((p) => p.bestSeller).sort((a, b) => a.sortRank - b.sortRank);
-
+  const [hp, page] = await Promise.all([homepageCfg(), staticHomepage()]);
+  if (page) return <div className="container-x py-8 lg:py-12"><BlockRenderer blocks={page.content} /></div>;
+  const parts: Record<string, React.ReactNode> = {
+    hero: <Hero printers={printers} site={site} />,
+    trust: <TrustBar site={site} />,
+    categories: <CategoryGrid categories={categories} products={products} />,
+    bestsellers: <BestSellers products={bestSellers} />,
+    pricing: featured ? <PricingExplainer product={featured} /> : null,
+    why: <WhyUs />,
+    printers: <PrinterStrip printers={printers} />,
+    custom: <CustomBand />,
+    bulk: <BulkSample />,
+    reviews: <Reviews reviews={reviews} site={site} />,
+    materials: <MaterialsTeaser />,
+    faq: <FaqSection faqs={faqs} />,
+    news: <NewsTeaser news={news} />,
+    cms: hp.blocks.length ? <div className="container-x py-8"><BlockRenderer blocks={hp.blocks} /></div> : null,
+  };
   return (
     <>
-      <Hero printers={printers} site={site} />
-      <TrustBar site={site} />
-      <CategoryGrid categories={categories} products={products} />
-      <BestSellers products={bestSellers} />
-      {featured && <PricingExplainer product={featured} />}
-      <WhyUs />
-      <PrinterStrip printers={printers} />
-      <CustomBand />
-      <BulkSample />
-      <Reviews reviews={reviews} site={site} />
-      <MaterialsTeaser />
-      <FaqSection faqs={faqs} />
-      <NewsTeaser news={news} />
+      {hp.sections.filter((s) => sectionActive(s)).map((s) => <div key={s.id} style={{ display: "contents" }}>{parts[s.id]}</div>)}
     </>
   );
 }

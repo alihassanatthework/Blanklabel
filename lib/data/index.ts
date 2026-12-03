@@ -5,6 +5,8 @@ import { unstable_cache } from "next/cache";
 import type { Category, Faq, NewsArticle, Printer, Product, ProductFilter, Review, SiteConfig } from "@/types";
 import { filterProducts, buildFacets } from "@/lib/filters";
 import { getSettings } from "@/lib/server/settings";
+import { getAppearance } from "@/lib/server/appearance";
+import { cfg } from "@/lib/server/config";
 import { categories, findByPath, leafIdsOf } from "./categories";
 import { faqs, materials, news, printers, reviews, site, swatches } from "./content";
 import { loadProducts } from "./products";
@@ -67,8 +69,14 @@ export const getSiteConfig = unstable_cache(
   async (): Promise<SiteConfig> => {
     const s = await getSettings();
     const free = s.shipping.freeGroundMinCents === 0 && s.shipping.groundCents === 0;
+    const ap = await getAppearance();
+    const store = await cfg("store", { phone: "" } as { phone: string });
+    const social = ap.social.split("\n").map((l) => l.trim()).map((l) => l.split("|")).filter((p) => p[0]?.trim() && /^https?:\/\//.test(p[1]?.trim() ?? "")).map((p) => ({ label: p[0].trim(), href: p[1].trim() }));
     return {
       ...site,
+      ...(ap.announceOn && ap.announce.trim() ? { announcements: [{ text: ap.announce.trim(), href: ap.announceLink.trim() || undefined }] } : {}),
+      ...(social.length ? { social } : {}),
+      ...(store.phone ? { phone: store.phone, phoneHref: `tel:${store.phone.replace(/[^+\d]/g, "")}` } : {}),
       freeShipping: free,
       shippingLabel: free ? "Free US shipping" : `Free US shipping over $${(s.shipping.freeGroundMinCents / 100).toFixed(0)}`,
       returnsDays: s.policy.returnsDays,

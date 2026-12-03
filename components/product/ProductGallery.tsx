@@ -15,6 +15,27 @@ const VIEWS = [
 
 export function ProductGallery({ product: p }: { product: Product }) {
   const [view, setView] = useState<(typeof VIEWS)[number]["id"]>("front");
+  const [img, setImg] = useState(0);
+  if (p.images?.length) {
+    return (
+      <div className="lg:sticky lg:top-[100px]">
+        <div className="relative mx-auto max-w-md overflow-hidden rounded-[20px] border border-line bg-white p-4 lg:max-w-none">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={p.images[img]} alt={p.name} className="mx-auto max-h-[520px] w-full object-contain" />
+        </div>
+        {p.images.length > 1 && (
+          <div className="mx-auto mt-3 grid max-w-md grid-cols-4 gap-3 lg:max-w-none" role="group" aria-label="Product photos">
+            {p.images.map((src, i) => (
+              <button key={src} type="button" aria-pressed={img === i} onClick={() => setImg(i)} className={cn("rounded-[12px] border-[1.5px] bg-white p-1", img === i ? "border-navy-700" : "border-line")}>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={src.replace(/\/large$/, "") + "/thumb"} alt="" className="aspect-square w-full object-cover" />
+              </button>
+            ))}
+          </div>
+        )}
+      </div>
+    );
+  }
   return (
     <div className="lg:sticky lg:top-[100px]">
       <div className="relative mx-auto max-w-md overflow-hidden rounded-[20px] border border-line bg-white p-6 sm:p-10 lg:max-w-none">

@@ -60,6 +60,10 @@ export interface Product {
   uses: Use[]; // printer finder step 3 mapping
   sortRank: number; // lower = better selling
   createdAt: string; // ISO date, used for 'Newest'
+  /** Photos uploaded in the admin media library (urls); when present they replace the illustration. */
+  images?: string[];
+  /** Per-option sale: pct off the regular option prices while active (managed by admin). */
+  onSale?: boolean;
 }
 
 export interface Printer {

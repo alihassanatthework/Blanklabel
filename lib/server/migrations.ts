@@ -231,4 +231,321 @@ export const MIGRATIONS: string[] = [
     ('/product/2x1-thermal-transfer-labels-3-inch-cores', '/product/2-x-1-thermal-transfer-labels-on-3-cores', 301)
   on conflict do nothing;
   `,
+
+  // Admin parity: staff users/roles, media, content, commerce extras, tools. Postgres only (same stack).
+  `
+  alter table users drop constraint if exists users_role_check;
+  alter table users
+    add column username text,
+    add column first_name text not null default '',
+    add column last_name text not null default '',
+    add column nickname text not null default '',
+    add column display_name text not null default '',
+    add column website text not null default '',
+    add column bio text not null default '',
+    add column avatar_id bigint,
+    add column color_scheme text not null default 'default',
+    add column billing jsonb not null default '{}',
+    add column shipping jsonb not null default '{}',
+    add column app_passwords jsonb not null default '[]',
+    add column totp_secret text,
+    add column totp_enabled boolean not null default false,
+    add column recovery_codes jsonb not null default '[]',
+    add column prefs jsonb not null default '{}',
+    add column last_login_at timestamptz,
+    add column trashed_at timestamptz;
+  create unique index users_username_idx on users(lower(username)) where username is not null;
+  alter table sessions add column user_agent text, add column ip text;
+
+  create table roles (
+    slug text primary key,
+    label text not null,
+    caps jsonb not null default '[]',
+    builtin boolean not null default false
+  );
+
+  create table media (
+    id bigserial primary key,
+    filename text not null,
+    mime text not null,
+    size int not null,
+    width int,
+    height int,
+    title text not null default '',
+    alt text not null default '',
+    caption text not null default '',
+    description text not null default '',
+    uploaded_by uuid,
+    folder text not null default '',
+    data bytea not null,
+    thumb bytea,
+    medium bytea,
+    large bytea,
+    version int not null default 1,
+    status text not null default 'active' check (status in ('active','trash')),
+    trashed_at timestamptz,
+    created_at timestamptz not null default now()
+  );
+
+  create table terms (
+    id bigserial primary key,
+    taxonomy text not null,
+    parent_id bigint,
+    name text not null,
+    slug text not null,
+    description text not null default '',
+    image_id bigint,
+    sort int not null default 0,
+    meta jsonb not null default '{}',
+    unique (taxonomy, slug)
+  );
+  create table object_terms (
+    object_type text not null,
+    object_id text not null,
+    term_id bigint not null references terms(id) on delete cascade,
+    primary key (object_type, object_id, term_id)
+  );
+
+  alter table products drop constraint if exists products_status_check;
+  alter table products add constraint products_status_check check (status in ('draft','pending','private','scheduled','published','archived','trash'));
+  alter table products
+    add column admin jsonb not null default '{}',
+    add column publish_at timestamptz,
+    add column trashed_at timestamptz;
+
+  create table reviews (
+    id bigserial primary key,
+    product_id text not null,
+    author text not null,
+    email text not null default '',
+    rating int not null check (rating between 1 and 5),
+    body text not null default '',
+    verified boolean not null default false,
+    status text not null default 'pending' check (status in ('pending','approved','spam','trash')),
+    reply text not null default '',
+    trashed_at timestamptz,
+    created_at timestamptz not null default now()
+  );
+
+  alter table orders drop constraint if exists orders_status_check;
+  alter table orders add constraint orders_status_check check (status in ('pending_payment','paid','processing','on_hold','shipped','delivered','cancelled','refunded','failed','needs_review','draft'));
+  alter table orders add column invoice_no int, add column trashed_at timestamptz, add column payment_method text;
+  create sequence invoice_seq start 1001;
+  create table order_notes (
+    id bigserial primary key,
+    order_id uuid not null references orders(id) on delete cascade,
+    note text not null,
+    customer_note boolean not null default false,
+    system boolean not null default false,
+    author text,
+    created_at timestamptz not null default now()
+  );
+  create index on order_notes(order_id, created_at desc);
+  create table refunds (
+    id bigserial primary key,
+    order_id uuid not null references orders(id) on delete cascade,
+    amount_cents int not null,
+    reason text not null default '',
+    lines jsonb not null default '[]',
+    restock boolean not null default false,
+    method text not null default 'gateway',
+    credit_no int,
+    by_user uuid,
+    created_at timestamptz not null default now()
+  );
+  create sequence credit_seq start 1;
+
+  alter table promo_codes drop constraint if exists promo_codes_type_check;
+  alter table promo_codes add constraint promo_codes_type_check check (type in ('percent','fixed','fixed_product','free_shipping'));
+  alter table promo_codes
+    add column description text not null default '',
+    add column max_spend_cents int,
+    add column individual_use boolean not null default false,
+    add column exclude_sale boolean not null default false,
+    add column product_ids jsonb not null default '[]',
+    add column excluded_product_ids jsonb not null default '[]',
+    add column category_ids jsonb not null default '[]',
+    add column excluded_category_ids jsonb not null default '[]',
+    add column allowed_emails jsonb not null default '[]',
+    add column per_user_limit int,
+    add column limit_items int,
+    add column free_shipping boolean not null default false,
+    add column used_by jsonb not null default '[]',
+    add column trashed_at timestamptz,
+    add column created_at timestamptz not null default now();
+
+  create table posts (
+    id bigserial primary key,
+    type text not null check (type in ('post','page')),
+    title text not null default '',
+    slug text not null,
+    content jsonb not null default '[]',
+    excerpt text not null default '',
+    featured_id bigint,
+    author_id uuid,
+    status text not null default 'draft' check (status in ('draft','pending','scheduled','published','private','trash')),
+    password text,
+    sticky boolean not null default false,
+    comments_open boolean not null default true,
+    parent_id bigint,
+    template text not null default 'default',
+    menu_order int not null default 0,
+    seo jsonb not null default '{}',
+    publish_at timestamptz,
+    published_at timestamptz,
+    lock_user uuid,
+    lock_at timestamptz,
+    trashed_at timestamptz,
+    created_at timestamptz not null default now(),
+    updated_at timestamptz not null default now(),
+    unique (type, slug)
+  );
+  create table revisions (
+    id bigserial primary key,
+    post_id bigint not null references posts(id) on delete cascade,
+    user_id uuid,
+    title text not null default '',
+    content jsonb not null default '[]',
+    excerpt text not null default '',
+    autosave boolean not null default false,
+    created_at timestamptz not null default now()
+  );
+  create index on revisions(post_id, created_at desc);
+  create table comments (
+    id bigserial primary key,
+    post_id bigint not null references posts(id) on delete cascade,
+    parent_id bigint,
+    author text not null,
+    email text not null default '',
+    content text not null,
+    user_id uuid,
+    status text not null default 'pending' check (status in ('pending','approved','spam','trash')),
+    ip text,
+    user_agent text,
+    created_at timestamptz not null default now()
+  );
+
+  create table menus (
+    id bigserial primary key,
+    name text not null,
+    location text,
+    items jsonb not null default '[]'
+  );
+
+  create table forms (
+    id bigserial primary key,
+    name text not null,
+    slug text not null unique,
+    fields jsonb not null default '[]',
+    notify_email text not null default '',
+    success_message text not null default 'Thanks - we received your message.',
+    active boolean not null default true,
+    created_at timestamptz not null default now()
+  );
+  create table form_submissions (
+    id bigserial primary key,
+    form_id bigint not null references forms(id) on delete cascade,
+    data jsonb not null,
+    ip text,
+    status text not null default 'new' check (status in ('new','read','spam','trash')),
+    created_at timestamptz not null default now()
+  );
+  create table subscribers (
+    id bigserial primary key,
+    email text not null unique,
+    status text not null default 'subscribed' check (status in ('subscribed','unsubscribed')),
+    source text not null default 'site',
+    created_at timestamptz not null default now()
+  );
+
+  alter table redirects add column is_regex boolean not null default false, add column note text not null default '', add column created_at timestamptz not null default now();
+  create table not_found_log (
+    path text primary key,
+    hits int not null default 1,
+    referrer text,
+    last_at timestamptz not null default now()
+  );
+
+  create table jobs (
+    id bigserial primary key,
+    name text not null,
+    payload jsonb not null default '{}',
+    run_at timestamptz not null default now(),
+    status text not null default 'pending' check (status in ('pending','running','completed','failed','cancelled')),
+    attempts int not null default 0,
+    last_error text,
+    result jsonb,
+    created_at timestamptz not null default now(),
+    finished_at timestamptz
+  );
+  create index on jobs(status, run_at);
+  create table api_keys (
+    id bigserial primary key,
+    user_id uuid,
+    description text not null,
+    key_prefix text not null,
+    key_hash text not null,
+    permission text not null default 'read' check (permission in ('read','write','read_write')),
+    last_access timestamptz,
+    revoked boolean not null default false,
+    created_at timestamptz not null default now()
+  );
+  create table webhooks (
+    id bigserial primary key,
+    name text not null,
+    topic text not null,
+    url text not null,
+    secret text not null,
+    status text not null default 'active' check (status in ('active','paused','disabled')),
+    created_at timestamptz not null default now()
+  );
+  create table webhook_deliveries (
+    id bigserial primary key,
+    webhook_id bigint not null references webhooks(id) on delete cascade,
+    topic text not null,
+    payload jsonb not null,
+    status_code int,
+    response text,
+    ok boolean not null default false,
+    attempts int not null default 1,
+    created_at timestamptz not null default now()
+  );
+  create table app_logs (
+    id bigserial primary key,
+    level text not null default 'info',
+    source text not null default 'app',
+    message text not null,
+    context jsonb,
+    at timestamptz not null default now()
+  );
+  create table privacy_requests (
+    id bigserial primary key,
+    kind text not null check (kind in ('export','erase')),
+    email text not null,
+    status text not null default 'pending' check (status in ('pending','confirmed','completed','failed')),
+    token_hash text,
+    created_at timestamptz not null default now(),
+    completed_at timestamptz
+  );
+  create table ip_blocks (ip text primary key, reason text not null default '', created_at timestamptz not null default now());
+  create table backups (
+    id bigserial primary key,
+    kind text not null default 'manual',
+    size int not null,
+    tables jsonb not null default '{}',
+    data bytea not null,
+    created_at timestamptz not null default now()
+  );
+  `,
+
+  // Orders: fees, billing address, manual orders, customer note.
+  `
+  alter table orders
+    add column fees jsonb not null default '[]',
+    add column billing jsonb not null default '{}',
+    add column manual boolean not null default false,
+    add column customer_note text not null default '',
+    add column created_by uuid;
+  create index on orders(lower(email));
+  `,
 ];
