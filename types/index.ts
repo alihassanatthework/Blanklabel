@@ -43,6 +43,8 @@ export interface Product {
   printers: PrinterId[];
   tiers: PriceTier[];
   description: string;
+  /** Full product text (paragraphs separated by blank lines), shown in the Description tab. */
+  details?: string;
   features: string[];
   specs: Record<string, string>;
   badges: BadgeId[];

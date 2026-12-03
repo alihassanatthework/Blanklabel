@@ -112,8 +112,11 @@ export async function priceCart(input: QuoteInput, q?: Queryable): Promise<Quote
     const row = products.get(productId);
     if (!row) continue; // unknown/unpublished products are dropped
     const p = row.data;
-    const unitCents = toCents(tierFor(p, qty).unitPrice);
-    lines.push({ productId, sku: p.sku, name: p.shortName ?? p.name, qty, unitCents, lineCents: unitCents * qty, available: row.available, ok: qty <= row.available });
+    const unit = tierFor(p, qty).unitPrice;
+    const unitCents = toCents(unit);
+    // Tier prices can carry sub-cent precision (e.g. $6.0834 per 25-sheet pack), so the line total is rounded once, not per unit.
+    const lineCents = Math.round(unit * qty * 100);
+    lines.push({ productId, sku: p.sku, name: p.shortName ?? p.name, qty, unitCents, lineCents, available: row.available, ok: qty <= row.available });
   }
   const subtotalCents = lines.reduce((s, l) => s + l.lineCents, 0);
   const promo = await evaluatePromo(db, input.promo, subtotalCents);

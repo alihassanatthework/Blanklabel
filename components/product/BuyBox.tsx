@@ -31,7 +31,7 @@ export function BuyBox(props: { product: Product; site: SiteConfig }) {
 function QtyFromUrl(props: { product: Product; site: SiteConfig }) {
   const sp = useSearchParams();
   const q = Number(sp.get("qty"));
-  const initial = Number.isFinite(q) && q >= 1 ? Math.min(999, Math.floor(q)) : props.product.tiers[0].minQty;
+  const initial = Number.isFinite(q) && q >= 1 ? Math.min(10_000, Math.floor(q)) : props.product.tiers[0].minQty;
   return <BuyBoxInner key={initial} {...props} initialQty={initial} />;
 }
 

@@ -18,7 +18,7 @@ export function ProductTabs({ product: p, site, reviews }: { product: Product; s
           label: "Description",
           content: (
             <div className="grid gap-8 lg:grid-cols-2">
-              <p className="text-ink-600">{p.description}</p>
+              <p className="text-ink-600 whitespace-pre-line">{p.details ?? p.description}</p>
               <ul className="space-y-2.5">
                 {p.features.map((f) => (
                   <li key={f} className="flex gap-2.5">
@@ -90,13 +90,19 @@ export function ProductTabs({ product: p, site, reviews }: { product: Product; s
           label: "Reviews",
           content: (
             <div>
-              <div className="flex items-center gap-3">
-                <Stars rating={p.rating} size={20} />
-                <span className="text-lg font-bold text-navy-900">{p.rating} out of 5</span>
-                <span className="text-ink-600">({p.reviewCount} reviews)</span>
-              </div>
-              <p className="mt-1 text-sm text-ink-600">Demo ratings and sample reviews - real reviews connect after approval.</p>
-              <ul className="mt-5 grid gap-4 md:grid-cols-3">
+              {p.reviewCount > 0 ? (
+                <>
+                  <div className="flex items-center gap-3">
+                    <Stars rating={p.rating} size={20} />
+                    <span className="text-lg font-bold text-navy-900">{p.rating} out of 5</span>
+                    <span className="text-ink-600">({p.reviewCount} reviews)</span>
+                  </div>
+                  <p className="mt-1 text-sm text-ink-600">Demo ratings and sample reviews - real reviews connect after approval.</p>
+                </>
+              ) : (
+                <p className="text-ink-600">No reviews for this product yet.</p>
+              )}
+              <ul className={p.reviewCount > 0 ? "mt-5 grid gap-4 md:grid-cols-3" : "hidden"}>
                 {reviews.slice(0, 3).map((r) => (
                   <li key={r.id} className="rounded-[12px] border border-line p-4">
                     <Stars rating={r.rating} size={14} />
