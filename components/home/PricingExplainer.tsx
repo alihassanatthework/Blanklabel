@@ -108,7 +108,7 @@ export function PricingExplainer({ product: p }: { product: Product }) {
 
           <div className="mt-5">
             <div className="flex justify-between text-sm">
-              <span className="text-ink-600">Saved vs 1 stack</span>
+              <span className="text-ink-600">Saved per label vs {p.tiers[0].label}</span>
               <span className="font-semibold text-teal-600">
                 <AnimatedNumber value={saved * 100} format={(n) => `${Math.round(n)}%`} />
               </span>
@@ -124,7 +124,7 @@ export function PricingExplainer({ product: p }: { product: Product }) {
             </div>
           </div>
 
-          <ButtonLink href={`/product/${p.slug}?qty=${qty}`} className="mt-7 w-full">
+          <ButtonLink href={`/product/${p.slug}?option=${qty}`} className="mt-7 w-full">
             Shop 4x6 labels
           </ButtonLink>
         </Reveal>

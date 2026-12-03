@@ -89,7 +89,7 @@ export function ProductCard({
               {p.name}
             </Link>
           </h3>
-          {!compact && (
+          {!compact && p.reviewCount > 0 && (
             <p className="mt-1.5 flex items-center gap-1.5 text-xs text-ink-600">
               <Stars rating={p.rating} size={13} />
               <span>

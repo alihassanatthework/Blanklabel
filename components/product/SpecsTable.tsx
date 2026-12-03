@@ -6,7 +6,9 @@ export function SpecsTable({ product: p }: { product: Product }) {
   const rows: [string, string][] = [
     ["SKU", p.sku],
     ...Object.entries(p.specs),
-    ["Format", p.format === "roll" ? "Roll" : p.format === "fanfold" ? "Fanfold stack" : p.format === "sheet" ? "Sheet" : "Integrated sheet"],
+    ...(p.specs.Format
+      ? []
+      : ([["Format", p.format === "roll" ? "Roll" : p.format === "fanfold" ? "Fanfold stack" : p.format === "sheet" ? "Sheet" : "Integrated sheet"]] as [string, string][])),
     ...(p.specs["Label size"] ? [] : ([["Label size", `${formatSize(p.widthIn, p.lengthIn)} in`]] as [string, string][])),
     ...(p.specs.Material ? [] : ([["Material", MATERIAL_LABEL[p.material]]] as [string, string][])),
     [p.optionName, p.tiers.map((t) => t.label).join(", ")],

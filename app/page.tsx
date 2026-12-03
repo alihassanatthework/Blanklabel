@@ -42,7 +42,7 @@ export default async function Home() {
     getFaqs("home"),
     getReviews(),
     getNews(),
-    getProductBySlug("4x6-direct-thermal-fanfold-labels-500"),
+    getProductBySlug("4-x-6-direct-thermal-labels-fanfolded"),
   ]);
   const bestSellers = products.filter((p) => p.bestSeller).sort((a, b) => a.sortRank - b.sortRank);
 

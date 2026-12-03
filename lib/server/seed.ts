@@ -29,9 +29,11 @@ export async function seedIfEmpty(db: Db) {
   if (rows[0].n > 0) return;
   const prod = process.env.NODE_ENV === "production";
   // In production the real stock must be imported; never invent stock there.
-  const stock = Number(process.env.SEED_STOCK?.trim() || (prod ? 0 : 250));
+  const override = process.env.SEED_STOCK?.trim();
   await db.tx(async (t) => {
     for (const p of productsJson as unknown as Product[]) {
+      // Counted in the product's smallest option (25-sheet lots, single cases); dev defaults cover the pallet options.
+      const stock = override ? Number(override) : prod ? 0 : p.unitName === "sheet" ? 4000 : 250;
       await t.query(`insert into products(id, sku, slug, category_id, status, data) values($1,$2,$3,$4,'published',$5::jsonb)`, [
         p.id,
         p.sku,

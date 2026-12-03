@@ -18,10 +18,12 @@ export function ProductHeader({ product: p }: { product: Product }) {
         <span>
           SKU <span className="text-ink-900 font-medium">{p.sku}</span>
         </span>
-        <a href="#details" className="hover:text-navy-700 flex items-center gap-1.5">
-          <Stars rating={p.rating} size={15} />
-          {p.rating} ({formatInt(p.reviewCount)} reviews · demo)
-        </a>
+        {p.reviewCount > 0 && (
+          <a href="#details" className="hover:text-navy-700 flex items-center gap-1.5">
+            <Stars rating={p.rating} size={15} />
+            {p.rating} ({formatInt(p.reviewCount)} reviews · demo)
+          </a>
+        )}
       </div>
       <p className="text-ink-600 mt-4">{p.description}</p>
 

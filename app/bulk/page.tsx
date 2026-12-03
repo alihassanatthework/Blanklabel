@@ -21,8 +21,8 @@ export const metadata: Metadata = pageMetadata({
 });
 
 const CASE_SLUGS = [
-  "4x6-direct-thermal-fanfold-labels-500",
-  "4x6-direct-thermal-labels-3-inch-cores-1000",
+  "4-x-6-direct-thermal-labels-fanfolded",
+  "4-x-6-direct-thermal-labels-on-3-cores",
   "2-x-1-direct-thermal-labels-on-1-cores-32-rolls-in-case",
 ];
 
