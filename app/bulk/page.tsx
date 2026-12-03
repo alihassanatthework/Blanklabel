@@ -23,7 +23,7 @@ export const metadata: Metadata = pageMetadata({
 const CASE_SLUGS = [
   "4x6-direct-thermal-fanfold-labels-500",
   "4x6-direct-thermal-labels-3-inch-cores-1000",
-  "2x1-direct-thermal-labels-1-inch-cores-32-rolls",
+  "2-x-1-direct-thermal-labels-on-1-cores-32-rolls-in-case",
 ];
 
 export default async function BulkPage() {
@@ -53,7 +53,7 @@ export default async function BulkPage() {
                     <th scope="col" className="px-5 py-4 font-semibold text-navy-900">
                       Product
                     </th>
-                    {["Tier 1", "Tier 2", "Tier 3", "Tier 4 (case)"].map((t) => (
+                    {["Option 1", "Option 2", "Option 3", "Option 4"].map((t) => (
                       <th key={t} scope="col" className="px-5 py-4 font-semibold text-navy-900">
                         {t}
                       </th>
@@ -74,7 +74,12 @@ export default async function BulkPage() {
                       {p.tiers.map((t, i) => (
                         <td key={t.minQty} className="px-5 py-4 align-middle tabular-nums">
                           <span className="block text-sm text-ink-600">{t.label}</span>
-                          <span className="block font-bold text-navy-900">{money(t.unitPrice)} each</span>
+                          <span className="block font-bold text-navy-900">{money(t.unitPrice * t.minQty)}</span>
+                          {t.minQty > 1 && (
+                            <span className="block text-sm text-ink-600">
+                              {money(t.unitPrice)} per {p.unitName}
+                            </span>
+                          )}
                           <span className={`block text-sm ${i === p.tiers.length - 1 ? "font-semibold text-teal-600" : "text-ink-600"}`}>
                             {perLabelMoney(t.unitPrice / p.labelsPerUnit)} / label
                           </span>

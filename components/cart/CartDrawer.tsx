@@ -1,5 +1,6 @@
 "use client";
 
+import { lineKey } from "@/lib/store/cart";
 import { ShoppingCart } from "lucide-react";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef } from "react";
@@ -58,7 +59,7 @@ export function CartDrawer() {
           <FreeShippingNote className="mt-4" />
           <ul className="divide-y divide-line">
             {lines.map((l) => (
-              <CartLine key={l.productId} line={l} compact stock={stock[l.productId]} />
+              <CartLine key={lineKey(l)} line={l} compact stock={stock[lineKey(l)]} />
             ))}
           </ul>
           <div className="border-t border-line py-4">

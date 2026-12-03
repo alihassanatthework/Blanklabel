@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { GitCompareArrows, Heart, LayoutDashboard, LogIn, LogOut, Phone, Printer, User, UserPlus } from "lucide-react";
+import { CreditCard, GitCompareArrows, Heart, LayoutDashboard, LogIn, LogOut, Phone, Printer, ShoppingCart, User, UserPlus } from "lucide-react";
 import { useEffect, useRef } from "react";
 import { isStaff, useAuth } from "@/lib/store/auth";
 import { useCart } from "@/lib/store/cart";
@@ -11,11 +11,11 @@ import { Accordion } from "@/components/ui/Accordion";
 import { CategoryIcon } from "@/components/ui/icons";
 import { Sheet } from "@/components/ui/Sheet";
 import { categoryHref } from "@/lib/data/categories";
-import { NAV_LINKS, PRINTER_MENU } from "@/lib/nav";
+import { ABOUT_MENU, CONTACT_LINK, NAV_LINKS, PRINTER_MENU } from "@/lib/nav";
 import { useHydrated, useUi } from "@/lib/store/ui";
 import { useCatalog } from "./CatalogProvider";
 
-/** < lg: right slide-in drawer (85% width): category accordion, links, phone and account. */
+/** < lg: right slide-in drawer (85% width). Same order and names as the desktop menu (and the live store). */
 export function MobileNav() {
   const { navOpen, setNavOpen } = useUi();
   const { categories, site } = useCatalog();
@@ -41,6 +41,9 @@ export function MobileNav() {
   return (
     <Sheet open={navOpen} onOpenChange={setNavOpen} title="Menu" className="!w-[85%] max-w-sm">
       <div className="px-5 pb-8">
+        <Link href="/" className={`${linkCls} mt-1`}>
+          Home
+        </Link>
         <Accordion
           dense
           headingLevel={2}
@@ -89,7 +92,7 @@ export function MobileNav() {
             },
           ]}
         />
-        <ul className="mt-2 border-t border-line pt-2">
+        <ul>
           {NAV_LINKS.map((l) => (
             <li key={l.href}>
               <Link href={l.href} className={linkCls}>
@@ -97,17 +100,37 @@ export function MobileNav() {
               </Link>
             </li>
           ))}
-          <li>
-            <Link href="/news" className={linkCls}>
-              News
-            </Link>
-          </li>
         </ul>
+        <Accordion
+          dense
+          headingLevel={2}
+          items={[
+            {
+              id: "about",
+              title: "About",
+              content: (
+                <ul className="space-y-0.5">
+                  {ABOUT_MENU.map((l) => (
+                    <li key={l.href}>
+                      <Link href={l.href} className={linkCls}>
+                        {l.label}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              ),
+            },
+          ]}
+        />
+        <Link href={CONTACT_LINK.href} className={linkCls}>
+          {CONTACT_LINK.label}
+        </Link>
         <div className="mt-4 space-y-1 border-t border-line pt-4">
           <a href={site.phoneHref} className={linkCls}>
             <Phone aria-hidden className="size-4 text-navy-700" />
             {site.phone}
           </a>
+          <p className="px-2 pt-2 text-xs font-semibold tracking-[0.12em] text-ink-600 uppercase">My account</p>
           {user ? (
             <>
               <Link href="/account" className={linkCls}>
@@ -133,6 +156,14 @@ export function MobileNav() {
               </Link>
             </>
           )}
+          <Link href="/cart" className={linkCls}>
+            <ShoppingCart aria-hidden className="size-4 text-navy-700" />
+            Cart
+          </Link>
+          <Link href="/checkout" className={linkCls}>
+            <CreditCard aria-hidden className="size-4 text-navy-700" />
+            Checkout
+          </Link>
           <Link href="/wishlist" className={linkCls}>
             <Heart aria-hidden className="size-4 text-navy-700" />
             Wishlist

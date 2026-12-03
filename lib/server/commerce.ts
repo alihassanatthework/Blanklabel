@@ -1,6 +1,6 @@
 import "server-only";
 import { z } from "zod";
-import { tierFor } from "@/lib/pricing";
+import { optionFor, optionsOf } from "@/lib/pricing";
 import type { Product } from "@/types";
 import { getDb, type Queryable } from "./db";
 import { getSettings, type AppSettings } from "./settings";
@@ -9,13 +9,20 @@ export const US_STATES = new Set(
   "AL AK AZ AR CA CO CT DE DC FL GA HI ID IL IN IA KS KY LA ME MD MA MI MN MS MO MT NE NV NH NJ NM NY NC ND OH OK OR PA RI SC SD TN TX UT VT VA WA WV WI WY PR GU VI AA AE AP".split(" "),
 );
 
+/** One cart line = a product in one option (base units, e.g. 500 for "500 Sheets") x a quantity of that option. */
+export const cartLineSchema = z.object({
+  productId: z.string().min(1).max(64),
+  qty: z.number().int().min(1).max(10_000),
+  option: z.number().int().min(1).max(1_000_000).optional(),
+});
+
 export const cartLinesSchema = z
-  .array(z.object({ productId: z.string().min(1).max(64), qty: z.number().int().min(1).max(10_000) }))
+  .array(cartLineSchema)
   .min(1, "Your cart is empty")
   .max(100);
 
 export interface QuoteInput {
-  lines: { productId: string; qty: number }[];
+  lines: { productId: string; qty: number; option?: number }[];
   promo?: string | null;
   delivery: "ground" | "expedited";
   state?: string | null;
@@ -25,9 +32,17 @@ export interface PricedLine {
   productId: string;
   sku: string;
   name: string;
+  /** Quantity of the option. */
   qty: number;
+  /** Base units in the option (e.g. 500 sheets) and its label ("500 Sheets"). */
+  option: number;
+  optionLabel: string;
+  /** Base units this line takes from stock (option x qty). */
+  units: number;
+  /** Price of one option. */
   unitCents: number;
   lineCents: number;
+  /** Available stock for the product, in base units. */
   available: number;
   ok: boolean;
 }
@@ -103,21 +118,42 @@ export function shippingFor(s: AppSettings["shipping"], delivery: "ground" | "ex
 export async function priceCart(input: QuoteInput, q?: Queryable): Promise<Quote> {
   const db = q ?? (await getDb());
   const settings = await getSettings(db);
-  const merged = new Map<string, number>();
-  for (const l of input.lines) merged.set(l.productId, Math.min((merged.get(l.productId) ?? 0) + l.qty, 10_000));
-  const products = await loadProducts(db, [...merged.keys()]);
+  // Merge repeated lines of the same product + option.
+  const merged = new Map<string, { productId: string; option?: number; qty: number }>();
+  for (const l of input.lines) {
+    const key = `${l.productId}:${l.option ?? ""}`;
+    const prev = merged.get(key);
+    merged.set(key, { productId: l.productId, option: l.option, qty: Math.min((prev?.qty ?? 0) + l.qty, 10_000) });
+  }
+  const products = await loadProducts(db, [...new Set([...merged.values()].map((l) => l.productId))]);
 
   const lines: PricedLine[] = [];
-  for (const [productId, qty] of merged) {
-    const row = products.get(productId);
+  for (const l of merged.values()) {
+    const row = products.get(l.productId);
     if (!row) continue; // unknown/unpublished products are dropped
     const p = row.data;
-    const unit = tierFor(p, qty).unitPrice;
-    const unitCents = toCents(unit);
-    // Tier prices can carry sub-cent precision (e.g. $6.0834 per 25-sheet pack), so the line total is rounded once, not per unit.
-    const lineCents = Math.round(unit * qty * 100);
-    lines.push({ productId, sku: p.sku, name: p.shortName ?? p.name, qty, unitCents, lineCents, available: row.available, ok: qty <= row.available });
+    // Lines saved before options existed have no option: they mean the smallest option. A named option must exist.
+    const opt = l.option == null ? optionsOf(p)[0] : optionFor(p, l.option);
+    if (!opt) continue;
+    const unitCents = toCents(opt.price);
+    lines.push({
+      productId: l.productId,
+      sku: p.sku,
+      name: `${p.shortName ?? p.name} - ${opt.label}`,
+      qty: l.qty,
+      option: opt.units,
+      optionLabel: opt.label,
+      units: opt.units * l.qty,
+      unitCents,
+      lineCents: unitCents * l.qty,
+      available: row.available,
+      ok: true,
+    });
   }
+  // Stock is per product (base units), shared by every option line of that product.
+  const unitsByProduct = new Map<string, number>();
+  for (const l of lines) unitsByProduct.set(l.productId, (unitsByProduct.get(l.productId) ?? 0) + l.units);
+  for (const l of lines) l.ok = unitsByProduct.get(l.productId)! <= l.available;
   const subtotalCents = lines.reduce((s, l) => s + l.lineCents, 0);
   const promo = await evaluatePromo(db, input.promo, subtotalCents);
   const discountCents = Math.min(promo?.discountCents ?? 0, subtotalCents);

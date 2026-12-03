@@ -1,5 +1,1380 @@
 [
   {
+    "id": "p-int-pp",
+    "sku": "BL-INT-PP",
+    "slug": "ebay-paypal-labels-with-paper-receipts",
+    "name": "eBay / PayPal Labels with Paper Receipts",
+    "shortName": "eBay/PayPal Integrated",
+    "categoryId": "integrated-shipping-labels",
+    "format": "integrated",
+    "material": "laser-inkjet",
+    "widthIn": 8.5,
+    "lengthIn": 11,
+    "coreIn": null,
+    "labelsPerUnit": 1,
+    "unitName": "sheet",
+    "labelsPerSheet": 1,
+    "printers": [
+      "laser-inkjet"
+    ],
+    "tiers": [
+      {
+        "minQty": 25,
+        "unitPrice": 0.5188,
+        "label": "25 Sheets"
+      },
+      {
+        "minQty": 50,
+        "unitPrice": 0.3024,
+        "label": "50 Sheets"
+      },
+      {
+        "minQty": 100,
+        "unitPrice": 0.2163,
+        "label": "100 Sheets"
+      },
+      {
+        "minQty": 250,
+        "unitPrice": 0.1428,
+        "label": "250 Sheets"
+      },
+      {
+        "minQty": 500,
+        "unitPrice": 0.12548,
+        "label": "500 Sheets"
+      },
+      {
+        "minQty": 1000,
+        "unitPrice": 0.10274,
+        "label": "1,000 Sheets"
+      },
+      {
+        "minQty": 2000,
+        "unitPrice": 0.09733499999999999,
+        "label": "2,000 Sheets"
+      },
+      {
+        "minQty": 6000,
+        "unitPrice": 0.090125,
+        "label": "6,000 Sheets"
+      }
+    ],
+    "uses": [
+      "shipping"
+    ],
+    "description": "Integrated 8.5 x 11 sheets with a peel-off shipping label and a paper receipt on the same page. Laid out for eBay and PayPal shipping label printing, so the label and packing slip print in one pass on any laser or inkjet printer.",
+    "features": [
+      "Label and receipt on one sheet",
+      "Laid out for eBay / PayPal label printing",
+      "Works in laser and inkjet printers",
+      "High-tack permanent adhesive",
+      "Made in Charlotte, NC"
+    ],
+    "specs": {
+      "Material": "Laser/inkjet label paper",
+      "Label size": "4.50 x 7.50 in",
+      "Sheet size": "8.5 x 11 in",
+      "Labels & paper receipts per sheet": "1",
+      "Type": "Self-adhesive with paper receipt",
+      "Compatible software": "PayPal, eBay, ShipStation",
+      "Adhesive": "Permanent"
+    },
+    "badges": [
+      "made-in-usa",
+      "best-seller"
+    ],
+    "bestSeller": true,
+    "bestSellerGroup": "shipping",
+    "rating": 4.8,
+    "reviewCount": 204,
+    "assumed": false,
+    "relatedIds": [
+      "p-int-fe",
+      "p-int-cns",
+      "p-sl-2h"
+    ],
+    "sortRank": 1,
+    "createdAt": "2024-03-02",
+    "optionName": "Sheet Quantity",
+    "isDemoPrice": false,
+    "details": "Label Size: 4.50″ x 7.50″\n\nLabels & Paper Receipts per Sheet: 1\n\nSheet Size: 8.5″ x 11″\n\nType: Self-Adhesive with Paper Receipt\n\nEach Sheet Contains 1 Shipping Label & 1 Paper Receipt\n\nMade for PayPal® & eBay® & ShipStation® software\n\n**If you are printing through USPS Click-N-Ship®, UPS®, or FedEx®, this size is not recommended**\n\nCompatible Software: PayPal®; ShipStation®; eBay®. BlankLabels.com does not sell USPS-branded Labels. Click-N-Ship® and SKU trademarks are trademarks of the United States Postal Service. The United States Postal Service does not sponsor or endorse any products made or sold by BlankLabels.com."
+  },
+  {
+    "id": "p-int-fe",
+    "sku": "BL-INT-FE",
+    "slug": "universal-shipping-labels-for-fedex-ups-with-paper-receipts",
+    "name": "Universal Shipping Labels for FedEx / UPS with Paper Receipts",
+    "shortName": "FedEx/UPS Integrated",
+    "categoryId": "integrated-shipping-labels",
+    "format": "integrated",
+    "material": "laser-inkjet",
+    "widthIn": 8.5,
+    "lengthIn": 11,
+    "coreIn": null,
+    "labelsPerUnit": 1,
+    "unitName": "sheet",
+    "labelsPerSheet": 1,
+    "printers": [
+      "laser-inkjet"
+    ],
+    "tiers": [
+      {
+        "minQty": 25,
+        "unitPrice": 0.5188,
+        "label": "25 Sheets"
+      },
+      {
+        "minQty": 50,
+        "unitPrice": 0.3024,
+        "label": "50 Sheets"
+      },
+      {
+        "minQty": 100,
+        "unitPrice": 0.2163,
+        "label": "100 Sheets"
+      },
+      {
+        "minQty": 250,
+        "unitPrice": 0.1428,
+        "label": "250 Sheets"
+      },
+      {
+        "minQty": 500,
+        "unitPrice": 0.12548,
+        "label": "500 Sheets"
+      },
+      {
+        "minQty": 1000,
+        "unitPrice": 0.10274,
+        "label": "1,000 Sheets"
+      },
+      {
+        "minQty": 2000,
+        "unitPrice": 0.09733499999999999,
+        "label": "2,000 Sheets"
+      },
+      {
+        "minQty": 6000,
+        "unitPrice": 0.090125,
+        "label": "6,000 Sheets"
+      }
+    ],
+    "uses": [
+      "shipping"
+    ],
+    "description": "Universal integrated sheets for FedEx and UPS shipping labels with a paper receipt section for invoices or packing notes. Prints on standard laser and inkjet printers.",
+    "features": [
+      "Label and receipt on one sheet",
+      "Laid out for FedEx and UPS labels",
+      "Works in laser and inkjet printers",
+      "Easy-release liner",
+      "Made in Charlotte, NC"
+    ],
+    "specs": {
+      "Material": "Laser/inkjet label paper",
+      "Sheet size": "8.5 x 11 in",
+      "Labels per sheet": "1 label + receipt",
+      "Adhesive": "Permanent"
+    },
+    "badges": [
+      "made-in-usa"
+    ],
+    "bestSeller": false,
+    "rating": 4.7,
+    "reviewCount": 96,
+    "assumed": false,
+    "relatedIds": [
+      "p-int-pp",
+      "p-int-cns"
+    ],
+    "sortRank": 2,
+    "createdAt": "2024-03-02",
+    "optionName": "Sheet Quantity",
+    "isDemoPrice": true,
+    "details": "Label Size: 7.50″ x 5.125″\n\nLabels & Paper Receipts per Sheet: 1\n\nSheet Size: 8.5″ x 11″\n\nType: Self-Adhesive with Paper Receipt\n\nEach Sheet Contains 1 Shipping Label & 1 Paper Receipt\n\nMade for UPS®, FedEx®, and most other software as a universal size\n\nCompatible with most shipping software as a large universal size.\n\nBlankLabels.com does not sell USPS-branded Labels. Click-N-Ship® and USPS® trademarks are trademarks of the United States Postal Service. The United States Postal Service does not sponsor or endorse any products made or sold by BlankLabels.com. SKU : BL-INT-FE"
+  },
+  {
+    "id": "p-int-cns",
+    "sku": "BL-INT-CNS",
+    "slug": "usps-click-n-ship-labels-with-paper-receipts",
+    "name": "USPS Click-N-Ship Labels with Paper Receipts",
+    "shortName": "USPS Click-N-Ship Integrated",
+    "categoryId": "integrated-shipping-labels",
+    "format": "integrated",
+    "material": "laser-inkjet",
+    "widthIn": 8.5,
+    "lengthIn": 11,
+    "coreIn": null,
+    "labelsPerUnit": 1,
+    "unitName": "sheet",
+    "labelsPerSheet": 1,
+    "printers": [
+      "laser-inkjet"
+    ],
+    "tiers": [
+      {
+        "minQty": 25,
+        "unitPrice": 0.5188,
+        "label": "25 Sheets"
+      },
+      {
+        "minQty": 50,
+        "unitPrice": 0.3024,
+        "label": "50 Sheets"
+      },
+      {
+        "minQty": 100,
+        "unitPrice": 0.2163,
+        "label": "100 Sheets"
+      },
+      {
+        "minQty": 250,
+        "unitPrice": 0.1428,
+        "label": "250 Sheets"
+      },
+      {
+        "minQty": 500,
+        "unitPrice": 0.12548,
+        "label": "500 Sheets"
+      },
+      {
+        "minQty": 1000,
+        "unitPrice": 0.10274,
+        "label": "1,000 Sheets"
+      },
+      {
+        "minQty": 2000,
+        "unitPrice": 0.09733499999999999,
+        "label": "2,000 Sheets"
+      },
+      {
+        "minQty": 6000,
+        "unitPrice": 0.090125,
+        "label": "6,000 Sheets"
+      }
+    ],
+    "uses": [
+      "shipping"
+    ],
+    "description": "Integrated sheets laid out for USPS Click-N-Ship: the shipping label peels off and the receipt stays with your records. For laser and inkjet printers.",
+    "features": [
+      "Label and receipt on one sheet",
+      "Laid out for USPS Click-N-Ship",
+      "Works in laser and inkjet printers",
+      "High-tack permanent adhesive",
+      "Made in Charlotte, NC"
+    ],
+    "specs": {
+      "Material": "Laser/inkjet label paper",
+      "Sheet size": "8.5 x 11 in",
+      "Labels per sheet": "1 label + receipt",
+      "Adhesive": "Permanent"
+    },
+    "badges": [
+      "made-in-usa"
+    ],
+    "bestSeller": false,
+    "rating": 4.7,
+    "reviewCount": 88,
+    "assumed": false,
+    "relatedIds": [
+      "p-int-pp",
+      "p-int-fe"
+    ],
+    "sortRank": 3,
+    "createdAt": "2024-03-02",
+    "optionName": "Sheet Quantity",
+    "isDemoPrice": true,
+    "details": "Label Size: 4.75″ x 6.8125″\n\nLabels & Paper Receipts per Sheet: 1\n\nSheet Size: 8.5″ x 11″\n\nType: Self-Adhesive with Paper Receipt\n\nEach Sheet Contains 1 Shipping Label & 1 Paper Receipt\n\nMade for USPS Click-N-Ship® and ShipStation® software\n\n**If you are printing through eBay®, UPS®, or FedEx®, this size is not recommended**\n\nCompatible Software: ShipStation®, and USPS®. BlankLabels.com does not sell USPS®-branded Labels. Click-N-Ship® and USPS® trademarks are trademarks of the United States Postal Service. The United States Postal Service does not sponsor or endorse any products made or sold by BlankLabels.com."
+  },
+  {
+    "id": "p-sl-1v",
+    "sku": "BL-SL-1V",
+    "slug": "1-label-per-sheet-with-single-vertical-back-cut-8-50-x-11-00",
+    "name": "1 Label Per Sheet with Single Vertical Back Cut - 8.50 x 11.00",
+    "shortName": "Full Sheet 8.5x11",
+    "categoryId": "sheet-labels",
+    "format": "sheet",
+    "material": "laser-inkjet",
+    "widthIn": 8.5,
+    "lengthIn": 11,
+    "coreIn": null,
+    "labelsPerUnit": 1,
+    "unitName": "sheet",
+    "labelsPerSheet": 1,
+    "printers": [
+      "laser-inkjet"
+    ],
+    "tiers": [
+      {
+        "minQty": 25,
+        "unitPrice": 0.5188,
+        "label": "25 Sheets"
+      },
+      {
+        "minQty": 50,
+        "unitPrice": 0.3024,
+        "label": "50 Sheets"
+      },
+      {
+        "minQty": 100,
+        "unitPrice": 0.2163,
+        "label": "100 Sheets"
+      },
+      {
+        "minQty": 250,
+        "unitPrice": 0.1428,
+        "label": "250 Sheets"
+      },
+      {
+        "minQty": 500,
+        "unitPrice": 0.12548,
+        "label": "500 Sheets"
+      },
+      {
+        "minQty": 1000,
+        "unitPrice": 0.10274,
+        "label": "1,000 Sheets"
+      },
+      {
+        "minQty": 2000,
+        "unitPrice": 0.09733499999999999,
+        "label": "2,000 Sheets"
+      },
+      {
+        "minQty": 6000,
+        "unitPrice": 0.090125,
+        "label": "6,000 Sheets"
+      }
+    ],
+    "uses": [
+      "shipping",
+      "address"
+    ],
+    "description": "Full-sheet 8.5 x 11 labels with a single vertical back cut for easy peeling. Print anything from shipping labels to signage on laser or inkjet printers.",
+    "features": [
+      "Full 8.5 x 11 label surface",
+      "Single vertical back cut for easy peel",
+      "Works in laser and inkjet printers",
+      "Bright white face stock",
+      "Made in Charlotte, NC"
+    ],
+    "specs": {
+      "Material": "Laser/inkjet label paper",
+      "Label size": "8.5 x 11 in",
+      "Labels per sheet": "1",
+      "Back cut": "Single vertical"
+    },
+    "badges": [
+      "made-in-usa"
+    ],
+    "bestSeller": false,
+    "rating": 4.6,
+    "reviewCount": 57,
+    "assumed": false,
+    "relatedIds": [
+      "p-sl-2h",
+      "p-sl-6fba",
+      "p-sl-30"
+    ],
+    "sortRank": 4,
+    "createdAt": "2023-11-10",
+    "optionName": "Sheet Quantity",
+    "isDemoPrice": true,
+    "details": "8.50″ x 11.00″ Labels on Sheets\n\n1 Labels per sheet for use in any Laser or Inkjet Printer\n\nThis item includes a single vertical back cut that is centered on the page for easier backing removal\n\nWe manufacture all of our labels with a high quality USA made material\n\nCompatible Templates: 5165™, 15265, 15665, 18665, 22512, 48165, 5265, 5353, 64506, 8165, 8255, 8465, 8665, 95920\n\nBlankLabels.com does not sell Avery-branded Labels. Avery Dennison®, Avery® and SKU trademarks are trademarks of Avery Dennison Corporation. Avery Dennison does not sponsor or endorse any products made or sold by BlankLabels.com."
+  },
+  {
+    "id": "p-dtr-1-20010",
+    "sku": "BL-DTR-1-20010",
+    "slug": "2-x-1-direct-thermal-labels-on-1-cores-32-rolls-in-case",
+    "name": "2 x 1 Direct Thermal Labels on 1 inch Cores (32 Rolls in Case)",
+    "shortName": "2x1 DT Rolls (case of 32)",
+    "categoryId": "direct-thermal-rolls",
+    "format": "roll",
+    "material": "direct-thermal",
+    "widthIn": 2,
+    "lengthIn": 1,
+    "coreIn": 1,
+    "labelsPerUnit": 44000,
+    "unitName": "case",
+    "rollsPerCase": 32,
+    "printers": [
+      "zebra",
+      "eltron",
+      "rollo"
+    ],
+    "tiers": [
+      {
+        "minQty": 1,
+        "unitPrice": 173.04,
+        "label": "1 Case"
+      },
+      {
+        "minQty": 2,
+        "unitPrice": 162.225,
+        "label": "2 Cases"
+      },
+      {
+        "minQty": 30,
+        "unitPrice": 171.23766666666668,
+        "label": "30 Cases on a Pallet"
+      },
+      {
+        "minQty": 60,
+        "unitPrice": 162.225,
+        "label": "60 Cases on a Pallet"
+      }
+    ],
+    "uses": [
+      "barcode"
+    ],
+    "description": "A case of 32 rolls of 2 x 1 direct thermal labels on 1-inch cores - the go-to size for barcodes, SKUs and product labels on desktop thermal printers. No ribbon required.",
+    "features": [
+      "No ribbon or ink needed",
+      "1-inch core fits desktop printers",
+      "1,375 labels per roll, 32 rolls per case",
+      "Bright white direct thermal face paper",
+      "Made in Charlotte, NC"
+    ],
+    "specs": {
+      "Material": "Direct thermal paper",
+      "Label size": "2 x 1 in",
+      "Core": "1 in",
+      "Labels per roll": "1,375",
+      "Rolls per case": "32",
+      "Adhesive": "Permanent",
+      "Perforated": "Yes"
+    },
+    "badges": [
+      "made-in-usa",
+      "best-seller",
+      "bulk-save"
+    ],
+    "bestSeller": true,
+    "bestSellerGroup": "barcode",
+    "rating": 4.8,
+    "reviewCount": 141,
+    "assumed": false,
+    "relatedIds": [
+      "p-dtr-1-225125",
+      "p-ttr-3-20010"
+    ],
+    "sortRank": 5,
+    "createdAt": "2023-06-15",
+    "optionName": "Case Quantity",
+    "isDemoPrice": false,
+    "details": "2″ x 1″ Direct Thermal Labels\n\n1″ Cores for Desk Top Printers\n\n1,375 Labels per Roll\n\nPerforated Between Each Label\n\n4″ Diameter Rolls will fit with Zebra™, Datamax™, and similar desk top printers that can accept at least a 3″ wide roll.\n\nThis Label size will not work with DYMO™ printers.\n\nWe manufacture our Direct Thermal Labels with a high quality USA material.\n\nAll of our Direct Thermal Labels are BPA Free and have a strong permanent adhesive."
+  },
+  {
+    "id": "p-ttr-3-20010",
+    "sku": "BL-TTR-3-20010",
+    "slug": "2-x-1-thermal-transfer-labels-on-3-cores",
+    "name": "2 x 1 Thermal Transfer Labels on 3 inch Cores",
+    "shortName": "2x1 TT Rolls (case)",
+    "categoryId": "thermal-transfer-rolls",
+    "format": "roll",
+    "material": "thermal-transfer",
+    "widthIn": 2,
+    "lengthIn": 1,
+    "coreIn": 3,
+    "labelsPerUnit": 22000,
+    "unitName": "case",
+    "rollsPerCase": 4,
+    "printers": [
+      "zebra"
+    ],
+    "tiers": [
+      {
+        "minQty": 1,
+        "unitPrice": 86.52,
+        "label": "1 Case"
+      },
+      {
+        "minQty": 2,
+        "unitPrice": 81.33,
+        "label": "2 Cases"
+      },
+      {
+        "minQty": 4,
+        "unitPrice": 77,
+        "label": "4 Cases"
+      },
+      {
+        "minQty": 8,
+        "unitPrice": 72.68,
+        "label": "8 Cases"
+      }
+    ],
+    "uses": [
+      "barcode"
+    ],
+    "description": "2 x 1 thermal transfer labels on 3-inch cores for industrial ribbon printers. Ribbon-printed barcodes stay sharp and readable for inventory and long-life use.",
+    "features": [
+      "Long-lasting ribbon-printed images",
+      "3-inch core for industrial printers",
+      "5,500 labels per roll, 4 rolls per case",
+      "Heat and abrasion resistant",
+      "Made in Charlotte, NC"
+    ],
+    "specs": {
+      "Material": "Thermal transfer paper",
+      "Label size": "2 x 1 in",
+      "Core": "3 in",
+      "Labels per roll": "5,500",
+      "Rolls per case": "4",
+      "Adhesive": "Permanent",
+      "Ribbon required": "Yes (wax or wax/resin)"
+    },
+    "badges": [
+      "made-in-usa",
+      "bulk-save"
+    ],
+    "bestSeller": false,
+    "rating": 4.7,
+    "reviewCount": 64,
+    "assumed": false,
+    "relatedIds": [
+      "p-ttr-3-4030",
+      "p-dtr-1-20010"
+    ],
+    "sortRank": 6,
+    "createdAt": "2023-06-15",
+    "optionName": "Case Quantity",
+    "isDemoPrice": true,
+    "details": "2″ x 1″ Thermal Transfer Labels on Rolls\n\n5,500 Labels per Roll on 3″ Cores for use in Industrial Printers\n\n8 Rolls per Case – 44,000 Labels per Case\n\nPerforated Between Each Label\n\nRibbons are Required to Print with Thermal Transfer Labels\n\nRoll Labels on 3″ Cores are made to fit with all Zebra™ industrial printers such as ZM400, etc.\n\nWe manufacture all of our labels with a high quality USA made material.\n\nAll of our Thermal Transfer Labels are BPA Free and include a general purpose permanent adhesive."
+  },
+  {
+    "id": "p-dtf-4060-500",
+    "sku": "BL-DTF-4060-500",
+    "slug": "4x6-direct-thermal-fanfold-labels-500",
+    "name": "4 x 6 Direct Thermal Fanfold Labels - 500 per Stack",
+    "shortName": "4x6 DT Fanfold (500)",
+    "categoryId": "direct-thermal-fanfold",
+    "format": "fanfold",
+    "material": "direct-thermal",
+    "widthIn": 4,
+    "lengthIn": 6,
+    "coreIn": null,
+    "labelsPerUnit": 500,
+    "unitName": "stack",
+    "printers": [
+      "rollo",
+      "zebra",
+      "eltron",
+      "munbyn",
+      "brother"
+    ],
+    "tiers": [
+      {
+        "minQty": 1,
+        "unitPrice": 19.95,
+        "label": "1 Stack"
+      },
+      {
+        "minQty": 4,
+        "unitPrice": 17.95,
+        "label": "4 Stacks"
+      },
+      {
+        "minQty": 12,
+        "unitPrice": 16.45,
+        "label": "12 Stacks"
+      },
+      {
+        "minQty": 24,
+        "unitPrice": 14.95,
+        "label": "24 Stacks (Case)"
+      }
+    ],
+    "uses": [
+      "shipping"
+    ],
+    "description": "Bright white direct thermal labels with perforations between labels, z-folded into a 500-label stack that feeds continuously behind your printer. The standard 4 x 6 shipping label for Rollo, Zebra and other thermal printers.",
+    "features": [
+      "No ribbon or ink needed",
+      "Perforated for clean tear-off",
+      "High-tack permanent adhesive",
+      "Made in Charlotte, NC"
+    ],
+    "specs": {
+      "Material": "Direct thermal paper",
+      "Label size": "4 x 6 in",
+      "Labels per stack": "500",
+      "Adhesive": "Permanent",
+      "Perforated": "Yes"
+    },
+    "badges": [
+      "made-in-usa",
+      "best-seller"
+    ],
+    "bestSeller": true,
+    "bestSellerGroup": "shipping",
+    "rating": 4.8,
+    "reviewCount": 312,
+    "assumed": true,
+    "relatedIds": [
+      "p-dtf-4060-2000",
+      "p-dtr-1-4060"
+    ],
+    "sortRank": 7,
+    "createdAt": "2024-01-20",
+    "optionName": "Stack Quantity",
+    "isDemoPrice": true
+  },
+  {
+    "id": "p-dtf-4060-2000",
+    "sku": "BL-DTF-4060-2000",
+    "slug": "4x6-direct-thermal-fanfold-labels-2000",
+    "name": "4 x 6 Direct Thermal Fanfold Labels - 2,000 per Stack",
+    "shortName": "4x6 DT Fanfold (2,000)",
+    "categoryId": "direct-thermal-fanfold",
+    "format": "fanfold",
+    "material": "direct-thermal",
+    "widthIn": 4,
+    "lengthIn": 6,
+    "coreIn": null,
+    "labelsPerUnit": 2000,
+    "unitName": "stack",
+    "printers": [
+      "rollo",
+      "zebra",
+      "eltron",
+      "munbyn",
+      "brother"
+    ],
+    "tiers": [
+      {
+        "minQty": 1,
+        "unitPrice": 64.95,
+        "label": "1 Stack"
+      },
+      {
+        "minQty": 4,
+        "unitPrice": 58.46,
+        "label": "4 Stacks"
+      },
+      {
+        "minQty": 8,
+        "unitPrice": 53.58,
+        "label": "8 Stacks"
+      },
+      {
+        "minQty": 16,
+        "unitPrice": 48.71,
+        "label": "16 Stacks (Case)"
+      }
+    ],
+    "uses": [
+      "shipping"
+    ],
+    "description": "A 2,000-label fanfold stack of 4 x 6 direct thermal shipping labels for high-volume shippers - fewer reloads, same clean perforated tear-off.",
+    "features": [
+      "No ribbon or ink needed",
+      "2,000 labels per stack - fewer reloads",
+      "High-tack permanent adhesive",
+      "Easy-release liner",
+      "Made in Charlotte, NC"
+    ],
+    "specs": {
+      "Material": "Direct thermal paper",
+      "Label size": "4 x 6 in",
+      "Labels per stack": "2,000",
+      "Adhesive": "Permanent",
+      "Perforated": "Yes"
+    },
+    "badges": [
+      "made-in-usa",
+      "best-seller",
+      "bulk-save"
+    ],
+    "bestSeller": true,
+    "bestSellerGroup": "shipping",
+    "rating": 4.9,
+    "reviewCount": 187,
+    "assumed": true,
+    "relatedIds": [
+      "p-dtf-4060-500",
+      "p-dtr-3-4060"
+    ],
+    "sortRank": 8,
+    "createdAt": "2024-05-08",
+    "optionName": "Stack Quantity",
+    "isDemoPrice": true
+  },
+  {
+    "id": "p-ttf-4060-1000",
+    "sku": "BL-TTF-4060-1000",
+    "slug": "4x6-thermal-transfer-fanfold-labels-1000",
+    "name": "4 x 6 Thermal Transfer Fanfold Labels - 1,000 per Stack",
+    "shortName": "4x6 TT Fanfold (1,000)",
+    "categoryId": "thermal-transfer-fanfold",
+    "format": "fanfold",
+    "material": "thermal-transfer",
+    "widthIn": 4,
+    "lengthIn": 6,
+    "coreIn": null,
+    "labelsPerUnit": 1000,
+    "unitName": "stack",
+    "printers": [
+      "zebra",
+      "eltron"
+    ],
+    "tiers": [
+      {
+        "minQty": 1,
+        "unitPrice": 49.95,
+        "label": "1 Stack"
+      },
+      {
+        "minQty": 4,
+        "unitPrice": 44.96,
+        "label": "4 Stacks"
+      },
+      {
+        "minQty": 12,
+        "unitPrice": 41.21,
+        "label": "12 Stacks"
+      },
+      {
+        "minQty": 24,
+        "unitPrice": 37.46,
+        "label": "24 Stacks (Case)"
+      }
+    ],
+    "uses": [
+      "shipping",
+      "barcode"
+    ],
+    "description": "Ribbon-printed 4 x 6 thermal transfer labels in a 1,000-label fanfold stack. Longer-lasting and heat-resistant - ideal for pallet, carton and warehouse labels.",
+    "features": [
+      "Long-lasting ribbon-printed images",
+      "Heat-resistant face stock",
+      "Perforated for clean tear-off",
+      "High-tack permanent adhesive",
+      "Made in Charlotte, NC"
+    ],
+    "specs": {
+      "Material": "Thermal transfer paper",
+      "Label size": "4 x 6 in",
+      "Labels per stack": "1,000",
+      "Adhesive": "Permanent",
+      "Perforated": "Yes",
+      "Ribbon required": "Yes (wax or wax/resin)"
+    },
+    "badges": [
+      "made-in-usa"
+    ],
+    "bestSeller": false,
+    "rating": 4.7,
+    "reviewCount": 49,
+    "assumed": true,
+    "relatedIds": [
+      "p-ttr-3-4030",
+      "p-dtf-4060-500"
+    ],
+    "sortRank": 9,
+    "createdAt": "2024-07-01",
+    "optionName": "Stack Quantity",
+    "isDemoPrice": true
+  },
+  {
+    "id": "p-dtr-1-4060",
+    "sku": "BL-DTR-1-4060",
+    "slug": "4x6-direct-thermal-labels-1-inch-cores-250",
+    "name": "4 x 6 Direct Thermal Labels on 1 inch Cores - 250 per Roll",
+    "shortName": "4x6 DT Roll 1in (250)",
+    "categoryId": "direct-thermal-rolls",
+    "format": "roll",
+    "material": "direct-thermal",
+    "widthIn": 4,
+    "lengthIn": 6,
+    "coreIn": 1,
+    "labelsPerUnit": 250,
+    "unitName": "roll",
+    "printers": [
+      "rollo",
+      "zebra",
+      "eltron",
+      "munbyn",
+      "dymo-4xl",
+      "brother"
+    ],
+    "tiers": [
+      {
+        "minQty": 1,
+        "unitPrice": 9.95,
+        "label": "1 Roll"
+      },
+      {
+        "minQty": 4,
+        "unitPrice": 8.96,
+        "label": "4 Rolls"
+      },
+      {
+        "minQty": 12,
+        "unitPrice": 8.21,
+        "label": "12 Rolls"
+      },
+      {
+        "minQty": 24,
+        "unitPrice": 7.46,
+        "label": "24 Rolls (Case)"
+      }
+    ],
+    "uses": [
+      "shipping"
+    ],
+    "description": "4 x 6 direct thermal shipping labels on a 1-inch core, sized for desktop printers with a roll spindle - including Dymo 4XL, Rollo, Zebra and MUNBYN.",
+    "features": [
+      "No ribbon or ink needed",
+      "1-inch core fits desktop printers",
+      "Perforated between labels",
+      "Bright white direct thermal face paper",
+      "Made in Charlotte, NC"
+    ],
+    "specs": {
+      "Material": "Direct thermal paper",
+      "Label size": "4 x 6 in",
+      "Core": "1 in",
+      "Labels per roll": "250",
+      "Adhesive": "Permanent",
+      "Perforated": "Yes"
+    },
+    "badges": [
+      "made-in-usa",
+      "best-seller"
+    ],
+    "bestSeller": true,
+    "bestSellerGroup": "shipping",
+    "rating": 4.8,
+    "reviewCount": 233,
+    "assumed": true,
+    "relatedIds": [
+      "p-dtf-4060-500",
+      "p-dtr-3-4060"
+    ],
+    "sortRank": 10,
+    "createdAt": "2024-02-12",
+    "optionName": "Roll Quantity",
+    "isDemoPrice": true
+  },
+  {
+    "id": "p-dtr-3-4060",
+    "sku": "BL-DTR-3-4060",
+    "slug": "4x6-direct-thermal-labels-3-inch-cores-1000",
+    "name": "4 x 6 Direct Thermal Labels on 3 inch Cores - 1,000 per Roll",
+    "shortName": "4x6 DT Roll 3in (1,000)",
+    "categoryId": "direct-thermal-rolls",
+    "format": "roll",
+    "material": "direct-thermal",
+    "widthIn": 4,
+    "lengthIn": 6,
+    "coreIn": 3,
+    "labelsPerUnit": 1000,
+    "unitName": "roll",
+    "printers": [
+      "zebra"
+    ],
+    "tiers": [
+      {
+        "minQty": 1,
+        "unitPrice": 29.95,
+        "label": "1 Roll"
+      },
+      {
+        "minQty": 4,
+        "unitPrice": 26.96,
+        "label": "4 Rolls"
+      },
+      {
+        "minQty": 12,
+        "unitPrice": 24.71,
+        "label": "12 Rolls"
+      },
+      {
+        "minQty": 24,
+        "unitPrice": 22.46,
+        "label": "24 Rolls (Case)"
+      }
+    ],
+    "uses": [
+      "shipping"
+    ],
+    "description": "1,000 4 x 6 direct thermal labels per roll on a 3-inch core for Zebra industrial printers in warehouses and fulfilment centres.",
+    "features": [
+      "No ribbon or ink needed",
+      "3-inch core for industrial printers",
+      "1,000 labels per roll",
+      "High-tack permanent adhesive",
+      "Made in Charlotte, NC"
+    ],
+    "specs": {
+      "Material": "Direct thermal paper",
+      "Label size": "4 x 6 in",
+      "Core": "3 in",
+      "Labels per roll": "1,000",
+      "Adhesive": "Permanent",
+      "Perforated": "Yes"
+    },
+    "badges": [
+      "made-in-usa",
+      "bulk-save"
+    ],
+    "bestSeller": false,
+    "rating": 4.8,
+    "reviewCount": 72,
+    "assumed": true,
+    "relatedIds": [
+      "p-dtf-4060-2000",
+      "p-dtr-1-4060"
+    ],
+    "sortRank": 11,
+    "createdAt": "2024-04-18",
+    "optionName": "Roll Quantity",
+    "isDemoPrice": true
+  },
+  {
+    "id": "p-dtr-1-225125",
+    "sku": "BL-DTR-1-225125",
+    "slug": "2-25x1-25-direct-thermal-labels-1-inch-cores",
+    "name": "2.25 x 1.25 Direct Thermal Labels on 1 inch Cores",
+    "shortName": "2.25x1.25 DT Roll (1,000)",
+    "categoryId": "direct-thermal-rolls",
+    "format": "roll",
+    "material": "direct-thermal",
+    "widthIn": 2.25,
+    "lengthIn": 1.25,
+    "coreIn": 1,
+    "labelsPerUnit": 1000,
+    "unitName": "roll",
+    "printers": [
+      "zebra",
+      "eltron",
+      "rollo"
+    ],
+    "tiers": [
+      {
+        "minQty": 1,
+        "unitPrice": 8.95,
+        "label": "1 Roll"
+      },
+      {
+        "minQty": 4,
+        "unitPrice": 8.06,
+        "label": "4 Rolls"
+      },
+      {
+        "minQty": 12,
+        "unitPrice": 7.38,
+        "label": "12 Rolls"
+      },
+      {
+        "minQty": 24,
+        "unitPrice": 6.71,
+        "label": "24 Rolls (Case)"
+      }
+    ],
+    "uses": [
+      "barcode"
+    ],
+    "description": "2.25 x 1.25 direct thermal labels on 1-inch cores - a popular size for barcodes, price tags and FNSKU labels on desktop thermal printers.",
+    "features": [
+      "No ribbon or ink needed",
+      "1-inch core fits desktop printers",
+      "1,000 labels per roll",
+      "Perforated between labels",
+      "Made in Charlotte, NC"
+    ],
+    "specs": {
+      "Material": "Direct thermal paper",
+      "Label size": "2.25 x 1.25 in",
+      "Core": "1 in",
+      "Labels per roll": "1,000",
+      "Adhesive": "Permanent",
+      "Perforated": "Yes"
+    },
+    "badges": [
+      "made-in-usa",
+      "best-seller"
+    ],
+    "bestSeller": true,
+    "bestSellerGroup": "barcode",
+    "rating": 4.7,
+    "reviewCount": 118,
+    "assumed": true,
+    "relatedIds": [
+      "p-dtr-1-20010",
+      "p-ttr-3-4030"
+    ],
+    "sortRank": 12,
+    "createdAt": "2024-06-03",
+    "optionName": "Roll Quantity",
+    "isDemoPrice": true,
+    "details": "2.25″ x 1.25″ Direct Thermal Labels\n\n1″ Cores for Desk Top Printers\n\n1,000 Labels per Roll\n\nPerforated Between Each Label\n\n4″ Diameter Rolls will fit with Zebra™, Datamax™, and similar desk top printers that can accept at least a 3″ wide roll.\n\nThis Label size will not work with DYMO™ printers.\n\nWe manufacture our Direct Thermal Labels with a high quality USA material.\n\nAll of our Direct Thermal Labels are BPA Free and have a strong permanent adhesive."
+  },
+  {
+    "id": "p-ttr-3-4030",
+    "sku": "BL-TTR-3-4030",
+    "slug": "4x3-thermal-transfer-labels-3-inch-cores",
+    "name": "4 x 3 Thermal Transfer Labels on 3 inch Cores",
+    "shortName": "4x3 TT Roll (1,000)",
+    "categoryId": "thermal-transfer-rolls",
+    "format": "roll",
+    "material": "thermal-transfer",
+    "widthIn": 4,
+    "lengthIn": 3,
+    "coreIn": 3,
+    "labelsPerUnit": 1000,
+    "unitName": "roll",
+    "printers": [
+      "zebra"
+    ],
+    "tiers": [
+      {
+        "minQty": 1,
+        "unitPrice": 34.95,
+        "label": "1 Roll"
+      },
+      {
+        "minQty": 4,
+        "unitPrice": 31.46,
+        "label": "4 Rolls"
+      },
+      {
+        "minQty": 12,
+        "unitPrice": 28.83,
+        "label": "12 Rolls"
+      },
+      {
+        "minQty": 24,
+        "unitPrice": 26.21,
+        "label": "24 Rolls (Case)"
+      }
+    ],
+    "uses": [
+      "barcode"
+    ],
+    "description": "4 x 3 thermal transfer labels on 3-inch cores for product, carton and inventory labels that need to last. For ribbon-equipped industrial printers.",
+    "features": [
+      "Long-lasting ribbon-printed images",
+      "3-inch core for industrial printers",
+      "1,000 labels per roll",
+      "Heat and abrasion resistant",
+      "Made in Charlotte, NC"
+    ],
+    "specs": {
+      "Material": "Thermal transfer paper",
+      "Label size": "4 x 3 in",
+      "Core": "3 in",
+      "Labels per roll": "1,000",
+      "Adhesive": "Permanent",
+      "Ribbon required": "Yes (wax or wax/resin)"
+    },
+    "badges": [
+      "made-in-usa",
+      "new"
+    ],
+    "bestSeller": false,
+    "rating": 4.6,
+    "reviewCount": 23,
+    "assumed": true,
+    "relatedIds": [
+      "p-ttr-3-20010",
+      "p-ttf-4060-1000"
+    ],
+    "sortRank": 13,
+    "createdAt": "2025-09-01",
+    "optionName": "Roll Quantity",
+    "isDemoPrice": true
+  },
+  {
+    "id": "p-sl-30",
+    "sku": "BL-SL-30",
+    "slug": "2-625x1-address-labels-30-per-sheet",
+    "name": "2.625 x 1 Address Labels - 30 per Sheet",
+    "shortName": "Address Labels 30/sheet",
+    "categoryId": "sheet-labels",
+    "format": "sheet",
+    "material": "laser-inkjet",
+    "widthIn": 2.625,
+    "lengthIn": 1,
+    "coreIn": null,
+    "labelsPerUnit": 30,
+    "unitName": "sheet",
+    "labelsPerSheet": 30,
+    "printers": [
+      "laser-inkjet"
+    ],
+    "tiers": [
+      {
+        "minQty": 25,
+        "unitPrice": 0.5188,
+        "label": "25 Sheets"
+      },
+      {
+        "minQty": 50,
+        "unitPrice": 0.3024,
+        "label": "50 Sheets"
+      },
+      {
+        "minQty": 100,
+        "unitPrice": 0.2163,
+        "label": "100 Sheets"
+      },
+      {
+        "minQty": 250,
+        "unitPrice": 0.1428,
+        "label": "250 Sheets"
+      },
+      {
+        "minQty": 500,
+        "unitPrice": 0.12548,
+        "label": "500 Sheets"
+      },
+      {
+        "minQty": 1000,
+        "unitPrice": 0.10274,
+        "label": "1,000 Sheets"
+      },
+      {
+        "minQty": 2000,
+        "unitPrice": 0.09733499999999999,
+        "label": "2,000 Sheets"
+      },
+      {
+        "minQty": 6000,
+        "unitPrice": 0.090125,
+        "label": "6,000 Sheets"
+      }
+    ],
+    "uses": [
+      "address"
+    ],
+    "description": "Standard 30-up 2.625 x 1 address labels on 8.5 x 11 sheets - compatible with the most common address label templates in Word and Google Docs.",
+    "features": [
+      "30 labels per sheet",
+      "Matches common 30-up templates",
+      "Works in laser and inkjet printers",
+      "Bright white face stock",
+      "Made in Charlotte, NC"
+    ],
+    "specs": {
+      "Material": "Laser/inkjet label paper",
+      "Label size": "2.625 x 1 in",
+      "Labels per sheet": "30",
+      "Adhesive": "Permanent"
+    },
+    "badges": [
+      "made-in-usa",
+      "best-seller"
+    ],
+    "bestSeller": true,
+    "bestSellerGroup": "sheets",
+    "rating": 4.7,
+    "reviewCount": 76,
+    "assumed": true,
+    "relatedIds": [
+      "p-sl-6fba",
+      "p-sl-1v"
+    ],
+    "sortRank": 14,
+    "createdAt": "2024-08-20",
+    "optionName": "Sheet Quantity",
+    "isDemoPrice": true,
+    "details": "2.625″ x 1.00″ Labels on Sheets\n\n30 Labels per sheet for use in any Laser or Inkjet Printer\n\nWe manufacture all of our labels with a high quality USA made material\n\nCompatible Templates: 5160™, 5260™, 5970™, 5971™, 5972™, 5979™, 5980™, 8160™, 8460™\n\nBlankLabels.com does not sell Avery-branded Labels. Avery Dennison®, Avery® and SKU trademarks are trademarks of Avery Dennison Corporation. Avery Dennison does not sponsor or endorse any products made or sold by BlankLabels.com."
+  },
+  {
+    "id": "p-sl-6fba",
+    "sku": "BL-SL-6FBA",
+    "slug": "4x3-33-labels-6-per-sheet-fba",
+    "name": "4 x 3.33 Labels - 6 per Sheet (FBA template)",
+    "shortName": "FBA Labels 6/sheet",
+    "categoryId": "sheet-labels",
+    "format": "sheet",
+    "material": "laser-inkjet",
+    "widthIn": 4,
+    "lengthIn": 3.33,
+    "coreIn": null,
+    "labelsPerUnit": 6,
+    "unitName": "sheet",
+    "labelsPerSheet": 6,
+    "printers": [
+      "laser-inkjet"
+    ],
+    "tiers": [
+      {
+        "minQty": 25,
+        "unitPrice": 0.6388,
+        "label": "25 Sheets"
+      },
+      {
+        "minQty": 50,
+        "unitPrice": 0.3724,
+        "label": "50 Sheets"
+      },
+      {
+        "minQty": 100,
+        "unitPrice": 0.2663,
+        "label": "100 Sheets"
+      },
+      {
+        "minQty": 250,
+        "unitPrice": 0.17584,
+        "label": "250 Sheets"
+      },
+      {
+        "minQty": 500,
+        "unitPrice": 0.1545,
+        "label": "500 Sheets"
+      },
+      {
+        "minQty": 1000,
+        "unitPrice": 0.1265,
+        "label": "1,000 Sheets"
+      },
+      {
+        "minQty": 2000,
+        "unitPrice": 0.11985,
+        "label": "2,000 Sheets"
+      },
+      {
+        "minQty": 6000,
+        "unitPrice": 0.11097166666666668,
+        "label": "6,000 Sheets"
+      }
+    ],
+    "uses": [
+      "shipping",
+      "barcode"
+    ],
+    "description": "Six 4 x 3.33 labels per 8.5 x 11 sheet - the Amazon FBA box-label layout. Print carton IDs and shipment labels straight from Seller Central.",
+    "features": [
+      "6 labels per sheet",
+      "Amazon FBA carton label layout",
+      "Works in laser and inkjet printers",
+      "High-tack permanent adhesive",
+      "Made in Charlotte, NC"
+    ],
+    "specs": {
+      "Material": "Laser/inkjet label paper",
+      "Label size": "4 x 3.33 in",
+      "Labels per sheet": "6",
+      "Adhesive": "Permanent"
+    },
+    "badges": [
+      "made-in-usa",
+      "best-seller"
+    ],
+    "bestSeller": true,
+    "bestSellerGroup": "sheets",
+    "rating": 4.8,
+    "reviewCount": 94,
+    "assumed": true,
+    "relatedIds": [
+      "p-sl-30",
+      "p-sl-2h"
+    ],
+    "sortRank": 15,
+    "createdAt": "2024-09-14",
+    "optionName": "Sheet Quantity",
+    "isDemoPrice": true
+  },
+  {
+    "id": "p-sl-2h",
+    "sku": "BL-SL-2H",
+    "slug": "8-5x5-5-half-sheet-shipping-labels-2-per-sheet",
+    "name": "8.5 x 5.5 Half-Sheet Shipping Labels - 2 per Sheet",
+    "shortName": "Half-Sheet 2/sheet",
+    "categoryId": "sheet-labels",
+    "format": "sheet",
+    "material": "laser-inkjet",
+    "widthIn": 8.5,
+    "lengthIn": 5.5,
+    "coreIn": null,
+    "labelsPerUnit": 2,
+    "unitName": "sheet",
+    "labelsPerSheet": 2,
+    "printers": [
+      "laser-inkjet"
+    ],
+    "tiers": [
+      {
+        "minQty": 25,
+        "unitPrice": 0.5988,
+        "label": "25 Sheets"
+      },
+      {
+        "minQty": 50,
+        "unitPrice": 0.349,
+        "label": "50 Sheets"
+      },
+      {
+        "minQty": 100,
+        "unitPrice": 0.24969999999999998,
+        "label": "100 Sheets"
+      },
+      {
+        "minQty": 250,
+        "unitPrice": 0.16484000000000001,
+        "label": "250 Sheets"
+      },
+      {
+        "minQty": 500,
+        "unitPrice": 0.14482,
+        "label": "500 Sheets"
+      },
+      {
+        "minQty": 1000,
+        "unitPrice": 0.11858,
+        "label": "1,000 Sheets"
+      },
+      {
+        "minQty": 2000,
+        "unitPrice": 0.112345,
+        "label": "2,000 Sheets"
+      },
+      {
+        "minQty": 6000,
+        "unitPrice": 0.10402166666666667,
+        "label": "6,000 Sheets"
+      }
+    ],
+    "uses": [
+      "shipping"
+    ],
+    "description": "Two 8.5 x 5.5 half-sheet shipping labels per sheet - print two shipping labels at once on any office laser or inkjet printer.",
+    "features": [
+      "2 labels per sheet",
+      "Print two shipping labels per page",
+      "Works in laser and inkjet printers",
+      "Easy-release liner",
+      "Made in Charlotte, NC"
+    ],
+    "specs": {
+      "Material": "Laser/inkjet label paper",
+      "Label size": "8.5 x 5.5 in",
+      "Labels per sheet": "2",
+      "Adhesive": "Permanent"
+    },
+    "badges": [
+      "made-in-usa",
+      "new"
+    ],
+    "bestSeller": false,
+    "rating": 4.6,
+    "reviewCount": 31,
+    "assumed": true,
+    "relatedIds": [
+      "p-sl-1v",
+      "p-int-pp"
+    ],
+    "sortRank": 16,
+    "createdAt": "2025-10-01",
+    "optionName": "Sheet Quantity",
+    "isDemoPrice": true,
+    "details": "8.50″ x 5.50″ Labels on Sheets\n\n2 Labels per sheet for use in any Laser or Inkjet Printer\n\nWe manufacture all of our labels with a high quality USA made material\n\nCompatible Templates: 5126™, 15516, 18126, 48126, 5138, 5526, 5912, 5917, 6440, 8126, 8426, 95526, 95900, 95930\n\nBlankLabels.com does not sell Avery-branded Labels. Avery Dennison®, Avery® and SKU trademarks are trademarks of Avery Dennison Corporation. Avery Dennison does not sponsor or endorse any products made or sold by BlankLabels.com."
+  },
+  {
     "id": "p-ttf-40010",
     "sku": "BL-TTF-40010",
     "slug": "4-x-1-thermal-transfer-labels-fanfolded",
@@ -8,8 +1383,8 @@
     "categoryId": "thermal-transfer-fanfold",
     "format": "fanfold",
     "material": "thermal-transfer",
-    "widthIn": 4.0,
-    "lengthIn": 1.0,
+    "widthIn": 4,
+    "lengthIn": 1,
     "coreIn": null,
     "labelsPerUnit": 22000,
     "unitName": "case",
@@ -20,22 +1395,22 @@
       {
         "minQty": 1,
         "unitPrice": 82.16,
-        "label": "1 case"
+        "label": "1 Case"
       },
       {
         "minQty": 2,
         "unitPrice": 79.12705,
-        "label": "2 cases"
+        "label": "2 Cases"
       },
       {
         "minQty": 30,
         "unitPrice": 68.313123,
-        "label": "30 cases (1 pallet)"
+        "label": "30 Cases (1 Pallet)"
       },
       {
         "minQty": 60,
         "unitPrice": 65.791333,
-        "label": "60 cases (1 pallet)"
+        "label": "60 Cases (1 Pallet)"
       }
     ],
     "uses": [
@@ -75,9 +1450,10 @@
       "p-ttf-40030",
       "p-ttf-40040"
     ],
-    "sortRank": 13,
+    "sortRank": 17,
     "createdAt": "2024-01-01",
-    "isDemoPrice": true
+    "isDemoPrice": true,
+    "optionName": "Case Quantity"
   },
   {
     "id": "p-dtf-40020",
@@ -88,8 +1464,8 @@
     "categoryId": "direct-thermal-fanfold",
     "format": "fanfold",
     "material": "direct-thermal",
-    "widthIn": 4.0,
-    "lengthIn": 2.0,
+    "widthIn": 4,
+    "lengthIn": 2,
     "coreIn": null,
     "labelsPerUnit": 12000,
     "unitName": "case",
@@ -101,22 +1477,22 @@
       {
         "minQty": 1,
         "unitPrice": 118.97,
-        "label": "1 case"
+        "label": "1 Case"
       },
       {
         "minQty": 2,
         "unitPrice": 113.636296,
-        "label": "2 cases"
+        "label": "2 Cases"
       },
       {
         "minQty": 30,
         "unitPrice": 94.99271,
-        "label": "30 cases (1 pallet)"
+        "label": "30 Cases (1 Pallet)"
       },
       {
         "minQty": 75,
         "unitPrice": 89.404,
-        "label": "75 cases (1 pallet)"
+        "label": "75 Cases (1 Pallet)"
       }
     ],
     "uses": [
@@ -155,9 +1531,10 @@
       "p-dtf-40040",
       "p-dtf-40065"
     ],
-    "sortRank": 14,
+    "sortRank": 18,
     "createdAt": "2024-01-02",
-    "isDemoPrice": true
+    "isDemoPrice": true,
+    "optionName": "Case Quantity"
   },
   {
     "id": "p-ttf-40020",
@@ -168,8 +1545,8 @@
     "categoryId": "thermal-transfer-fanfold",
     "format": "fanfold",
     "material": "thermal-transfer",
-    "widthIn": 4.0,
-    "lengthIn": 2.0,
+    "widthIn": 4,
+    "lengthIn": 2,
     "coreIn": null,
     "labelsPerUnit": 12000,
     "unitName": "case",
@@ -180,22 +1557,22 @@
       {
         "minQty": 1,
         "unitPrice": 75.71,
-        "label": "1 case"
+        "label": "1 Case"
       },
       {
         "minQty": 2,
         "unitPrice": 72.86569,
-        "label": "2 cases"
+        "label": "2 Cases"
       },
       {
         "minQty": 30,
         "unitPrice": 62.740915,
-        "label": "30 cases (1 pallet)"
+        "label": "30 Cases (1 Pallet)"
       },
       {
         "minQty": 60,
         "unitPrice": 60.383833,
-        "label": "60 cases (1 pallet)"
+        "label": "60 Cases (1 Pallet)"
       }
     ],
     "uses": [
@@ -235,9 +1612,10 @@
       "p-ttf-40040",
       "p-ttf-40060"
     ],
-    "sortRank": 15,
+    "sortRank": 19,
     "createdAt": "2024-01-03",
-    "isDemoPrice": true
+    "isDemoPrice": true,
+    "optionName": "Case Quantity"
   },
   {
     "id": "p-dtf-40030",
@@ -248,8 +1626,8 @@
     "categoryId": "direct-thermal-fanfold",
     "format": "fanfold",
     "material": "direct-thermal",
-    "widthIn": 4.0,
-    "lengthIn": 3.0,
+    "widthIn": 4,
+    "lengthIn": 3,
     "coreIn": null,
     "labelsPerUnit": 8000,
     "unitName": "case",
@@ -261,22 +1639,22 @@
       {
         "minQty": 1,
         "unitPrice": 118.97,
-        "label": "1 case"
+        "label": "1 Case"
       },
       {
         "minQty": 2,
         "unitPrice": 113.636296,
-        "label": "2 cases"
+        "label": "2 Cases"
       },
       {
         "minQty": 30,
         "unitPrice": 94.99271,
-        "label": "30 cases (1 pallet)"
+        "label": "30 Cases (1 Pallet)"
       },
       {
         "minQty": 75,
         "unitPrice": 89.404,
-        "label": "75 cases (1 pallet)"
+        "label": "75 Cases (1 Pallet)"
       }
     ],
     "uses": [
@@ -315,9 +1693,10 @@
       "p-dtf-40065",
       "p-dtf-40060"
     ],
-    "sortRank": 16,
+    "sortRank": 20,
     "createdAt": "2024-01-04",
-    "isDemoPrice": true
+    "isDemoPrice": true,
+    "optionName": "Case Quantity"
   },
   {
     "id": "p-ttf-40030",
@@ -328,8 +1707,8 @@
     "categoryId": "thermal-transfer-fanfold",
     "format": "fanfold",
     "material": "thermal-transfer",
-    "widthIn": 4.0,
-    "lengthIn": 3.0,
+    "widthIn": 4,
+    "lengthIn": 3,
     "coreIn": null,
     "labelsPerUnit": 8000,
     "unitName": "case",
@@ -340,22 +1719,22 @@
       {
         "minQty": 1,
         "unitPrice": 75.71,
-        "label": "1 case"
+        "label": "1 Case"
       },
       {
         "minQty": 2,
         "unitPrice": 72.86569,
-        "label": "2 cases"
+        "label": "2 Cases"
       },
       {
         "minQty": 30,
         "unitPrice": 62.740915,
-        "label": "30 cases (1 pallet)"
+        "label": "30 Cases (1 Pallet)"
       },
       {
         "minQty": 60,
         "unitPrice": 60.383833,
-        "label": "60 cases (1 pallet)"
+        "label": "60 Cases (1 Pallet)"
       }
     ],
     "uses": [
@@ -395,9 +1774,10 @@
       "p-ttf-40060",
       "p-ttf-40065"
     ],
-    "sortRank": 17,
+    "sortRank": 21,
     "createdAt": "2024-01-05",
-    "isDemoPrice": true
+    "isDemoPrice": true,
+    "optionName": "Case Quantity"
   },
   {
     "id": "p-ttf-40040",
@@ -408,8 +1788,8 @@
     "categoryId": "thermal-transfer-fanfold",
     "format": "fanfold",
     "material": "thermal-transfer",
-    "widthIn": 4.0,
-    "lengthIn": 4.0,
+    "widthIn": 4,
+    "lengthIn": 4,
     "coreIn": null,
     "labelsPerUnit": 6000,
     "unitName": "case",
@@ -420,22 +1800,22 @@
       {
         "minQty": 1,
         "unitPrice": 75.71,
-        "label": "1 case"
+        "label": "1 Case"
       },
       {
         "minQty": 2,
         "unitPrice": 72.86569,
-        "label": "2 cases"
+        "label": "2 Cases"
       },
       {
         "minQty": 30,
         "unitPrice": 62.740915,
-        "label": "30 cases (1 pallet)"
+        "label": "30 Cases (1 Pallet)"
       },
       {
         "minQty": 60,
         "unitPrice": 60.383833,
-        "label": "60 cases (1 pallet)"
+        "label": "60 Cases (1 Pallet)"
       }
     ],
     "uses": [
@@ -475,9 +1855,10 @@
       "p-ttf-40065",
       "p-ttf-40080"
     ],
-    "sortRank": 18,
+    "sortRank": 22,
     "createdAt": "2024-01-06",
-    "isDemoPrice": true
+    "isDemoPrice": true,
+    "optionName": "Case Quantity"
   },
   {
     "id": "p-ttf-40060",
@@ -488,8 +1869,8 @@
     "categoryId": "thermal-transfer-fanfold",
     "format": "fanfold",
     "material": "thermal-transfer",
-    "widthIn": 4.0,
-    "lengthIn": 6.0,
+    "widthIn": 4,
+    "lengthIn": 6,
     "coreIn": null,
     "labelsPerUnit": 4000,
     "unitName": "case",
@@ -500,22 +1881,22 @@
       {
         "minQty": 1,
         "unitPrice": 71.35,
-        "label": "1 case"
+        "label": "1 Case"
       },
       {
         "minQty": 2,
         "unitPrice": 68.174451,
-        "label": "2 cases"
+        "label": "2 Cases"
       },
       {
         "minQty": 30,
         "unitPrice": 57.065459,
-        "label": "30 cases (1 pallet)"
+        "label": "30 Cases (1 Pallet)"
       },
       {
         "minQty": 60,
         "unitPrice": 54.525667,
-        "label": "60 cases (1 pallet)"
+        "label": "60 Cases (1 Pallet)"
       }
     ],
     "uses": [
@@ -557,9 +1938,10 @@
       "p-ttf-40080",
       "p-ttf-40010"
     ],
-    "sortRank": 1,
+    "sortRank": 23,
     "createdAt": "2024-01-07",
-    "isDemoPrice": true
+    "isDemoPrice": true,
+    "optionName": "Case Quantity"
   },
   {
     "id": "p-ttf-40065",
@@ -570,7 +1952,7 @@
     "categoryId": "thermal-transfer-fanfold",
     "format": "fanfold",
     "material": "thermal-transfer",
-    "widthIn": 4.0,
+    "widthIn": 4,
     "lengthIn": 6.5,
     "coreIn": null,
     "labelsPerUnit": 4000,
@@ -582,22 +1964,22 @@
       {
         "minQty": 1,
         "unitPrice": 75.71,
-        "label": "1 case"
+        "label": "1 Case"
       },
       {
         "minQty": 2,
         "unitPrice": 72.86569,
-        "label": "2 cases"
+        "label": "2 Cases"
       },
       {
         "minQty": 30,
         "unitPrice": 62.740915,
-        "label": "30 cases (1 pallet)"
+        "label": "30 Cases (1 Pallet)"
       },
       {
         "minQty": 60,
         "unitPrice": 60.383833,
-        "label": "60 cases (1 pallet)"
+        "label": "60 Cases (1 Pallet)"
       }
     ],
     "uses": [
@@ -637,9 +2019,10 @@
       "p-ttf-40010",
       "p-ttf-40020"
     ],
-    "sortRank": 19,
+    "sortRank": 24,
     "createdAt": "2024-01-08",
-    "isDemoPrice": true
+    "isDemoPrice": true,
+    "optionName": "Case Quantity"
   },
   {
     "id": "p-ttf-40080",
@@ -650,8 +2033,8 @@
     "categoryId": "thermal-transfer-fanfold",
     "format": "fanfold",
     "material": "thermal-transfer",
-    "widthIn": 4.0,
-    "lengthIn": 8.0,
+    "widthIn": 4,
+    "lengthIn": 8,
     "coreIn": null,
     "labelsPerUnit": 3000,
     "unitName": "case",
@@ -662,22 +2045,22 @@
       {
         "minQty": 1,
         "unitPrice": 75.71,
-        "label": "1 case"
+        "label": "1 Case"
       },
       {
         "minQty": 2,
         "unitPrice": 72.86569,
-        "label": "2 cases"
+        "label": "2 Cases"
       },
       {
         "minQty": 30,
         "unitPrice": 62.740915,
-        "label": "30 cases (1 pallet)"
+        "label": "30 Cases (1 Pallet)"
       },
       {
         "minQty": 60,
         "unitPrice": 60.383833,
-        "label": "60 cases (1 pallet)"
+        "label": "60 Cases (1 Pallet)"
       }
     ],
     "uses": [
@@ -717,9 +2100,10 @@
       "p-ttf-40020",
       "p-ttf-40030"
     ],
-    "sortRank": 20,
+    "sortRank": 25,
     "createdAt": "2024-01-09",
-    "isDemoPrice": true
+    "isDemoPrice": true,
+    "optionName": "Case Quantity"
   },
   {
     "id": "p-dtf-40040",
@@ -730,8 +2114,8 @@
     "categoryId": "direct-thermal-fanfold",
     "format": "fanfold",
     "material": "direct-thermal",
-    "widthIn": 4.0,
-    "lengthIn": 4.0,
+    "widthIn": 4,
+    "lengthIn": 4,
     "coreIn": null,
     "labelsPerUnit": 6000,
     "unitName": "case",
@@ -743,22 +2127,22 @@
       {
         "minQty": 1,
         "unitPrice": 113.56,
-        "label": "1 case"
+        "label": "1 Case"
       },
       {
         "minQty": 2,
         "unitPrice": 108.415619,
-        "label": "2 cases"
+        "label": "2 Cases"
       },
       {
         "minQty": 30,
         "unitPrice": 90.454953,
-        "label": "30 cases (1 pallet)"
+        "label": "30 Cases (1 Pallet)"
       },
       {
         "minQty": 75,
         "unitPrice": 85.078,
-        "label": "75 cases (1 pallet)"
+        "label": "75 Cases (1 Pallet)"
       }
     ],
     "uses": [
@@ -797,9 +2181,10 @@
       "p-dtf-40060",
       "p-dtf-40080"
     ],
-    "sortRank": 21,
+    "sortRank": 26,
     "createdAt": "2024-01-10",
-    "isDemoPrice": true
+    "isDemoPrice": true,
+    "optionName": "Case Quantity"
   },
   {
     "id": "p-dtf-40065",
@@ -810,7 +2195,7 @@
     "categoryId": "direct-thermal-fanfold",
     "format": "fanfold",
     "material": "direct-thermal",
-    "widthIn": 4.0,
+    "widthIn": 4,
     "lengthIn": 6.5,
     "coreIn": null,
     "labelsPerUnit": 4000,
@@ -823,22 +2208,22 @@
       {
         "minQty": 1,
         "unitPrice": 113.56,
-        "label": "1 case"
+        "label": "1 Case"
       },
       {
         "minQty": 2,
         "unitPrice": 108.415619,
-        "label": "2 cases"
+        "label": "2 Cases"
       },
       {
         "minQty": 30,
         "unitPrice": 90.454953,
-        "label": "30 cases (1 pallet)"
+        "label": "30 Cases (1 Pallet)"
       },
       {
         "minQty": 75,
         "unitPrice": 85.078,
-        "label": "75 cases (1 pallet)"
+        "label": "75 Cases (1 Pallet)"
       }
     ],
     "uses": [
@@ -877,9 +2262,10 @@
       "p-dtf-40080",
       "p-dtf-40020"
     ],
-    "sortRank": 22,
+    "sortRank": 27,
     "createdAt": "2024-01-11",
-    "isDemoPrice": true
+    "isDemoPrice": true,
+    "optionName": "Case Quantity"
   },
   {
     "id": "p-dtf-40060",
@@ -890,8 +2276,8 @@
     "categoryId": "direct-thermal-fanfold",
     "format": "fanfold",
     "material": "direct-thermal",
-    "widthIn": 4.0,
-    "lengthIn": 6.0,
+    "widthIn": 4,
+    "lengthIn": 6,
     "coreIn": null,
     "labelsPerUnit": 4000,
     "unitName": "case",
@@ -906,22 +2292,22 @@
       {
         "minQty": 1,
         "unitPrice": 97.34,
-        "label": "1 case"
+        "label": "1 Case"
       },
       {
         "minQty": 2,
         "unitPrice": 92.760578,
-        "label": "2 cases"
+        "label": "2 Cases"
       },
       {
         "minQty": 30,
         "unitPrice": 76.842315,
-        "label": "30 cases (1 pallet)"
+        "label": "30 Cases (1 Pallet)"
       },
       {
         "minQty": 75,
         "unitPrice": 72.1,
-        "label": "75 cases (1 pallet)"
+        "label": "75 Cases (1 Pallet)"
       }
     ],
     "uses": [
@@ -962,9 +2348,10 @@
       "p-dtf-40020",
       "p-dtf-40030"
     ],
-    "sortRank": 2,
+    "sortRank": 28,
     "createdAt": "2024-01-12",
-    "isDemoPrice": true
+    "isDemoPrice": true,
+    "optionName": "Case Quantity"
   },
   {
     "id": "p-dtf-40080",
@@ -975,8 +2362,8 @@
     "categoryId": "direct-thermal-fanfold",
     "format": "fanfold",
     "material": "direct-thermal",
-    "widthIn": 4.0,
-    "lengthIn": 8.0,
+    "widthIn": 4,
+    "lengthIn": 8,
     "coreIn": null,
     "labelsPerUnit": 3000,
     "unitName": "case",
@@ -988,22 +2375,22 @@
       {
         "minQty": 1,
         "unitPrice": 129.78,
-        "label": "1 case"
+        "label": "1 Case"
       },
       {
         "minQty": 2,
         "unitPrice": 124.36038,
-        "label": "2 cases"
+        "label": "2 Cases"
       },
       {
         "minQty": 30,
         "unitPrice": 105.269858,
-        "label": "30 cases (1 pallet)"
+        "label": "30 Cases (1 Pallet)"
       },
       {
         "minQty": 75,
         "unitPrice": 99.498,
-        "label": "75 cases (1 pallet)"
+        "label": "75 Cases (1 Pallet)"
       }
     ],
     "uses": [
@@ -1042,509 +2429,10 @@
       "p-dtf-40030",
       "p-dtf-40040"
     ],
-    "sortRank": 23,
+    "sortRank": 29,
     "createdAt": "2024-01-13",
-    "isDemoPrice": true
-  },
-  {
-    "id": "p-int-pp",
-    "sku": "BL-INT-PP",
-    "slug": "ebay-paypal-labels-with-paper-receipts",
-    "name": "eBay / PayPal Labels with Paper Receipts",
-    "shortName": "eBay / PayPal Labels",
-    "categoryId": "integrated-shipping-labels",
-    "format": "integrated",
-    "material": "laser-inkjet",
-    "widthIn": 4.5,
-    "lengthIn": 7.5,
-    "coreIn": null,
-    "labelsPerUnit": 25,
-    "unitName": "pack",
-    "labelsPerSheet": 1,
-    "printers": [
-      "laser-inkjet"
-    ],
-    "tiers": [
-      {
-        "minQty": 1,
-        "unitPrice": 12.97,
-        "label": "25 sheets"
-      },
-      {
-        "minQty": 2,
-        "unitPrice": 10.394455,
-        "label": "50 sheets"
-      },
-      {
-        "minQty": 4,
-        "unitPrice": 8.330354,
-        "label": "100 sheets"
-      },
-      {
-        "minQty": 10,
-        "unitPrice": 6.216925,
-        "label": "250 sheets"
-      },
-      {
-        "minQty": 20,
-        "unitPrice": 4.982386,
-        "label": "500 sheets"
-      },
-      {
-        "minQty": 40,
-        "unitPrice": 3.992998,
-        "label": "1,000 sheets"
-      },
-      {
-        "minQty": 80,
-        "unitPrice": 3.20008,
-        "label": "2,000 sheets"
-      },
-      {
-        "minQty": 240,
-        "unitPrice": 2.253125,
-        "label": "6,000 sheets"
-      }
-    ],
-    "uses": [
-      "shipping"
-    ],
-    "description": "Integrated 8.5\" x 11\" sheets with one 4.5\" x 7.5\" shipping label and one paper receipt, for any laser or inkjet printer.",
-    "details": "Label Size: 4.50″ x 7.50″\n\nLabels & Paper Receipts per Sheet: 1\n\nSheet Size: 8.5″ x 11″\n\nType: Self-Adhesive with Paper Receipt\n\nEach Sheet Contains 1 Shipping Label & 1 Paper Receipt\n\nMade for PayPal® & eBay® & ShipStation® software\n\n**If you are printing through USPS Click-N-Ship®, UPS®, or FedEx®, this size is not recommended**\n\nCompatible Software: PayPal®; ShipStation®; eBay®. BlankLabels.com does not sell USPS-branded Labels. Click-N-Ship® and SKU trademarks are trademarks of the United States Postal Service. The United States Postal Service does not sponsor or endorse any products made or sold by BlankLabels.com.",
-    "features": [
-      "Labels & Paper Receipts per Sheet: 1",
-      "Sheet Size: 8.5″ x 11″",
-      "Type: Self-Adhesive with Paper Receipt",
-      "Each Sheet Contains 1 Shipping Label & 1 Paper Receipt",
-      "Made for PayPal® & eBay® & ShipStation® software",
-      "Made in Charlotte, NC"
-    ],
-    "specs": {
-      "Format": "Integrated sheet (label + paper receipt)",
-      "Label size": "4.50\" x 7.50\"",
-      "Sheet size": "8.5\" x 11\"",
-      "Labels per sheet": "1 label + 1 receipt",
-      "Sheets per pack": "25",
-      "Selling unit": "Pack of 25 sheets; choose a quantity tier below",
-      "Material": "Laser/inkjet label paper",
-      "Adhesive": "Permanent",
-      "SKU": "BL-INT-PP"
-    },
-    "badges": [
-      "made-in-usa",
-      "best-seller"
-    ],
-    "bestSeller": true,
-    "bestSellerGroup": "shipping",
-    "rating": 0,
-    "reviewCount": 0,
-    "assumed": true,
-    "relatedIds": [
-      "p-int-fe",
-      "p-int-cns"
-    ],
-    "sortRank": 3,
-    "createdAt": "2024-01-14",
-    "isDemoPrice": true
-  },
-  {
-    "id": "p-int-fe",
-    "sku": "BL-INT-FE",
-    "slug": "universal-shipping-labels-for-fedex-ups-with-paper-receipts",
-    "name": "Universal Shipping Labels for FedEx / UPS with Paper Receipts",
-    "shortName": "Universal Shipping Labels for FedEx / UPS",
-    "categoryId": "integrated-shipping-labels",
-    "format": "integrated",
-    "material": "laser-inkjet",
-    "widthIn": 7.5,
-    "lengthIn": 5.125,
-    "coreIn": null,
-    "labelsPerUnit": 25,
-    "unitName": "pack",
-    "labelsPerSheet": 1,
-    "printers": [
-      "laser-inkjet"
-    ],
-    "tiers": [
-      {
-        "minQty": 1,
-        "unitPrice": 12.97,
-        "label": "25 sheets"
-      },
-      {
-        "minQty": 2,
-        "unitPrice": 8.93396,
-        "label": "50 sheets"
-      },
-      {
-        "minQty": 4,
-        "unitPrice": 6.153866,
-        "label": "100 sheets"
-      },
-      {
-        "minQty": 10,
-        "unitPrice": 3.759527,
-        "label": "250 sheets"
-      },
-      {
-        "minQty": 20,
-        "unitPrice": 2.589627,
-        "label": "500 sheets"
-      },
-      {
-        "minQty": 40,
-        "unitPrice": 1.78378,
-        "label": "1,000 sheets"
-      },
-      {
-        "minQty": 80,
-        "unitPrice": 1.228698,
-        "label": "2,000 sheets"
-      },
-      {
-        "minQty": 100,
-        "unitPrice": 1.089749,
-        "label": "2,500 sheets"
-      },
-      {
-        "minQty": 240,
-        "unitPrice": 0.680528,
-        "label": "6,000 sheets"
-      },
-      {
-        "minQty": 1600,
-        "unitPrice": 0.245325,
-        "label": "40,000 sheets (half pallet)"
-      },
-      {
-        "minQty": 3200,
-        "unitPrice": 0.168984,
-        "label": "80,000 sheets (full pallet)"
-      }
-    ],
-    "uses": [
-      "shipping"
-    ],
-    "description": "Integrated 8.5\" x 11\" sheets with one 7.5\" x 5.125\" shipping label and one paper receipt, for any laser or inkjet printer.",
-    "details": "Label Size: 7.50″ x 5.125″\n\nLabels & Paper Receipts per Sheet: 1\n\nSheet Size: 8.5″ x 11″\n\nType: Self-Adhesive with Paper Receipt\n\nEach Sheet Contains 1 Shipping Label & 1 Paper Receipt\n\nMade for UPS®, FedEx®, and most other software as a universal size\n\nCompatible with most shipping software as a large universal size.\n\nBlankLabels.com does not sell USPS-branded Labels. Click-N-Ship® and USPS® trademarks are trademarks of the United States Postal Service. The United States Postal Service does not sponsor or endorse any products made or sold by BlankLabels.com. SKU : BL-INT-FE",
-    "features": [
-      "Labels & Paper Receipts per Sheet: 1",
-      "Sheet Size: 8.5″ x 11″",
-      "Type: Self-Adhesive with Paper Receipt",
-      "Each Sheet Contains 1 Shipping Label & 1 Paper Receipt",
-      "Made for UPS®, FedEx®, and most other software as a universal size",
-      "Compatible with most shipping software as a large universal size.",
-      "Made in Charlotte, NC"
-    ],
-    "specs": {
-      "Format": "Integrated sheet (label + paper receipt)",
-      "Label size": "7.50\" x 5.125\"",
-      "Sheet size": "8.5\" x 11\"",
-      "Labels per sheet": "1 label + 1 receipt",
-      "Sheets per pack": "25",
-      "Selling unit": "Pack of 25 sheets; choose a quantity tier below",
-      "Material": "Laser/inkjet label paper",
-      "Adhesive": "Permanent",
-      "SKU": "BL-INT-FE"
-    },
-    "badges": [
-      "made-in-usa",
-      "best-seller"
-    ],
-    "bestSeller": true,
-    "bestSellerGroup": "shipping",
-    "rating": 0,
-    "reviewCount": 0,
-    "assumed": true,
-    "relatedIds": [
-      "p-int-cns",
-      "p-int-pp"
-    ],
-    "sortRank": 4,
-    "createdAt": "2024-01-15",
-    "isDemoPrice": true
-  },
-  {
-    "id": "p-int-cns",
-    "sku": "BL-INT-CNS",
-    "slug": "usps-click-n-ship-labels-with-paper-receipts",
-    "name": "USPS Click-N-Ship Labels with Paper Receipts",
-    "shortName": "USPS Click-N-Ship Labels",
-    "categoryId": "integrated-shipping-labels",
-    "format": "integrated",
-    "material": "laser-inkjet",
-    "widthIn": 4.75,
-    "lengthIn": 6.8125,
-    "coreIn": null,
-    "labelsPerUnit": 25,
-    "unitName": "pack",
-    "labelsPerSheet": 1,
-    "printers": [
-      "laser-inkjet"
-    ],
-    "tiers": [
-      {
-        "minQty": 1,
-        "unitPrice": 12.97,
-        "label": "25 sheets"
-      },
-      {
-        "minQty": 2,
-        "unitPrice": 8.93396,
-        "label": "50 sheets"
-      },
-      {
-        "minQty": 4,
-        "unitPrice": 6.153866,
-        "label": "100 sheets"
-      },
-      {
-        "minQty": 10,
-        "unitPrice": 3.759527,
-        "label": "250 sheets"
-      },
-      {
-        "minQty": 20,
-        "unitPrice": 2.589627,
-        "label": "500 sheets"
-      },
-      {
-        "minQty": 40,
-        "unitPrice": 1.78378,
-        "label": "1,000 sheets"
-      },
-      {
-        "minQty": 80,
-        "unitPrice": 1.228698,
-        "label": "2,000 sheets"
-      },
-      {
-        "minQty": 100,
-        "unitPrice": 1.089749,
-        "label": "2,500 sheets"
-      },
-      {
-        "minQty": 240,
-        "unitPrice": 0.680528,
-        "label": "6,000 sheets"
-      },
-      {
-        "minQty": 1600,
-        "unitPrice": 0.245325,
-        "label": "40,000 sheets (half pallet)"
-      },
-      {
-        "minQty": 3200,
-        "unitPrice": 0.168984,
-        "label": "80,000 sheets (full pallet)"
-      }
-    ],
-    "uses": [
-      "shipping"
-    ],
-    "description": "Integrated 8.5\" x 11\" sheets with one 4.75\" x 6.8125\" shipping label and one paper receipt, for any laser or inkjet printer.",
-    "details": "Label Size: 4.75″ x 6.8125″\n\nLabels & Paper Receipts per Sheet: 1\n\nSheet Size: 8.5″ x 11″\n\nType: Self-Adhesive with Paper Receipt\n\nEach Sheet Contains 1 Shipping Label & 1 Paper Receipt\n\nMade for USPS Click-N-Ship® and ShipStation® software\n\n**If you are printing through eBay®, UPS®, or FedEx®, this size is not recommended**\n\nCompatible Software: ShipStation®, and USPS®. BlankLabels.com does not sell USPS®-branded Labels. Click-N-Ship® and USPS® trademarks are trademarks of the United States Postal Service. The United States Postal Service does not sponsor or endorse any products made or sold by BlankLabels.com.",
-    "features": [
-      "Labels & Paper Receipts per Sheet: 1",
-      "Sheet Size: 8.5″ x 11″",
-      "Type: Self-Adhesive with Paper Receipt",
-      "Each Sheet Contains 1 Shipping Label & 1 Paper Receipt",
-      "Made for USPS Click-N-Ship® and ShipStation® software",
-      "Made in Charlotte, NC"
-    ],
-    "specs": {
-      "Format": "Integrated sheet (label + paper receipt)",
-      "Label size": "4.75\" x 6.8125\"",
-      "Sheet size": "8.5\" x 11\"",
-      "Labels per sheet": "1 label + 1 receipt",
-      "Sheets per pack": "25",
-      "Selling unit": "Pack of 25 sheets; choose a quantity tier below",
-      "Material": "Laser/inkjet label paper",
-      "Adhesive": "Permanent",
-      "SKU": "BL-INT-CNS"
-    },
-    "badges": [
-      "made-in-usa",
-      "best-seller"
-    ],
-    "bestSeller": true,
-    "bestSellerGroup": "shipping",
-    "rating": 0,
-    "reviewCount": 0,
-    "assumed": true,
-    "relatedIds": [
-      "p-int-pp",
-      "p-int-fe"
-    ],
-    "sortRank": 5,
-    "createdAt": "2024-01-16",
-    "isDemoPrice": true
-  },
-  {
-    "id": "p-dtr-1-225125",
-    "sku": "BL-DTR-1-225125",
-    "slug": "2-25-x-1-25-direct-thermal-labels-on-1-cores-32-rolls-in-case",
-    "name": "2.25″ x 1.25″ Direct Thermal Labels on 1″ Cores (32 Rolls in Case)",
-    "shortName": "2.25x1.25 DT Roll 1in",
-    "categoryId": "direct-thermal-rolls",
-    "format": "roll",
-    "material": "direct-thermal",
-    "widthIn": 2.25,
-    "lengthIn": 1.25,
-    "coreIn": 1,
-    "labelsPerUnit": 32000,
-    "unitName": "case",
-    "rollsPerCase": 32,
-    "printers": [
-      "zebra",
-      "eltron",
-      "rollo"
-    ],
-    "tiers": [
-      {
-        "minQty": 1,
-        "unitPrice": 173.04,
-        "label": "1 case"
-      },
-      {
-        "minQty": 2,
-        "unitPrice": 171.159661,
-        "label": "2 cases"
-      },
-      {
-        "minQty": 30,
-        "unitPrice": 164.007184,
-        "label": "30 cases (1 pallet)"
-      },
-      {
-        "minQty": 60,
-        "unitPrice": 162.225,
-        "label": "60 cases (1 pallet)"
-      }
-    ],
-    "uses": [
-      "barcode"
-    ],
-    "description": "2.25\" x 1.25\" direct thermal roll labels on 1\" cores: 1,000 per roll, 32 rolls (32,000 labels) per case. No ribbon needed.",
-    "details": "2.25″ x 1.25″ Direct Thermal Labels\n\n1″ Cores for Desk Top Printers\n\n1,000 Labels per Roll\n\nPerforated Between Each Label\n\n4″ Diameter Rolls will fit with Zebra™, Datamax™, and similar desk top printers that can accept at least a 3″ wide roll.\n\nThis Label size will not work with DYMO™ printers.\n\nWe manufacture our Direct Thermal Labels with a high quality USA material.\n\nAll of our Direct Thermal Labels are BPA Free and have a strong permanent adhesive.",
-    "features": [
-      "1″ Cores for Desk Top Printers",
-      "1,000 Labels per Roll",
-      "Perforated Between Each Label",
-      "This Label size will not work with DYMO™ printers.",
-      "We manufacture our Direct Thermal Labels with a high quality USA material.",
-      "All of our Direct Thermal Labels are BPA Free and have a strong permanent adhesive.",
-      "Made in Charlotte, NC"
-    ],
-    "specs": {
-      "Format": "Roll",
-      "Core": "1\"",
-      "Labels per roll": "1,000",
-      "Rolls per case": "32",
-      "Labels per case": "32,000",
-      "Material": "Direct thermal paper (no ribbon)",
-      "Adhesive": "Permanent, BPA free",
-      "Perforated": "Yes, between each label",
-      "SKU": "BL-DTR-1-225125"
-    },
-    "badges": [
-      "made-in-usa"
-    ],
-    "bestSeller": false,
-    "rating": 0,
-    "reviewCount": 0,
-    "assumed": true,
-    "relatedIds": [
-      "p-dtr-1-20010",
-      "p-dtr-1-30010",
-      "p-dtr-1-30020"
-    ],
-    "sortRank": 24,
-    "createdAt": "2024-01-17",
-    "isDemoPrice": true
-  },
-  {
-    "id": "p-dtr-1-20010",
-    "sku": "BL-DTR-1-20010",
-    "slug": "2-x-1-direct-thermal-labels-on-1-cores-32-rolls-in-case",
-    "name": "2″ x 1″ Direct Thermal Labels on 1″ Cores (32 Rolls in Case)",
-    "shortName": "2x1 DT Roll 1in",
-    "categoryId": "direct-thermal-rolls",
-    "format": "roll",
-    "material": "direct-thermal",
-    "widthIn": 2.0,
-    "lengthIn": 1.0,
-    "coreIn": 1,
-    "labelsPerUnit": 44000,
-    "unitName": "case",
-    "rollsPerCase": 32,
-    "printers": [
-      "zebra",
-      "eltron",
-      "rollo"
-    ],
-    "tiers": [
-      {
-        "minQty": 1,
-        "unitPrice": 173.04,
-        "label": "1 case"
-      },
-      {
-        "minQty": 2,
-        "unitPrice": 171.159661,
-        "label": "2 cases"
-      },
-      {
-        "minQty": 30,
-        "unitPrice": 164.007184,
-        "label": "30 cases (1 pallet)"
-      },
-      {
-        "minQty": 60,
-        "unitPrice": 162.225,
-        "label": "60 cases (1 pallet)"
-      }
-    ],
-    "uses": [
-      "barcode"
-    ],
-    "description": "2\" x 1\" direct thermal roll labels on 1\" cores: 1,375 per roll, 32 rolls (44,000 labels) per case. No ribbon needed.",
-    "details": "2″ x 1″ Direct Thermal Labels\n\n1″ Cores for Desk Top Printers\n\n1,375 Labels per Roll\n\nPerforated Between Each Label\n\n4″ Diameter Rolls will fit with Zebra™, Datamax™, and similar desk top printers that can accept at least a 3″ wide roll.\n\nThis Label size will not work with DYMO™ printers.\n\nWe manufacture our Direct Thermal Labels with a high quality USA material.\n\nAll of our Direct Thermal Labels are BPA Free and have a strong permanent adhesive.",
-    "features": [
-      "1″ Cores for Desk Top Printers",
-      "1,375 Labels per Roll",
-      "Perforated Between Each Label",
-      "This Label size will not work with DYMO™ printers.",
-      "We manufacture our Direct Thermal Labels with a high quality USA material.",
-      "All of our Direct Thermal Labels are BPA Free and have a strong permanent adhesive.",
-      "Made in Charlotte, NC"
-    ],
-    "specs": {
-      "Format": "Roll",
-      "Core": "1\"",
-      "Labels per roll": "1,375",
-      "Rolls per case": "32",
-      "Labels per case": "44,000",
-      "Material": "Direct thermal paper (no ribbon)",
-      "Adhesive": "Permanent, BPA free",
-      "Perforated": "Yes, between each label",
-      "SKU": "BL-DTR-1-20010"
-    },
-    "badges": [
-      "made-in-usa"
-    ],
-    "bestSeller": false,
-    "rating": 0,
-    "reviewCount": 0,
-    "assumed": true,
-    "relatedIds": [
-      "p-dtr-1-30010",
-      "p-dtr-1-30020",
-      "p-dtr-1-30030"
-    ],
-    "sortRank": 25,
-    "createdAt": "2024-01-18",
-    "isDemoPrice": true
+    "isDemoPrice": true,
+    "optionName": "Case Quantity"
   },
   {
     "id": "p-dtr-1-30010",
@@ -1555,8 +2443,8 @@
     "categoryId": "direct-thermal-rolls",
     "format": "roll",
     "material": "direct-thermal",
-    "widthIn": 3.0,
-    "lengthIn": 1.0,
+    "widthIn": 3,
+    "lengthIn": 1,
     "coreIn": 1,
     "labelsPerUnit": 33000,
     "unitName": "case",
@@ -1570,22 +2458,22 @@
       {
         "minQty": 1,
         "unitPrice": 173.04,
-        "label": "1 case"
+        "label": "1 Case"
       },
       {
         "minQty": 2,
         "unitPrice": 169.511411,
-        "label": "2 cases"
+        "label": "2 Cases"
       },
       {
         "minQty": 30,
         "unitPrice": 156.401807,
-        "label": "30 cases (1 pallet)"
+        "label": "30 Cases (1 Pallet)"
       },
       {
         "minQty": 60,
         "unitPrice": 153.2125,
-        "label": "60 cases (1 pallet)"
+        "label": "60 Cases (1 Pallet)"
       }
     ],
     "uses": [
@@ -1625,9 +2513,10 @@
       "p-dtr-1-30030",
       "p-dtr-1-30050"
     ],
-    "sortRank": 26,
+    "sortRank": 30,
     "createdAt": "2024-01-19",
-    "isDemoPrice": true
+    "isDemoPrice": true,
+    "optionName": "Case Quantity"
   },
   {
     "id": "p-dtr-1-30020",
@@ -1638,8 +2527,8 @@
     "categoryId": "direct-thermal-rolls",
     "format": "roll",
     "material": "direct-thermal",
-    "widthIn": 3.0,
-    "lengthIn": 2.0,
+    "widthIn": 3,
+    "lengthIn": 2,
     "coreIn": 1,
     "labelsPerUnit": 18000,
     "unitName": "case",
@@ -1653,22 +2542,22 @@
       {
         "minQty": 1,
         "unitPrice": 173.04,
-        "label": "1 case"
+        "label": "1 Case"
       },
       {
         "minQty": 2,
         "unitPrice": 169.511411,
-        "label": "2 cases"
+        "label": "2 Cases"
       },
       {
         "minQty": 30,
         "unitPrice": 156.401807,
-        "label": "30 cases (1 pallet)"
+        "label": "30 Cases (1 Pallet)"
       },
       {
         "minQty": 60,
         "unitPrice": 153.2125,
-        "label": "60 cases (1 pallet)"
+        "label": "60 Cases (1 Pallet)"
       }
     ],
     "uses": [
@@ -1708,9 +2597,10 @@
       "p-dtr-1-30050",
       "p-dtr-1-40010"
     ],
-    "sortRank": 27,
+    "sortRank": 31,
     "createdAt": "2024-01-20",
-    "isDemoPrice": true
+    "isDemoPrice": true,
+    "optionName": "Case Quantity"
   },
   {
     "id": "p-dtr-1-30030",
@@ -1721,8 +2611,8 @@
     "categoryId": "direct-thermal-rolls",
     "format": "roll",
     "material": "direct-thermal",
-    "widthIn": 3.0,
-    "lengthIn": 3.0,
+    "widthIn": 3,
+    "lengthIn": 3,
     "coreIn": 1,
     "labelsPerUnit": 12000,
     "unitName": "case",
@@ -1736,22 +2626,22 @@
       {
         "minQty": 1,
         "unitPrice": 173.04,
-        "label": "1 case"
+        "label": "1 Case"
       },
       {
         "minQty": 2,
         "unitPrice": 169.511411,
-        "label": "2 cases"
+        "label": "2 Cases"
       },
       {
         "minQty": 30,
         "unitPrice": 156.401807,
-        "label": "30 cases (1 pallet)"
+        "label": "30 Cases (1 Pallet)"
       },
       {
         "minQty": 60,
         "unitPrice": 153.2125,
-        "label": "60 cases (1 pallet)"
+        "label": "60 Cases (1 Pallet)"
       }
     ],
     "uses": [
@@ -1791,9 +2681,10 @@
       "p-dtr-1-40010",
       "p-dtr-1-40020"
     ],
-    "sortRank": 28,
+    "sortRank": 32,
     "createdAt": "2024-01-21",
-    "isDemoPrice": true
+    "isDemoPrice": true,
+    "optionName": "Case Quantity"
   },
   {
     "id": "p-dtr-1-30050",
@@ -1804,8 +2695,8 @@
     "categoryId": "direct-thermal-rolls",
     "format": "roll",
     "material": "direct-thermal",
-    "widthIn": 3.0,
-    "lengthIn": 5.0,
+    "widthIn": 3,
+    "lengthIn": 5,
     "coreIn": 1,
     "labelsPerUnit": 7200,
     "unitName": "case",
@@ -1819,22 +2710,22 @@
       {
         "minQty": 1,
         "unitPrice": 173.04,
-        "label": "1 case"
+        "label": "1 Case"
       },
       {
         "minQty": 2,
         "unitPrice": 169.511411,
-        "label": "2 cases"
+        "label": "2 Cases"
       },
       {
         "minQty": 30,
         "unitPrice": 156.401807,
-        "label": "30 cases (1 pallet)"
+        "label": "30 Cases (1 Pallet)"
       },
       {
         "minQty": 60,
         "unitPrice": 153.2125,
-        "label": "60 cases (1 pallet)"
+        "label": "60 Cases (1 Pallet)"
       }
     ],
     "uses": [
@@ -1874,9 +2765,10 @@
       "p-dtr-1-40020",
       "p-dtr-1-40030"
     ],
-    "sortRank": 29,
+    "sortRank": 33,
     "createdAt": "2024-01-22",
-    "isDemoPrice": true
+    "isDemoPrice": true,
+    "optionName": "Case Quantity"
   },
   {
     "id": "p-dtr-1-40010",
@@ -1887,8 +2779,8 @@
     "categoryId": "direct-thermal-rolls",
     "format": "roll",
     "material": "direct-thermal",
-    "widthIn": 4.0,
-    "lengthIn": 1.0,
+    "widthIn": 4,
+    "lengthIn": 1,
     "coreIn": 1,
     "labelsPerUnit": 22000,
     "unitName": "case",
@@ -1902,22 +2794,22 @@
       {
         "minQty": 1,
         "unitPrice": 162.23,
-        "label": "1 case"
+        "label": "1 Case"
       },
       {
         "minQty": 2,
         "unitPrice": 156.214965,
-        "label": "2 cases"
+        "label": "2 Cases"
       },
       {
         "minQty": 30,
         "unitPrice": 134.77716,
-        "label": "30 cases (1 pallet)"
+        "label": "30 Cases (1 Pallet)"
       },
       {
         "minQty": 60,
         "unitPrice": 129.78,
-        "label": "60 cases (1 pallet)"
+        "label": "60 Cases (1 Pallet)"
       }
     ],
     "uses": [
@@ -1957,9 +2849,10 @@
       "p-dtr-1-40030",
       "p-dtr-1-40040"
     ],
-    "sortRank": 30,
+    "sortRank": 34,
     "createdAt": "2024-01-23",
-    "isDemoPrice": true
+    "isDemoPrice": true,
+    "optionName": "Case Quantity"
   },
   {
     "id": "p-dtr-1-40020",
@@ -1970,8 +2863,8 @@
     "categoryId": "direct-thermal-rolls",
     "format": "roll",
     "material": "direct-thermal",
-    "widthIn": 4.0,
-    "lengthIn": 2.0,
+    "widthIn": 4,
+    "lengthIn": 2,
     "coreIn": 1,
     "labelsPerUnit": 12000,
     "unitName": "case",
@@ -1985,22 +2878,22 @@
       {
         "minQty": 1,
         "unitPrice": 151.41,
-        "label": "1 case"
+        "label": "1 Case"
       },
       {
         "minQty": 2,
         "unitPrice": 145.352837,
-        "label": "2 cases"
+        "label": "2 Cases"
       },
       {
         "minQty": 30,
         "unitPrice": 123.922525,
-        "label": "30 cases (1 pallet)"
+        "label": "30 Cases (1 Pallet)"
       },
       {
         "minQty": 60,
         "unitPrice": 118.965,
-        "label": "60 cases (1 pallet)"
+        "label": "60 Cases (1 Pallet)"
       }
     ],
     "uses": [
@@ -2040,9 +2933,10 @@
       "p-dtr-1-40040",
       "p-dtr-1-40050"
     ],
-    "sortRank": 31,
+    "sortRank": 35,
     "createdAt": "2024-01-24",
-    "isDemoPrice": true
+    "isDemoPrice": true,
+    "optionName": "Case Quantity"
   },
   {
     "id": "p-dtr-1-40030",
@@ -2053,8 +2947,8 @@
     "categoryId": "direct-thermal-rolls",
     "format": "roll",
     "material": "direct-thermal",
-    "widthIn": 4.0,
-    "lengthIn": 3.0,
+    "widthIn": 4,
+    "lengthIn": 3,
     "coreIn": 1,
     "labelsPerUnit": 8000,
     "unitName": "case",
@@ -2067,23 +2961,23 @@
     "tiers": [
       {
         "minQty": 1,
-        "unitPrice": 146.0,
-        "label": "1 case"
+        "unitPrice": 146,
+        "label": "1 Case"
       },
       {
         "minQty": 2,
         "unitPrice": 139.73038,
-        "label": "2 cases"
+        "label": "2 Cases"
       },
       {
         "minQty": 30,
         "unitPrice": 117.711157,
-        "label": "30 cases (1 pallet)"
+        "label": "30 Cases (1 Pallet)"
       },
       {
         "minQty": 60,
         "unitPrice": 112.656333,
-        "label": "60 cases (1 pallet)"
+        "label": "60 Cases (1 Pallet)"
       }
     ],
     "uses": [
@@ -2123,9 +3017,10 @@
       "p-dtr-1-40050",
       "p-dtr-1-40060"
     ],
-    "sortRank": 32,
+    "sortRank": 36,
     "createdAt": "2024-01-25",
-    "isDemoPrice": true
+    "isDemoPrice": true,
+    "optionName": "Case Quantity"
   },
   {
     "id": "p-dtr-1-40040",
@@ -2136,8 +3031,8 @@
     "categoryId": "direct-thermal-rolls",
     "format": "roll",
     "material": "direct-thermal",
-    "widthIn": 4.0,
-    "lengthIn": 4.0,
+    "widthIn": 4,
+    "lengthIn": 4,
     "coreIn": 1,
     "labelsPerUnit": 6000,
     "unitName": "case",
@@ -2150,23 +3045,23 @@
     "tiers": [
       {
         "minQty": 1,
-        "unitPrice": 146.0,
-        "label": "1 case"
+        "unitPrice": 146,
+        "label": "1 Case"
       },
       {
         "minQty": 2,
         "unitPrice": 139.73038,
-        "label": "2 cases"
+        "label": "2 Cases"
       },
       {
         "minQty": 30,
         "unitPrice": 117.711157,
-        "label": "30 cases (1 pallet)"
+        "label": "30 Cases (1 Pallet)"
       },
       {
         "minQty": 60,
         "unitPrice": 112.656333,
-        "label": "60 cases (1 pallet)"
+        "label": "60 Cases (1 Pallet)"
       }
     ],
     "uses": [
@@ -2206,9 +3101,10 @@
       "p-dtr-1-40060",
       "p-dtr-1-40065"
     ],
-    "sortRank": 33,
+    "sortRank": 37,
     "createdAt": "2024-01-26",
-    "isDemoPrice": true
+    "isDemoPrice": true,
+    "optionName": "Case Quantity"
   },
   {
     "id": "p-dtr-1-40050",
@@ -2219,8 +3115,8 @@
     "categoryId": "direct-thermal-rolls",
     "format": "roll",
     "material": "direct-thermal",
-    "widthIn": 4.0,
-    "lengthIn": 5.0,
+    "widthIn": 4,
+    "lengthIn": 5,
     "coreIn": 1,
     "labelsPerUnit": 4800,
     "unitName": "case",
@@ -2233,23 +3129,23 @@
     "tiers": [
       {
         "minQty": 1,
-        "unitPrice": 146.0,
-        "label": "1 case"
+        "unitPrice": 146,
+        "label": "1 Case"
       },
       {
         "minQty": 2,
         "unitPrice": 139.73038,
-        "label": "2 cases"
+        "label": "2 Cases"
       },
       {
         "minQty": 30,
         "unitPrice": 117.711157,
-        "label": "30 cases (1 pallet)"
+        "label": "30 Cases (1 Pallet)"
       },
       {
         "minQty": 60,
         "unitPrice": 112.656333,
-        "label": "60 cases (1 pallet)"
+        "label": "60 Cases (1 Pallet)"
       }
     ],
     "uses": [
@@ -2289,9 +3185,10 @@
       "p-dtr-1-40065",
       "p-dtr-1-40080"
     ],
-    "sortRank": 34,
+    "sortRank": 38,
     "createdAt": "2024-01-27",
-    "isDemoPrice": true
+    "isDemoPrice": true,
+    "optionName": "Case Quantity"
   },
   {
     "id": "p-dtr-1-40060",
@@ -2302,8 +3199,8 @@
     "categoryId": "direct-thermal-rolls",
     "format": "roll",
     "material": "direct-thermal",
-    "widthIn": 4.0,
-    "lengthIn": 6.0,
+    "widthIn": 4,
+    "lengthIn": 6,
     "coreIn": 1,
     "labelsPerUnit": 4000,
     "unitName": "case",
@@ -2320,22 +3217,22 @@
       {
         "minQty": 1,
         "unitPrice": 108.15,
-        "label": "1 case"
+        "label": "1 Case"
       },
       {
         "minQty": 2,
         "unitPrice": 104.862843,
-        "label": "2 cases"
+        "label": "2 Cases"
       },
       {
         "minQty": 30,
         "unitPrice": 92.950167,
-        "label": "30 cases (1 pallet)"
+        "label": "30 Cases (1 Pallet)"
       },
       {
         "minQty": 60,
         "unitPrice": 90.125,
-        "label": "60 cases (1 pallet)"
+        "label": "60 Cases (1 Pallet)"
       }
     ],
     "uses": [
@@ -2377,9 +3274,10 @@
       "p-dtr-1-40080",
       "p-dtr-3-20010"
     ],
-    "sortRank": 6,
+    "sortRank": 39,
     "createdAt": "2024-01-28",
-    "isDemoPrice": true
+    "isDemoPrice": true,
+    "optionName": "Case Quantity"
   },
   {
     "id": "p-dtr-1-40065",
@@ -2390,7 +3288,7 @@
     "categoryId": "direct-thermal-rolls",
     "format": "roll",
     "material": "direct-thermal",
-    "widthIn": 4.0,
+    "widthIn": 4,
     "lengthIn": 6.5,
     "coreIn": 1,
     "labelsPerUnit": 3760,
@@ -2404,23 +3302,23 @@
     "tiers": [
       {
         "minQty": 1,
-        "unitPrice": 146.0,
-        "label": "1 case"
+        "unitPrice": 146,
+        "label": "1 Case"
       },
       {
         "minQty": 2,
         "unitPrice": 139.73038,
-        "label": "2 cases"
+        "label": "2 Cases"
       },
       {
         "minQty": 30,
         "unitPrice": 117.711157,
-        "label": "30 cases (1 pallet)"
+        "label": "30 Cases (1 Pallet)"
       },
       {
         "minQty": 60,
         "unitPrice": 112.656333,
-        "label": "60 cases (1 pallet)"
+        "label": "60 Cases (1 Pallet)"
       }
     ],
     "uses": [
@@ -2460,9 +3358,10 @@
       "p-dtr-3-20010",
       "p-dtr-3-20020"
     ],
-    "sortRank": 35,
+    "sortRank": 40,
     "createdAt": "2024-01-29",
-    "isDemoPrice": true
+    "isDemoPrice": true,
+    "optionName": "Case Quantity"
   },
   {
     "id": "p-dtr-1-40080",
@@ -2473,8 +3372,8 @@
     "categoryId": "direct-thermal-rolls",
     "format": "roll",
     "material": "direct-thermal",
-    "widthIn": 4.0,
-    "lengthIn": 8.0,
+    "widthIn": 4,
+    "lengthIn": 8,
     "coreIn": 1,
     "labelsPerUnit": 3040,
     "unitName": "case",
@@ -2487,23 +3386,23 @@
     "tiers": [
       {
         "minQty": 1,
-        "unitPrice": 146.0,
-        "label": "1 case"
+        "unitPrice": 146,
+        "label": "1 Case"
       },
       {
         "minQty": 2,
         "unitPrice": 139.73038,
-        "label": "2 cases"
+        "label": "2 Cases"
       },
       {
         "minQty": 30,
         "unitPrice": 117.711157,
-        "label": "30 cases (1 pallet)"
+        "label": "30 Cases (1 Pallet)"
       },
       {
         "minQty": 60,
         "unitPrice": 112.656333,
-        "label": "60 cases (1 pallet)"
+        "label": "60 Cases (1 Pallet)"
       }
     ],
     "uses": [
@@ -2543,9 +3442,10 @@
       "p-dtr-3-20020",
       "p-dtr-3-30030"
     ],
-    "sortRank": 36,
+    "sortRank": 41,
     "createdAt": "2024-01-30",
-    "isDemoPrice": true
+    "isDemoPrice": true,
+    "optionName": "Case Quantity"
   },
   {
     "id": "p-dtr-3-20010",
@@ -2556,8 +3456,8 @@
     "categoryId": "direct-thermal-rolls",
     "format": "roll",
     "material": "direct-thermal",
-    "widthIn": 2.0,
-    "lengthIn": 1.0,
+    "widthIn": 2,
+    "lengthIn": 1,
     "coreIn": 3,
     "labelsPerUnit": 44000,
     "unitName": "case",
@@ -2569,22 +3469,22 @@
       {
         "minQty": 1,
         "unitPrice": 129.78,
-        "label": "1 case"
+        "label": "1 Case"
       },
       {
         "minQty": 2,
         "unitPrice": 127.55218,
-        "label": "2 cases"
+        "label": "2 Cases"
       },
       {
         "minQty": 30,
         "unitPrice": 119.208855,
-        "label": "30 cases (1 pallet)"
+        "label": "30 Cases (1 Pallet)"
       },
       {
         "minQty": 60,
         "unitPrice": 117.1625,
-        "label": "60 cases (1 pallet)"
+        "label": "60 Cases (1 Pallet)"
       }
     ],
     "uses": [
@@ -2624,9 +3524,10 @@
       "p-dtr-3-30030",
       "p-dtr-3-30050"
     ],
-    "sortRank": 37,
+    "sortRank": 42,
     "createdAt": "2024-01-31",
-    "isDemoPrice": true
+    "isDemoPrice": true,
+    "optionName": "Case Quantity"
   },
   {
     "id": "p-dtr-3-20020",
@@ -2637,8 +3538,8 @@
     "categoryId": "direct-thermal-rolls",
     "format": "roll",
     "material": "direct-thermal",
-    "widthIn": 2.0,
-    "lengthIn": 2.0,
+    "widthIn": 2,
+    "lengthIn": 2,
     "coreIn": 3,
     "labelsPerUnit": 24000,
     "unitName": "case",
@@ -2650,22 +3551,22 @@
       {
         "minQty": 1,
         "unitPrice": 129.78,
-        "label": "1 case"
+        "label": "1 Case"
       },
       {
         "minQty": 2,
         "unitPrice": 127.55218,
-        "label": "2 cases"
+        "label": "2 Cases"
       },
       {
         "minQty": 30,
         "unitPrice": 119.208855,
-        "label": "30 cases (1 pallet)"
+        "label": "30 Cases (1 Pallet)"
       },
       {
         "minQty": 60,
         "unitPrice": 117.1625,
-        "label": "60 cases (1 pallet)"
+        "label": "60 Cases (1 Pallet)"
       }
     ],
     "uses": [
@@ -2705,9 +3606,10 @@
       "p-dtr-3-30050",
       "p-dtr-3-40010"
     ],
-    "sortRank": 38,
+    "sortRank": 43,
     "createdAt": "2024-02-01",
-    "isDemoPrice": true
+    "isDemoPrice": true,
+    "optionName": "Case Quantity"
   },
   {
     "id": "p-dtr-3-30030",
@@ -2718,8 +3620,8 @@
     "categoryId": "direct-thermal-rolls",
     "format": "roll",
     "material": "direct-thermal",
-    "widthIn": 3.0,
-    "lengthIn": 3.0,
+    "widthIn": 3,
+    "lengthIn": 3,
     "coreIn": 3,
     "labelsPerUnit": 12000,
     "unitName": "case",
@@ -2731,22 +3633,22 @@
       {
         "minQty": 1,
         "unitPrice": 136.24,
-        "label": "1 case"
+        "label": "1 Case"
       },
       {
         "minQty": 2,
         "unitPrice": 132.804619,
-        "label": "2 cases"
+        "label": "2 Cases"
       },
       {
         "minQty": 30,
         "unitPrice": 120.193251,
-        "label": "30 cases (1 pallet)"
+        "label": "30 Cases (1 Pallet)"
       },
       {
         "minQty": 60,
         "unitPrice": 117.1625,
-        "label": "60 cases (1 pallet)"
+        "label": "60 Cases (1 Pallet)"
       }
     ],
     "uses": [
@@ -2786,9 +3688,10 @@
       "p-dtr-3-40010",
       "p-dtr-3-40020"
     ],
-    "sortRank": 39,
+    "sortRank": 44,
     "createdAt": "2024-02-02",
-    "isDemoPrice": true
+    "isDemoPrice": true,
+    "optionName": "Case Quantity"
   },
   {
     "id": "p-dtr-3-30050",
@@ -2799,8 +3702,8 @@
     "categoryId": "direct-thermal-rolls",
     "format": "roll",
     "material": "direct-thermal",
-    "widthIn": 3.0,
-    "lengthIn": 5.0,
+    "widthIn": 3,
+    "lengthIn": 5,
     "coreIn": 3,
     "labelsPerUnit": 7200,
     "unitName": "case",
@@ -2812,22 +3715,22 @@
       {
         "minQty": 1,
         "unitPrice": 136.24,
-        "label": "1 case"
+        "label": "1 Case"
       },
       {
         "minQty": 2,
         "unitPrice": 132.804619,
-        "label": "2 cases"
+        "label": "2 Cases"
       },
       {
         "minQty": 30,
         "unitPrice": 120.193251,
-        "label": "30 cases (1 pallet)"
+        "label": "30 Cases (1 Pallet)"
       },
       {
         "minQty": 60,
         "unitPrice": 117.1625,
-        "label": "60 cases (1 pallet)"
+        "label": "60 Cases (1 Pallet)"
       }
     ],
     "uses": [
@@ -2867,9 +3770,10 @@
       "p-dtr-3-40020",
       "p-dtr-3-40025"
     ],
-    "sortRank": 40,
+    "sortRank": 45,
     "createdAt": "2024-02-03",
-    "isDemoPrice": true
+    "isDemoPrice": true,
+    "optionName": "Case Quantity"
   },
   {
     "id": "p-dtr-3-40010",
@@ -2880,8 +3784,8 @@
     "categoryId": "direct-thermal-rolls",
     "format": "roll",
     "material": "direct-thermal",
-    "widthIn": 4.0,
-    "lengthIn": 1.0,
+    "widthIn": 4,
+    "lengthIn": 1,
     "coreIn": 3,
     "labelsPerUnit": 22000,
     "unitName": "case",
@@ -2893,22 +3797,22 @@
       {
         "minQty": 1,
         "unitPrice": 135.19,
-        "label": "1 case"
+        "label": "1 Case"
       },
       {
         "minQty": 2,
         "unitPrice": 131.169177,
-        "label": "2 cases"
+        "label": "2 Cases"
       },
       {
         "minQty": 30,
         "unitPrice": 116.573978,
-        "label": "30 cases (1 pallet)"
+        "label": "30 Cases (1 Pallet)"
       },
       {
         "minQty": 60,
         "unitPrice": 113.106833,
-        "label": "60 cases (1 pallet)"
+        "label": "60 Cases (1 Pallet)"
       }
     ],
     "uses": [
@@ -2948,9 +3852,10 @@
       "p-dtr-3-40025",
       "p-dtr-3-40030"
     ],
-    "sortRank": 41,
+    "sortRank": 46,
     "createdAt": "2024-02-04",
-    "isDemoPrice": true
+    "isDemoPrice": true,
+    "optionName": "Case Quantity"
   },
   {
     "id": "p-dtr-3-40020",
@@ -2961,8 +3866,8 @@
     "categoryId": "direct-thermal-rolls",
     "format": "roll",
     "material": "direct-thermal",
-    "widthIn": 4.0,
-    "lengthIn": 2.0,
+    "widthIn": 4,
+    "lengthIn": 2,
     "coreIn": 3,
     "labelsPerUnit": 12000,
     "unitName": "case",
@@ -2974,22 +3879,22 @@
       {
         "minQty": 1,
         "unitPrice": 124.37,
-        "label": "1 case"
+        "label": "1 Case"
       },
       {
         "minQty": 2,
         "unitPrice": 120.232634,
-        "label": "2 cases"
+        "label": "2 Cases"
       },
       {
         "minQty": 30,
         "unitPrice": 105.34583,
-        "label": "30 cases (1 pallet)"
+        "label": "30 Cases (1 Pallet)"
       },
       {
         "minQty": 60,
         "unitPrice": 101.841333,
-        "label": "60 cases (1 pallet)"
+        "label": "60 Cases (1 Pallet)"
       }
     ],
     "uses": [
@@ -3029,9 +3934,10 @@
       "p-dtr-3-40030",
       "p-dtr-3-40040"
     ],
-    "sortRank": 42,
+    "sortRank": 47,
     "createdAt": "2024-02-05",
-    "isDemoPrice": true
+    "isDemoPrice": true,
+    "optionName": "Case Quantity"
   },
   {
     "id": "p-dtr-3-40025",
@@ -3042,7 +3948,7 @@
     "categoryId": "direct-thermal-rolls",
     "format": "roll",
     "material": "direct-thermal",
-    "widthIn": 4.0,
+    "widthIn": 4,
     "lengthIn": 2.5,
     "coreIn": 3,
     "labelsPerUnit": 9600,
@@ -3055,22 +3961,22 @@
       {
         "minQty": 1,
         "unitPrice": 124.37,
-        "label": "1 case"
+        "label": "1 Case"
       },
       {
         "minQty": 2,
         "unitPrice": 120.232634,
-        "label": "2 cases"
+        "label": "2 Cases"
       },
       {
         "minQty": 30,
         "unitPrice": 105.34583,
-        "label": "30 cases (1 pallet)"
+        "label": "30 Cases (1 Pallet)"
       },
       {
         "minQty": 60,
         "unitPrice": 101.841333,
-        "label": "60 cases (1 pallet)"
+        "label": "60 Cases (1 Pallet)"
       }
     ],
     "uses": [
@@ -3110,9 +4016,10 @@
       "p-dtr-3-40040",
       "p-dtr-3-40050"
     ],
-    "sortRank": 43,
+    "sortRank": 48,
     "createdAt": "2024-02-06",
-    "isDemoPrice": true
+    "isDemoPrice": true,
+    "optionName": "Case Quantity"
   },
   {
     "id": "p-dtr-3-40030",
@@ -3123,8 +4030,8 @@
     "categoryId": "direct-thermal-rolls",
     "format": "roll",
     "material": "direct-thermal",
-    "widthIn": 4.0,
-    "lengthIn": 3.0,
+    "widthIn": 4,
+    "lengthIn": 3,
     "coreIn": 3,
     "labelsPerUnit": 8000,
     "unitName": "case",
@@ -3136,22 +4043,22 @@
       {
         "minQty": 1,
         "unitPrice": 124.37,
-        "label": "1 case"
+        "label": "1 Case"
       },
       {
         "minQty": 2,
         "unitPrice": 120.232634,
-        "label": "2 cases"
+        "label": "2 Cases"
       },
       {
         "minQty": 30,
         "unitPrice": 105.34583,
-        "label": "30 cases (1 pallet)"
+        "label": "30 Cases (1 Pallet)"
       },
       {
         "minQty": 60,
         "unitPrice": 101.841333,
-        "label": "60 cases (1 pallet)"
+        "label": "60 Cases (1 Pallet)"
       }
     ],
     "uses": [
@@ -3191,9 +4098,10 @@
       "p-dtr-3-40050",
       "p-dtr-3-40060"
     ],
-    "sortRank": 44,
+    "sortRank": 49,
     "createdAt": "2024-02-07",
-    "isDemoPrice": true
+    "isDemoPrice": true,
+    "optionName": "Case Quantity"
   },
   {
     "id": "p-dtr-3-40040",
@@ -3204,8 +4112,8 @@
     "categoryId": "direct-thermal-rolls",
     "format": "roll",
     "material": "direct-thermal",
-    "widthIn": 4.0,
-    "lengthIn": 4.0,
+    "widthIn": 4,
+    "lengthIn": 4,
     "coreIn": 3,
     "labelsPerUnit": 6000,
     "unitName": "case",
@@ -3217,22 +4125,22 @@
       {
         "minQty": 1,
         "unitPrice": 118.97,
-        "label": "1 case"
+        "label": "1 Case"
       },
       {
         "minQty": 2,
         "unitPrice": 114.814439,
-        "label": "2 cases"
+        "label": "2 Cases"
       },
       {
         "minQty": 30,
         "unitPrice": 99.924132,
-        "label": "30 cases (1 pallet)"
+        "label": "30 Cases (1 Pallet)"
       },
       {
         "minQty": 60,
         "unitPrice": 96.433833,
-        "label": "60 cases (1 pallet)"
+        "label": "60 Cases (1 Pallet)"
       }
     ],
     "uses": [
@@ -3272,9 +4180,10 @@
       "p-dtr-3-40060",
       "p-dtr-3-40065"
     ],
-    "sortRank": 45,
+    "sortRank": 50,
     "createdAt": "2024-02-08",
-    "isDemoPrice": true
+    "isDemoPrice": true,
+    "optionName": "Case Quantity"
   },
   {
     "id": "p-dtr-3-40050",
@@ -3285,8 +4194,8 @@
     "categoryId": "direct-thermal-rolls",
     "format": "roll",
     "material": "direct-thermal",
-    "widthIn": 4.0,
-    "lengthIn": 5.0,
+    "widthIn": 4,
+    "lengthIn": 5,
     "coreIn": 3,
     "labelsPerUnit": 4800,
     "unitName": "case",
@@ -3298,22 +4207,22 @@
       {
         "minQty": 1,
         "unitPrice": 118.97,
-        "label": "1 case"
+        "label": "1 Case"
       },
       {
         "minQty": 2,
         "unitPrice": 114.814439,
-        "label": "2 cases"
+        "label": "2 Cases"
       },
       {
         "minQty": 30,
         "unitPrice": 99.924132,
-        "label": "30 cases (1 pallet)"
+        "label": "30 Cases (1 Pallet)"
       },
       {
         "minQty": 60,
         "unitPrice": 96.433833,
-        "label": "60 cases (1 pallet)"
+        "label": "60 Cases (1 Pallet)"
       }
     ],
     "uses": [
@@ -3353,9 +4262,10 @@
       "p-dtr-3-40065",
       "p-dtr-3-40080"
     ],
-    "sortRank": 46,
+    "sortRank": 51,
     "createdAt": "2024-02-09",
-    "isDemoPrice": true
+    "isDemoPrice": true,
+    "optionName": "Case Quantity"
   },
   {
     "id": "p-dtr-3-40060",
@@ -3366,8 +4276,8 @@
     "categoryId": "direct-thermal-rolls",
     "format": "roll",
     "material": "direct-thermal",
-    "widthIn": 4.0,
-    "lengthIn": 6.0,
+    "widthIn": 4,
+    "lengthIn": 6,
     "coreIn": 3,
     "labelsPerUnit": 4000,
     "unitName": "case",
@@ -3379,22 +4289,22 @@
       {
         "minQty": 1,
         "unitPrice": 97.34,
-        "label": "1 case"
+        "label": "1 Case"
       },
       {
         "minQty": 2,
         "unitPrice": 93.840474,
-        "label": "2 cases"
+        "label": "2 Cases"
       },
       {
         "minQty": 30,
         "unitPrice": 81.332878,
-        "label": "30 cases (1 pallet)"
+        "label": "30 Cases (1 Pallet)"
       },
       {
         "minQty": 60,
         "unitPrice": 78.408833,
-        "label": "60 cases (1 pallet)"
+        "label": "60 Cases (1 Pallet)"
       }
     ],
     "uses": [
@@ -3436,9 +4346,10 @@
       "p-dtr-3-40080",
       "p-dtr-3-40120"
     ],
-    "sortRank": 7,
+    "sortRank": 52,
     "createdAt": "2024-02-10",
-    "isDemoPrice": true
+    "isDemoPrice": true,
+    "optionName": "Case Quantity"
   },
   {
     "id": "p-dtr-3-40065",
@@ -3449,7 +4360,7 @@
     "categoryId": "direct-thermal-rolls",
     "format": "roll",
     "material": "direct-thermal",
-    "widthIn": 4.0,
+    "widthIn": 4,
     "lengthIn": 6.5,
     "coreIn": 3,
     "labelsPerUnit": 3700,
@@ -3462,22 +4373,22 @@
       {
         "minQty": 1,
         "unitPrice": 118.97,
-        "label": "1 case"
+        "label": "1 Case"
       },
       {
         "minQty": 2,
         "unitPrice": 114.814439,
-        "label": "2 cases"
+        "label": "2 Cases"
       },
       {
         "minQty": 30,
         "unitPrice": 99.924132,
-        "label": "30 cases (1 pallet)"
+        "label": "30 Cases (1 Pallet)"
       },
       {
         "minQty": 60,
         "unitPrice": 96.433833,
-        "label": "60 cases (1 pallet)"
+        "label": "60 Cases (1 Pallet)"
       }
     ],
     "uses": [
@@ -3517,9 +4428,10 @@
       "p-dtr-3-40120",
       "p-dtr-1-225125"
     ],
-    "sortRank": 47,
+    "sortRank": 53,
     "createdAt": "2024-02-11",
-    "isDemoPrice": true
+    "isDemoPrice": true,
+    "optionName": "Case Quantity"
   },
   {
     "id": "p-dtr-3-40080",
@@ -3530,8 +4442,8 @@
     "categoryId": "direct-thermal-rolls",
     "format": "roll",
     "material": "direct-thermal",
-    "widthIn": 4.0,
-    "lengthIn": 8.0,
+    "widthIn": 4,
+    "lengthIn": 8,
     "coreIn": 3,
     "labelsPerUnit": 3000,
     "unitName": "case",
@@ -3543,22 +4455,22 @@
       {
         "minQty": 1,
         "unitPrice": 118.97,
-        "label": "1 case"
+        "label": "1 Case"
       },
       {
         "minQty": 2,
         "unitPrice": 114.814439,
-        "label": "2 cases"
+        "label": "2 Cases"
       },
       {
         "minQty": 30,
         "unitPrice": 99.924132,
-        "label": "30 cases (1 pallet)"
+        "label": "30 Cases (1 Pallet)"
       },
       {
         "minQty": 60,
         "unitPrice": 96.433833,
-        "label": "60 cases (1 pallet)"
+        "label": "60 Cases (1 Pallet)"
       }
     ],
     "uses": [
@@ -3598,9 +4510,10 @@
       "p-dtr-1-225125",
       "p-dtr-1-20010"
     ],
-    "sortRank": 48,
+    "sortRank": 54,
     "createdAt": "2024-02-12",
-    "isDemoPrice": true
+    "isDemoPrice": true,
+    "optionName": "Case Quantity"
   },
   {
     "id": "p-dtr-3-40120",
@@ -3611,8 +4524,8 @@
     "categoryId": "direct-thermal-rolls",
     "format": "roll",
     "material": "direct-thermal",
-    "widthIn": 4.0,
-    "lengthIn": 12.0,
+    "widthIn": 4,
+    "lengthIn": 12,
     "coreIn": 3,
     "labelsPerUnit": 2000,
     "unitName": "case",
@@ -3624,22 +4537,22 @@
       {
         "minQty": 1,
         "unitPrice": 118.97,
-        "label": "1 case"
+        "label": "1 Case"
       },
       {
         "minQty": 2,
         "unitPrice": 114.814439,
-        "label": "2 cases"
+        "label": "2 Cases"
       },
       {
         "minQty": 30,
         "unitPrice": 99.924132,
-        "label": "30 cases (1 pallet)"
+        "label": "30 Cases (1 Pallet)"
       },
       {
         "minQty": 60,
         "unitPrice": 96.433833,
-        "label": "60 cases (1 pallet)"
+        "label": "60 Cases (1 Pallet)"
       }
     ],
     "uses": [
@@ -3679,90 +4592,10 @@
       "p-dtr-1-20010",
       "p-dtr-1-30010"
     ],
-    "sortRank": 49,
+    "sortRank": 55,
     "createdAt": "2024-02-13",
-    "isDemoPrice": true
-  },
-  {
-    "id": "p-ttr-3-20010",
-    "sku": "BL-TTR-3-20010",
-    "slug": "2-x-1-thermal-transfer-labels-on-3-cores",
-    "name": "2″ x 1″ Thermal Transfer Labels on 3″ Cores",
-    "shortName": "2x1 TT Roll 3in",
-    "categoryId": "thermal-transfer-rolls",
-    "format": "roll",
-    "material": "thermal-transfer",
-    "widthIn": 2.0,
-    "lengthIn": 1.0,
-    "coreIn": 3,
-    "labelsPerUnit": 44000,
-    "unitName": "case",
-    "rollsPerCase": 8,
-    "printers": [
-      "zebra"
-    ],
-    "tiers": [
-      {
-        "minQty": 1,
-        "unitPrice": 86.52,
-        "label": "1 case"
-      },
-      {
-        "minQty": 2,
-        "unitPrice": 83.471526,
-        "label": "2 cases"
-      },
-      {
-        "minQty": 30,
-        "unitPrice": 72.556479,
-        "label": "30 cases (1 pallet)"
-      },
-      {
-        "minQty": 60,
-        "unitPrice": 70.0,
-        "label": "60 cases (1 pallet)"
-      }
-    ],
-    "uses": [
-      "barcode"
-    ],
-    "description": "2\" x 1\" thermal transfer roll labels on 3\" cores: 5,500 per roll, 8 rolls (44,000 labels) per case. Ribbon required.",
-    "details": "2″ x 1″ Thermal Transfer Labels on Rolls\n\n5,500 Labels per Roll on 3″ Cores for use in Industrial Printers\n\n8 Rolls per Case – 44,000 Labels per Case\n\nPerforated Between Each Label\n\nRibbons are Required to Print with Thermal Transfer Labels\n\nRoll Labels on 3″ Cores are made to fit with all Zebra™ industrial printers such as ZM400, etc.\n\nWe manufacture all of our labels with a high quality USA made material.\n\nAll of our Thermal Transfer Labels are BPA Free and include a general purpose permanent adhesive.",
-    "features": [
-      "5,500 Labels per Roll on 3″ Cores for use in Industrial Printers",
-      "8 Rolls per Case – 44,000 Labels per Case",
-      "Perforated Between Each Label",
-      "Ribbons are Required to Print with Thermal Transfer Labels",
-      "Roll Labels on 3″ Cores are made to fit with all Zebra™ industrial printers such as ZM400, etc.",
-      "We manufacture all of our labels with a high quality USA made material.",
-      "Made in Charlotte, NC"
-    ],
-    "specs": {
-      "Format": "Roll",
-      "Core": "3\"",
-      "Labels per roll": "5,500",
-      "Rolls per case": "8",
-      "Labels per case": "44,000",
-      "Material": "Thermal transfer paper (ribbon required)",
-      "Adhesive": "Permanent, BPA free",
-      "Perforated": "Yes, between each label",
-      "SKU": "BL-TTR-3-20010"
-    },
-    "badges": [
-      "made-in-usa"
-    ],
-    "bestSeller": false,
-    "rating": 0,
-    "reviewCount": 0,
-    "assumed": true,
-    "relatedIds": [
-      "p-ttr-3-30010",
-      "p-ttr-3-30020",
-      "p-ttr-3-30030"
-    ],
-    "sortRank": 50,
-    "createdAt": "2024-02-14",
-    "isDemoPrice": true
+    "isDemoPrice": true,
+    "optionName": "Case Quantity"
   },
   {
     "id": "p-ttr-3-30010",
@@ -3773,8 +4606,8 @@
     "categoryId": "thermal-transfer-rolls",
     "format": "roll",
     "material": "thermal-transfer",
-    "widthIn": 3.0,
-    "lengthIn": 1.0,
+    "widthIn": 3,
+    "lengthIn": 1,
     "coreIn": 3,
     "labelsPerUnit": 33000,
     "unitName": "case",
@@ -3786,22 +4619,22 @@
       {
         "minQty": 1,
         "unitPrice": 91.93,
-        "label": "1 case"
+        "label": "1 Case"
       },
       {
         "minQty": 2,
         "unitPrice": 88.03762,
-        "label": "2 cases"
+        "label": "2 Cases"
       },
       {
         "minQty": 30,
         "unitPrice": 74.346726,
-        "label": "30 cases (1 pallet)"
+        "label": "30 Cases (1 Pallet)"
       },
       {
         "minQty": 60,
         "unitPrice": 71.198833,
-        "label": "60 cases (1 pallet)"
+        "label": "60 Cases (1 Pallet)"
       }
     ],
     "uses": [
@@ -3841,9 +4674,10 @@
       "p-ttr-3-30030",
       "p-ttr-3-30050"
     ],
-    "sortRank": 51,
+    "sortRank": 56,
     "createdAt": "2024-02-15",
-    "isDemoPrice": true
+    "isDemoPrice": true,
+    "optionName": "Case Quantity"
   },
   {
     "id": "p-ttr-3-30020",
@@ -3854,8 +4688,8 @@
     "categoryId": "thermal-transfer-rolls",
     "format": "roll",
     "material": "thermal-transfer",
-    "widthIn": 3.0,
-    "lengthIn": 2.0,
+    "widthIn": 3,
+    "lengthIn": 2,
     "coreIn": 3,
     "labelsPerUnit": 18000,
     "unitName": "case",
@@ -3867,22 +4701,22 @@
       {
         "minQty": 1,
         "unitPrice": 86.52,
-        "label": "1 case"
+        "label": "1 Case"
       },
       {
         "minQty": 2,
         "unitPrice": 82.978698,
-        "label": "2 cases"
+        "label": "2 Cases"
       },
       {
         "minQty": 30,
         "unitPrice": 70.478552,
-        "label": "30 cases (1 pallet)"
+        "label": "30 Cases (1 Pallet)"
       },
       {
         "minQty": 60,
         "unitPrice": 67.593833,
-        "label": "60 cases (1 pallet)"
+        "label": "60 Cases (1 Pallet)"
       }
     ],
     "uses": [
@@ -3922,9 +4756,10 @@
       "p-ttr-3-30050",
       "p-ttr-3-40010"
     ],
-    "sortRank": 52,
+    "sortRank": 57,
     "createdAt": "2024-02-16",
-    "isDemoPrice": true
+    "isDemoPrice": true,
+    "optionName": "Case Quantity"
   },
   {
     "id": "p-ttr-3-30030",
@@ -3935,8 +4770,8 @@
     "categoryId": "thermal-transfer-rolls",
     "format": "roll",
     "material": "thermal-transfer",
-    "widthIn": 3.0,
-    "lengthIn": 3.0,
+    "widthIn": 3,
+    "lengthIn": 3,
     "coreIn": 3,
     "labelsPerUnit": 12000,
     "unitName": "case",
@@ -3948,22 +4783,22 @@
       {
         "minQty": 1,
         "unitPrice": 86.52,
-        "label": "1 case"
+        "label": "1 Case"
       },
       {
         "minQty": 2,
         "unitPrice": 82.978698,
-        "label": "2 cases"
+        "label": "2 Cases"
       },
       {
         "minQty": 30,
         "unitPrice": 70.478552,
-        "label": "30 cases (1 pallet)"
+        "label": "30 Cases (1 Pallet)"
       },
       {
         "minQty": 60,
         "unitPrice": 67.593833,
-        "label": "60 cases (1 pallet)"
+        "label": "60 Cases (1 Pallet)"
       }
     ],
     "uses": [
@@ -4003,9 +4838,10 @@
       "p-ttr-3-40010",
       "p-ttr-3-40020"
     ],
-    "sortRank": 53,
+    "sortRank": 58,
     "createdAt": "2024-02-17",
-    "isDemoPrice": true
+    "isDemoPrice": true,
+    "optionName": "Case Quantity"
   },
   {
     "id": "p-ttr-3-30050",
@@ -4016,8 +4852,8 @@
     "categoryId": "thermal-transfer-rolls",
     "format": "roll",
     "material": "thermal-transfer",
-    "widthIn": 3.0,
-    "lengthIn": 5.0,
+    "widthIn": 3,
+    "lengthIn": 5,
     "coreIn": 3,
     "labelsPerUnit": 18000,
     "unitName": "case",
@@ -4029,22 +4865,22 @@
       {
         "minQty": 1,
         "unitPrice": 86.52,
-        "label": "1 case"
+        "label": "1 Case"
       },
       {
         "minQty": 2,
         "unitPrice": 82.978698,
-        "label": "2 cases"
+        "label": "2 Cases"
       },
       {
         "minQty": 30,
         "unitPrice": 70.478552,
-        "label": "30 cases (1 pallet)"
+        "label": "30 Cases (1 Pallet)"
       },
       {
         "minQty": 60,
         "unitPrice": 67.593833,
-        "label": "60 cases (1 pallet)"
+        "label": "60 Cases (1 Pallet)"
       }
     ],
     "uses": [
@@ -4084,9 +4920,10 @@
       "p-ttr-3-40020",
       "p-ttr-3-40025"
     ],
-    "sortRank": 54,
+    "sortRank": 59,
     "createdAt": "2024-02-18",
-    "isDemoPrice": true
+    "isDemoPrice": true,
+    "optionName": "Case Quantity"
   },
   {
     "id": "p-ttr-3-40010",
@@ -4097,8 +4934,8 @@
     "categoryId": "thermal-transfer-rolls",
     "format": "roll",
     "material": "thermal-transfer",
-    "widthIn": 4.0,
-    "lengthIn": 1.0,
+    "widthIn": 4,
+    "lengthIn": 1,
     "coreIn": 3,
     "labelsPerUnit": 22000,
     "unitName": "case",
@@ -4110,22 +4947,22 @@
       {
         "minQty": 1,
         "unitPrice": 86.52,
-        "label": "1 case"
+        "label": "1 Case"
       },
       {
         "minQty": 2,
         "unitPrice": 84.241696,
-        "label": "2 cases"
+        "label": "2 Cases"
       },
       {
         "minQty": 30,
         "unitPrice": 75.901182,
-        "label": "30 cases (1 pallet)"
+        "label": "30 Cases (1 Pallet)"
       },
       {
         "minQty": 60,
         "unitPrice": 73.9025,
-        "label": "60 cases (1 pallet)"
+        "label": "60 Cases (1 Pallet)"
       }
     ],
     "uses": [
@@ -4165,9 +5002,10 @@
       "p-ttr-3-40025",
       "p-ttr-3-40030"
     ],
-    "sortRank": 55,
+    "sortRank": 60,
     "createdAt": "2024-02-19",
-    "isDemoPrice": true
+    "isDemoPrice": true,
+    "optionName": "Case Quantity"
   },
   {
     "id": "p-ttr-3-40020",
@@ -4178,8 +5016,8 @@
     "categoryId": "thermal-transfer-rolls",
     "format": "roll",
     "material": "thermal-transfer",
-    "widthIn": 4.0,
-    "lengthIn": 2.0,
+    "widthIn": 4,
+    "lengthIn": 2,
     "coreIn": 3,
     "labelsPerUnit": 12000,
     "unitName": "case",
@@ -4191,22 +5029,22 @@
       {
         "minQty": 1,
         "unitPrice": 86.52,
-        "label": "1 case"
+        "label": "1 Case"
       },
       {
         "minQty": 2,
         "unitPrice": 84.241696,
-        "label": "2 cases"
+        "label": "2 Cases"
       },
       {
         "minQty": 30,
         "unitPrice": 75.901182,
-        "label": "30 cases (1 pallet)"
+        "label": "30 Cases (1 Pallet)"
       },
       {
         "minQty": 60,
         "unitPrice": 73.9025,
-        "label": "60 cases (1 pallet)"
+        "label": "60 Cases (1 Pallet)"
       }
     ],
     "uses": [
@@ -4246,9 +5084,10 @@
       "p-ttr-3-40030",
       "p-ttr-3-40040"
     ],
-    "sortRank": 56,
+    "sortRank": 61,
     "createdAt": "2024-02-20",
-    "isDemoPrice": true
+    "isDemoPrice": true,
+    "optionName": "Case Quantity"
   },
   {
     "id": "p-ttr-3-40025",
@@ -4259,7 +5098,7 @@
     "categoryId": "thermal-transfer-rolls",
     "format": "roll",
     "material": "thermal-transfer",
-    "widthIn": 4.0,
+    "widthIn": 4,
     "lengthIn": 2.5,
     "coreIn": 3,
     "labelsPerUnit": 9600,
@@ -4272,22 +5111,22 @@
       {
         "minQty": 1,
         "unitPrice": 86.52,
-        "label": "1 case"
+        "label": "1 Case"
       },
       {
         "minQty": 2,
         "unitPrice": 84.241696,
-        "label": "2 cases"
+        "label": "2 Cases"
       },
       {
         "minQty": 30,
         "unitPrice": 75.901182,
-        "label": "30 cases (1 pallet)"
+        "label": "30 Cases (1 Pallet)"
       },
       {
         "minQty": 60,
         "unitPrice": 73.9025,
-        "label": "60 cases (1 pallet)"
+        "label": "60 Cases (1 Pallet)"
       }
     ],
     "uses": [
@@ -4327,9 +5166,10 @@
       "p-ttr-3-40040",
       "p-ttr-3-40050"
     ],
-    "sortRank": 57,
+    "sortRank": 62,
     "createdAt": "2024-02-21",
-    "isDemoPrice": true
+    "isDemoPrice": true,
+    "optionName": "Case Quantity"
   },
   {
     "id": "p-ttr-3-40030",
@@ -4340,8 +5180,8 @@
     "categoryId": "thermal-transfer-rolls",
     "format": "roll",
     "material": "thermal-transfer",
-    "widthIn": 4.0,
-    "lengthIn": 3.0,
+    "widthIn": 4,
+    "lengthIn": 3,
     "coreIn": 3,
     "labelsPerUnit": 8000,
     "unitName": "case",
@@ -4353,22 +5193,22 @@
       {
         "minQty": 1,
         "unitPrice": 86.52,
-        "label": "1 case"
+        "label": "1 Case"
       },
       {
         "minQty": 2,
         "unitPrice": 84.241696,
-        "label": "2 cases"
+        "label": "2 Cases"
       },
       {
         "minQty": 30,
         "unitPrice": 75.901182,
-        "label": "30 cases (1 pallet)"
+        "label": "30 Cases (1 Pallet)"
       },
       {
         "minQty": 60,
         "unitPrice": 73.9025,
-        "label": "60 cases (1 pallet)"
+        "label": "60 Cases (1 Pallet)"
       }
     ],
     "uses": [
@@ -4408,9 +5248,10 @@
       "p-ttr-3-40050",
       "p-ttr-3-40060"
     ],
-    "sortRank": 58,
+    "sortRank": 63,
     "createdAt": "2024-02-22",
-    "isDemoPrice": true
+    "isDemoPrice": true,
+    "optionName": "Case Quantity"
   },
   {
     "id": "p-ttr-3-40040",
@@ -4421,8 +5262,8 @@
     "categoryId": "thermal-transfer-rolls",
     "format": "roll",
     "material": "thermal-transfer",
-    "widthIn": 4.0,
-    "lengthIn": 4.0,
+    "widthIn": 4,
+    "lengthIn": 4,
     "coreIn": 3,
     "labelsPerUnit": 6000,
     "unitName": "case",
@@ -4434,22 +5275,22 @@
       {
         "minQty": 1,
         "unitPrice": 86.52,
-        "label": "1 case"
+        "label": "1 Case"
       },
       {
         "minQty": 2,
         "unitPrice": 84.241696,
-        "label": "2 cases"
+        "label": "2 Cases"
       },
       {
         "minQty": 30,
         "unitPrice": 75.901182,
-        "label": "30 cases (1 pallet)"
+        "label": "30 Cases (1 Pallet)"
       },
       {
         "minQty": 60,
         "unitPrice": 73.9025,
-        "label": "60 cases (1 pallet)"
+        "label": "60 Cases (1 Pallet)"
       }
     ],
     "uses": [
@@ -4489,9 +5330,10 @@
       "p-ttr-3-40060",
       "p-ttr-3-40060-np"
     ],
-    "sortRank": 59,
+    "sortRank": 64,
     "createdAt": "2024-02-23",
-    "isDemoPrice": true
+    "isDemoPrice": true,
+    "optionName": "Case Quantity"
   },
   {
     "id": "p-ttr-3-40050",
@@ -4502,8 +5344,8 @@
     "categoryId": "thermal-transfer-rolls",
     "format": "roll",
     "material": "thermal-transfer",
-    "widthIn": 4.0,
-    "lengthIn": 5.0,
+    "widthIn": 4,
+    "lengthIn": 5,
     "coreIn": 3,
     "labelsPerUnit": 4800,
     "unitName": "case",
@@ -4515,22 +5357,22 @@
       {
         "minQty": 1,
         "unitPrice": 88.67,
-        "label": "1 case"
+        "label": "1 Case"
       },
       {
         "minQty": 2,
         "unitPrice": 86.328526,
-        "label": "2 cases"
+        "label": "2 Cases"
       },
       {
         "minQty": 30,
         "unitPrice": 77.758334,
-        "label": "30 cases (1 pallet)"
+        "label": "30 Cases (1 Pallet)"
       },
       {
         "minQty": 60,
         "unitPrice": 75.705,
-        "label": "60 cases (1 pallet)"
+        "label": "60 Cases (1 Pallet)"
       }
     ],
     "uses": [
@@ -4570,9 +5412,10 @@
       "p-ttr-3-40060-np",
       "p-ttr-3-40065"
     ],
-    "sortRank": 60,
+    "sortRank": 65,
     "createdAt": "2024-02-24",
-    "isDemoPrice": true
+    "isDemoPrice": true,
+    "optionName": "Case Quantity"
   },
   {
     "id": "p-ttr-3-40060",
@@ -4583,8 +5426,8 @@
     "categoryId": "thermal-transfer-rolls",
     "format": "roll",
     "material": "thermal-transfer",
-    "widthIn": 4.0,
-    "lengthIn": 6.0,
+    "widthIn": 4,
+    "lengthIn": 6,
     "coreIn": 3,
     "labelsPerUnit": 4000,
     "unitName": "case",
@@ -4596,22 +5439,22 @@
       {
         "minQty": 1,
         "unitPrice": 75.71,
-        "label": "1 case"
+        "label": "1 Case"
       },
       {
         "minQty": 2,
         "unitPrice": 70.686622,
-        "label": "2 cases"
+        "label": "2 Cases"
       },
       {
         "minQty": 30,
         "unitPrice": 54.056674,
-        "label": "30 cases (1 pallet)"
+        "label": "30 Cases (1 Pallet)"
       },
       {
         "minQty": 60,
         "unitPrice": 50.47,
-        "label": "60 cases (1 pallet)"
+        "label": "60 Cases (1 Pallet)"
       }
     ],
     "uses": [
@@ -4653,9 +5496,10 @@
       "p-ttr-3-40065",
       "p-ttr-3-40080"
     ],
-    "sortRank": 8,
+    "sortRank": 66,
     "createdAt": "2024-02-25",
-    "isDemoPrice": true
+    "isDemoPrice": true,
+    "optionName": "Case Quantity"
   },
   {
     "id": "p-ttr-3-40060-np",
@@ -4666,8 +5510,8 @@
     "categoryId": "thermal-transfer-rolls",
     "format": "roll",
     "material": "thermal-transfer",
-    "widthIn": 4.0,
-    "lengthIn": 6.0,
+    "widthIn": 4,
+    "lengthIn": 6,
     "coreIn": 3,
     "labelsPerUnit": 4000,
     "unitName": "case",
@@ -4679,22 +5523,22 @@
       {
         "minQty": 1,
         "unitPrice": 70.3,
-        "label": "1 case"
+        "label": "1 Case"
       },
       {
         "minQty": 2,
         "unitPrice": 67.245435,
-        "label": "2 cases"
+        "label": "2 Cases"
       },
       {
         "minQty": 30,
         "unitPrice": 56.53131,
-        "label": "30 cases (1 pallet)"
+        "label": "30 Cases (1 Pallet)"
       },
       {
         "minQty": 60,
         "unitPrice": 54.075,
-        "label": "60 cases (1 pallet)"
+        "label": "60 Cases (1 Pallet)"
       }
     ],
     "uses": [
@@ -4734,9 +5578,10 @@
       "p-ttr-3-40080",
       "p-ttr-3-40100"
     ],
-    "sortRank": 61,
+    "sortRank": 67,
     "createdAt": "2024-02-26",
-    "isDemoPrice": true
+    "isDemoPrice": true,
+    "optionName": "Case Quantity"
   },
   {
     "id": "p-ttr-3-40065",
@@ -4747,7 +5592,7 @@
     "categoryId": "thermal-transfer-rolls",
     "format": "roll",
     "material": "thermal-transfer",
-    "widthIn": 4.0,
+    "widthIn": 4,
     "lengthIn": 6.5,
     "coreIn": 3,
     "labelsPerUnit": 3700,
@@ -4760,22 +5605,22 @@
       {
         "minQty": 1,
         "unitPrice": 88.67,
-        "label": "1 case"
+        "label": "1 Case"
       },
       {
         "minQty": 2,
         "unitPrice": 86.328526,
-        "label": "2 cases"
+        "label": "2 Cases"
       },
       {
         "minQty": 30,
         "unitPrice": 77.758334,
-        "label": "30 cases (1 pallet)"
+        "label": "30 Cases (1 Pallet)"
       },
       {
         "minQty": 60,
         "unitPrice": 75.705,
-        "label": "60 cases (1 pallet)"
+        "label": "60 Cases (1 Pallet)"
       }
     ],
     "uses": [
@@ -4815,9 +5660,10 @@
       "p-ttr-3-40100",
       "p-ttr-3-20010"
     ],
-    "sortRank": 62,
+    "sortRank": 68,
     "createdAt": "2024-02-27",
-    "isDemoPrice": true
+    "isDemoPrice": true,
+    "optionName": "Case Quantity"
   },
   {
     "id": "p-ttr-3-40080",
@@ -4828,8 +5674,8 @@
     "categoryId": "thermal-transfer-rolls",
     "format": "roll",
     "material": "thermal-transfer",
-    "widthIn": 4.0,
-    "lengthIn": 8.0,
+    "widthIn": 4,
+    "lengthIn": 8,
     "coreIn": 3,
     "labelsPerUnit": 3000,
     "unitName": "case",
@@ -4841,22 +5687,22 @@
       {
         "minQty": 1,
         "unitPrice": 88.67,
-        "label": "1 case"
+        "label": "1 Case"
       },
       {
         "minQty": 2,
         "unitPrice": 86.328526,
-        "label": "2 cases"
+        "label": "2 Cases"
       },
       {
         "minQty": 30,
         "unitPrice": 77.758334,
-        "label": "30 cases (1 pallet)"
+        "label": "30 Cases (1 Pallet)"
       },
       {
         "minQty": 60,
         "unitPrice": 75.705,
-        "label": "60 cases (1 pallet)"
+        "label": "60 Cases (1 Pallet)"
       }
     ],
     "uses": [
@@ -4896,9 +5742,10 @@
       "p-ttr-3-20010",
       "p-ttr-3-30010"
     ],
-    "sortRank": 63,
+    "sortRank": 69,
     "createdAt": "2024-02-28",
-    "isDemoPrice": true
+    "isDemoPrice": true,
+    "optionName": "Case Quantity"
   },
   {
     "id": "p-ttr-3-40100",
@@ -4909,8 +5756,8 @@
     "categoryId": "thermal-transfer-rolls",
     "format": "roll",
     "material": "thermal-transfer",
-    "widthIn": 4.0,
-    "lengthIn": 10.0,
+    "widthIn": 4,
+    "lengthIn": 10,
     "coreIn": 3,
     "labelsPerUnit": 2500,
     "unitName": "case",
@@ -4922,22 +5769,22 @@
       {
         "minQty": 1,
         "unitPrice": 108.15,
-        "label": "1 case"
+        "label": "1 Case"
       },
       {
         "minQty": 2,
         "unitPrice": 103.009,
-        "label": "2 cases"
+        "label": "2 Cases"
       },
       {
         "minQty": 30,
         "unitPrice": 85.160684,
-        "label": "30 cases (1 pallet)"
+        "label": "30 Cases (1 Pallet)"
       },
       {
         "minQty": 60,
         "unitPrice": 81.1125,
-        "label": "60 cases (1 pallet)"
+        "label": "60 Cases (1 Pallet)"
       }
     ],
     "uses": [
@@ -4977,9 +5824,10 @@
       "p-ttr-3-30010",
       "p-ttr-3-30020"
     ],
-    "sortRank": 64,
+    "sortRank": 70,
     "createdAt": "2024-02-29",
-    "isDemoPrice": true
+    "isDemoPrice": true,
+    "optionName": "Case Quantity"
   },
   {
     "id": "p-sl-1nc",
@@ -4991,64 +5839,64 @@
     "format": "sheet",
     "material": "laser-inkjet",
     "widthIn": 8.5,
-    "lengthIn": 11.0,
+    "lengthIn": 11,
     "coreIn": null,
-    "labelsPerUnit": 25,
-    "unitName": "pack",
+    "labelsPerUnit": 1,
+    "unitName": "sheet",
     "labelsPerSheet": 1,
     "printers": [
       "laser-inkjet"
     ],
     "tiers": [
       {
-        "minQty": 1,
-        "unitPrice": 12.97,
-        "label": "25 sheets"
+        "minQty": 25,
+        "unitPrice": 0.5188,
+        "label": "25 Sheets"
       },
       {
-        "minQty": 2,
-        "unitPrice": 12.153537,
-        "label": "50 sheets"
-      },
-      {
-        "minQty": 4,
-        "unitPrice": 11.38847,
-        "label": "100 sheets"
-      },
-      {
-        "minQty": 10,
-        "unitPrice": 10.450516,
-        "label": "250 sheets"
-      },
-      {
-        "minQty": 20,
-        "unitPrice": 9.792655,
-        "label": "500 sheets"
-      },
-      {
-        "minQty": 40,
-        "unitPrice": 9.176206,
-        "label": "1,000 sheets"
+        "minQty": 50,
+        "unitPrice": 0.486141,
+        "label": "50 Sheets"
       },
       {
         "minQty": 100,
-        "unitPrice": 8.420454,
-        "label": "2,500 sheets"
+        "unitPrice": 0.455539,
+        "label": "100 Sheets"
       },
       {
-        "minQty": 240,
-        "unitPrice": 7.75659,
-        "label": "6,000 sheets"
+        "minQty": 250,
+        "unitPrice": 0.418021,
+        "label": "250 Sheets"
       },
       {
-        "minQty": 1600,
-        "unitPrice": 6.492117,
-        "label": "40,000 sheets (half pallet)"
+        "minQty": 500,
+        "unitPrice": 0.391706,
+        "label": "500 Sheets"
       },
       {
-        "minQty": 3200,
-        "unitPrice": 6.083437,
-        "label": "80,000 sheets (full pallet)"
+        "minQty": 1000,
+        "unitPrice": 0.367048,
+        "label": "1,000 Sheets"
+      },
+      {
+        "minQty": 2500,
+        "unitPrice": 0.336818,
+        "label": "2,500 Sheets"
+      },
+      {
+        "minQty": 6000,
+        "unitPrice": 0.310264,
+        "label": "6,000 Sheets"
+      },
+      {
+        "minQty": 40000,
+        "unitPrice": 0.259685,
+        "label": "40,000 Sheets (Half Pallet)"
+      },
+      {
+        "minQty": 80000,
+        "unitPrice": 0.243337,
+        "label": "80,000 Sheets (Full Pallet)"
       }
     ],
     "uses": [
@@ -5086,120 +5934,10 @@
       "p-sl-1h",
       "p-sl-10"
     ],
-    "sortRank": 65,
+    "sortRank": 71,
     "createdAt": "2024-03-01",
-    "isDemoPrice": true
-  },
-  {
-    "id": "p-sl-1v",
-    "sku": "BL-SL-1V",
-    "slug": "1-label-per-sheet-with-single-vertical-back-cut-8-50-x-11-00",
-    "name": "1 Label Per Sheet with Single Vertical Back Cut – 8.50″ x 11.00″",
-    "shortName": "1-up 8.5x11",
-    "categoryId": "sheet-labels",
-    "format": "sheet",
-    "material": "laser-inkjet",
-    "widthIn": 8.5,
-    "lengthIn": 11.0,
-    "coreIn": null,
-    "labelsPerUnit": 25,
-    "unitName": "pack",
-    "labelsPerSheet": 1,
-    "printers": [
-      "laser-inkjet"
-    ],
-    "tiers": [
-      {
-        "minQty": 1,
-        "unitPrice": 12.97,
-        "label": "25 sheets"
-      },
-      {
-        "minQty": 2,
-        "unitPrice": 12.153537,
-        "label": "50 sheets"
-      },
-      {
-        "minQty": 4,
-        "unitPrice": 11.38847,
-        "label": "100 sheets"
-      },
-      {
-        "minQty": 10,
-        "unitPrice": 10.450516,
-        "label": "250 sheets"
-      },
-      {
-        "minQty": 20,
-        "unitPrice": 9.792655,
-        "label": "500 sheets"
-      },
-      {
-        "minQty": 40,
-        "unitPrice": 9.176206,
-        "label": "1,000 sheets"
-      },
-      {
-        "minQty": 100,
-        "unitPrice": 8.420454,
-        "label": "2,500 sheets"
-      },
-      {
-        "minQty": 240,
-        "unitPrice": 7.75659,
-        "label": "6,000 sheets"
-      },
-      {
-        "minQty": 1600,
-        "unitPrice": 6.492117,
-        "label": "40,000 sheets (half pallet)"
-      },
-      {
-        "minQty": 3200,
-        "unitPrice": 6.083437,
-        "label": "80,000 sheets (full pallet)"
-      }
-    ],
-    "uses": [
-      "shipping"
-    ],
-    "description": "One full-page 8.5\" x 11\" label per sheet, for any laser or inkjet printer.",
-    "details": "8.50″ x 11.00″ Labels on Sheets\n\n1 Labels per sheet for use in any Laser or Inkjet Printer\n\nThis item includes a single vertical back cut that is centered on the page for easier backing removal\n\nWe manufacture all of our labels with a high quality USA made material\n\nCompatible Templates: 5165™, 15265, 15665, 18665, 22512, 48165, 5265, 5353, 64506, 8165, 8255, 8465, 8665, 95920\n\nBlankLabels.com does not sell Avery-branded Labels. Avery Dennison®, Avery® and SKU trademarks are trademarks of Avery Dennison Corporation. Avery Dennison does not sponsor or endorse any products made or sold by BlankLabels.com.",
-    "features": [
-      "1 Labels per sheet for use in any Laser or Inkjet Printer",
-      "This item includes a single vertical back cut that is centered on the page for easier backing removal",
-      "We manufacture all of our labels with a high quality USA made material",
-      "Made in Charlotte, NC"
-    ],
-    "specs": {
-      "Format": "Sheet",
-      "Sheet size": "8.5\" x 11\"",
-      "Labels per sheet": "1",
-      "Label size": "8.5\" x 11\"",
-      "Sheets per pack": "25",
-      "Selling unit": "Pack of 25 sheets; choose a quantity tier below",
-      "Material": "Laser/inkjet label paper",
-      "Adhesive": "Permanent",
-      "Compatible templates": "5165™, 15265, 15665, 18665, 22512, 48165, 5265, 5353, 64506, 8165, 8255, 8465, 8665, 95920",
-      "SKU": "BL-SL-1V"
-    },
-    "badges": [
-      "made-in-usa",
-      "best-seller"
-    ],
-    "bestSeller": true,
-    "bestSellerGroup": "sheets",
-    "rating": 0,
-    "reviewCount": 0,
-    "assumed": true,
-    "relatedIds": [
-      "p-sl-1h",
-      "p-sl-10",
-      "p-sl-108c"
-    ],
-    "sortRank": 9,
-    "createdAt": "2024-03-02",
-    "isDemoPrice": true
+    "isDemoPrice": true,
+    "optionName": "Sheet Quantity"
   },
   {
     "id": "p-sl-1h",
@@ -5211,64 +5949,64 @@
     "format": "sheet",
     "material": "laser-inkjet",
     "widthIn": 8.5,
-    "lengthIn": 11.0,
+    "lengthIn": 11,
     "coreIn": null,
-    "labelsPerUnit": 25,
-    "unitName": "pack",
+    "labelsPerUnit": 1,
+    "unitName": "sheet",
     "labelsPerSheet": 1,
     "printers": [
       "laser-inkjet"
     ],
     "tiers": [
       {
-        "minQty": 1,
-        "unitPrice": 12.97,
-        "label": "25 sheets"
+        "minQty": 25,
+        "unitPrice": 0.5188,
+        "label": "25 Sheets"
       },
       {
-        "minQty": 2,
-        "unitPrice": 12.153537,
-        "label": "50 sheets"
-      },
-      {
-        "minQty": 4,
-        "unitPrice": 11.38847,
-        "label": "100 sheets"
-      },
-      {
-        "minQty": 10,
-        "unitPrice": 10.450516,
-        "label": "250 sheets"
-      },
-      {
-        "minQty": 20,
-        "unitPrice": 9.792655,
-        "label": "500 sheets"
-      },
-      {
-        "minQty": 40,
-        "unitPrice": 9.176206,
-        "label": "1,000 sheets"
+        "minQty": 50,
+        "unitPrice": 0.486141,
+        "label": "50 Sheets"
       },
       {
         "minQty": 100,
-        "unitPrice": 8.420454,
-        "label": "2,500 sheets"
+        "unitPrice": 0.455539,
+        "label": "100 Sheets"
       },
       {
-        "minQty": 240,
-        "unitPrice": 7.75659,
-        "label": "6,000 sheets"
+        "minQty": 250,
+        "unitPrice": 0.418021,
+        "label": "250 Sheets"
       },
       {
-        "minQty": 1600,
-        "unitPrice": 6.492117,
-        "label": "40,000 sheets (half pallet)"
+        "minQty": 500,
+        "unitPrice": 0.391706,
+        "label": "500 Sheets"
       },
       {
-        "minQty": 3200,
-        "unitPrice": 6.083437,
-        "label": "80,000 sheets (full pallet)"
+        "minQty": 1000,
+        "unitPrice": 0.367048,
+        "label": "1,000 Sheets"
+      },
+      {
+        "minQty": 2500,
+        "unitPrice": 0.336818,
+        "label": "2,500 Sheets"
+      },
+      {
+        "minQty": 6000,
+        "unitPrice": 0.310264,
+        "label": "6,000 Sheets"
+      },
+      {
+        "minQty": 40000,
+        "unitPrice": 0.259685,
+        "label": "40,000 Sheets (Half Pallet)"
+      },
+      {
+        "minQty": 80000,
+        "unitPrice": 0.243337,
+        "label": "80,000 Sheets (Full Pallet)"
       }
     ],
     "uses": [
@@ -5306,9 +6044,10 @@
       "p-sl-108c",
       "p-sl-14"
     ],
-    "sortRank": 66,
+    "sortRank": 72,
     "createdAt": "2024-03-03",
-    "isDemoPrice": true
+    "isDemoPrice": true,
+    "optionName": "Sheet Quantity"
   },
   {
     "id": "p-sl-10",
@@ -5319,65 +6058,65 @@
     "categoryId": "sheet-labels",
     "format": "sheet",
     "material": "laser-inkjet",
-    "widthIn": 4.0,
-    "lengthIn": 2.0,
+    "widthIn": 4,
+    "lengthIn": 2,
     "coreIn": null,
-    "labelsPerUnit": 250,
-    "unitName": "pack",
+    "labelsPerUnit": 10,
+    "unitName": "sheet",
     "labelsPerSheet": 10,
     "printers": [
       "laser-inkjet"
     ],
     "tiers": [
       {
-        "minQty": 1,
-        "unitPrice": 12.97,
-        "label": "25 sheets"
+        "minQty": 250,
+        "unitPrice": 0.05188,
+        "label": "25 Sheets"
       },
       {
-        "minQty": 2,
-        "unitPrice": 12.153537,
-        "label": "50 sheets"
+        "minQty": 500,
+        "unitPrice": 0.048614,
+        "label": "50 Sheets"
       },
       {
-        "minQty": 4,
-        "unitPrice": 11.38847,
-        "label": "100 sheets"
+        "minQty": 1000,
+        "unitPrice": 0.045554,
+        "label": "100 Sheets"
       },
       {
-        "minQty": 10,
-        "unitPrice": 10.450516,
-        "label": "250 sheets"
+        "minQty": 2500,
+        "unitPrice": 0.041802,
+        "label": "250 Sheets"
       },
       {
-        "minQty": 20,
-        "unitPrice": 9.792655,
-        "label": "500 sheets"
+        "minQty": 5000,
+        "unitPrice": 0.039171,
+        "label": "500 Sheets"
       },
       {
-        "minQty": 40,
-        "unitPrice": 9.176206,
-        "label": "1,000 sheets"
+        "minQty": 10000,
+        "unitPrice": 0.036705,
+        "label": "1,000 Sheets"
       },
       {
-        "minQty": 100,
-        "unitPrice": 8.420454,
-        "label": "2,500 sheets"
+        "minQty": 25000,
+        "unitPrice": 0.033682,
+        "label": "2,500 Sheets"
       },
       {
-        "minQty": 240,
-        "unitPrice": 7.75659,
-        "label": "6,000 sheets"
+        "minQty": 60000,
+        "unitPrice": 0.031026,
+        "label": "6,000 Sheets"
       },
       {
-        "minQty": 1600,
-        "unitPrice": 6.492117,
-        "label": "40,000 sheets (half pallet)"
+        "minQty": 400000,
+        "unitPrice": 0.025968,
+        "label": "40,000 Sheets (Half Pallet)"
       },
       {
-        "minQty": 3200,
-        "unitPrice": 6.083437,
-        "label": "80,000 sheets (full pallet)"
+        "minQty": 800000,
+        "unitPrice": 0.024334,
+        "label": "80,000 Sheets (Full Pallet)"
       }
     ],
     "uses": [
@@ -5414,9 +6153,10 @@
       "p-sl-14",
       "p-sl-2h"
     ],
-    "sortRank": 67,
+    "sortRank": 73,
     "createdAt": "2024-03-04",
-    "isDemoPrice": true
+    "isDemoPrice": true,
+    "optionName": "Sheet Quantity"
   },
   {
     "id": "p-sl-108c",
@@ -5430,62 +6170,62 @@
     "widthIn": 0.75,
     "lengthIn": 0.75,
     "coreIn": null,
-    "labelsPerUnit": 2700,
-    "unitName": "pack",
+    "labelsPerUnit": 108,
+    "unitName": "sheet",
     "labelsPerSheet": 108,
     "printers": [
       "laser-inkjet"
     ],
     "tiers": [
       {
-        "minQty": 1,
-        "unitPrice": 12.97,
-        "label": "25 sheets"
+        "minQty": 2700,
+        "unitPrice": 0.004804,
+        "label": "25 Sheets"
       },
       {
-        "minQty": 2,
-        "unitPrice": 12.153537,
-        "label": "50 sheets"
+        "minQty": 5400,
+        "unitPrice": 0.004501,
+        "label": "50 Sheets"
       },
       {
-        "minQty": 4,
-        "unitPrice": 11.38847,
-        "label": "100 sheets"
+        "minQty": 10800,
+        "unitPrice": 0.004218,
+        "label": "100 Sheets"
       },
       {
-        "minQty": 10,
-        "unitPrice": 10.450516,
-        "label": "250 sheets"
+        "minQty": 27000,
+        "unitPrice": 0.003871,
+        "label": "250 Sheets"
       },
       {
-        "minQty": 20,
-        "unitPrice": 9.792655,
-        "label": "500 sheets"
+        "minQty": 54000,
+        "unitPrice": 0.003627,
+        "label": "500 Sheets"
       },
       {
-        "minQty": 40,
-        "unitPrice": 9.176206,
-        "label": "1,000 sheets"
+        "minQty": 108000,
+        "unitPrice": 0.003399,
+        "label": "1,000 Sheets"
       },
       {
-        "minQty": 100,
-        "unitPrice": 8.420454,
-        "label": "2,500 sheets"
+        "minQty": 270000,
+        "unitPrice": 0.003119,
+        "label": "2,500 Sheets"
       },
       {
-        "minQty": 240,
-        "unitPrice": 7.75659,
-        "label": "6,000 sheets"
+        "minQty": 648000,
+        "unitPrice": 0.002873,
+        "label": "6,000 Sheets"
       },
       {
-        "minQty": 1600,
-        "unitPrice": 6.492117,
-        "label": "40,000 sheets (half pallet)"
+        "minQty": 4320000,
+        "unitPrice": 0.002404,
+        "label": "40,000 Sheets (Half Pallet)"
       },
       {
-        "minQty": 3200,
-        "unitPrice": 6.083437,
-        "label": "80,000 sheets (full pallet)"
+        "minQty": 8640000,
+        "unitPrice": 0.002253,
+        "label": "80,000 Sheets (Full Pallet)"
       }
     ],
     "uses": [
@@ -5521,9 +6261,10 @@
       "p-sl-2h",
       "p-sl-2rc"
     ],
-    "sortRank": 68,
+    "sortRank": 74,
     "createdAt": "2024-03-05",
-    "isDemoPrice": true
+    "isDemoPrice": true,
+    "optionName": "Sheet Quantity"
   },
   {
     "id": "p-sl-14",
@@ -5534,65 +6275,65 @@
     "categoryId": "sheet-labels",
     "format": "sheet",
     "material": "laser-inkjet",
-    "widthIn": 4.0,
+    "widthIn": 4,
     "lengthIn": 1.33,
     "coreIn": null,
-    "labelsPerUnit": 350,
-    "unitName": "pack",
+    "labelsPerUnit": 14,
+    "unitName": "sheet",
     "labelsPerSheet": 14,
     "printers": [
       "laser-inkjet"
     ],
     "tiers": [
       {
-        "minQty": 1,
-        "unitPrice": 12.97,
-        "label": "25 sheets"
+        "minQty": 350,
+        "unitPrice": 0.037057,
+        "label": "25 Sheets"
       },
       {
-        "minQty": 2,
-        "unitPrice": 12.153537,
-        "label": "50 sheets"
+        "minQty": 700,
+        "unitPrice": 0.034724,
+        "label": "50 Sheets"
       },
       {
-        "minQty": 4,
-        "unitPrice": 11.38847,
-        "label": "100 sheets"
+        "minQty": 1400,
+        "unitPrice": 0.032538,
+        "label": "100 Sheets"
       },
       {
-        "minQty": 10,
-        "unitPrice": 10.450516,
-        "label": "250 sheets"
+        "minQty": 3500,
+        "unitPrice": 0.029859,
+        "label": "250 Sheets"
       },
       {
-        "minQty": 20,
-        "unitPrice": 9.792655,
-        "label": "500 sheets"
+        "minQty": 7000,
+        "unitPrice": 0.027979,
+        "label": "500 Sheets"
       },
       {
-        "minQty": 40,
-        "unitPrice": 9.176206,
-        "label": "1,000 sheets"
+        "minQty": 14000,
+        "unitPrice": 0.026218,
+        "label": "1,000 Sheets"
       },
       {
-        "minQty": 100,
-        "unitPrice": 8.420454,
-        "label": "2,500 sheets"
+        "minQty": 35000,
+        "unitPrice": 0.024058,
+        "label": "2,500 Sheets"
       },
       {
-        "minQty": 240,
-        "unitPrice": 7.75659,
-        "label": "6,000 sheets"
+        "minQty": 84000,
+        "unitPrice": 0.022162,
+        "label": "6,000 Sheets"
       },
       {
-        "minQty": 1600,
-        "unitPrice": 6.492117,
-        "label": "40,000 sheets (half pallet)"
+        "minQty": 560000,
+        "unitPrice": 0.018549,
+        "label": "40,000 Sheets (Half Pallet)"
       },
       {
-        "minQty": 3200,
-        "unitPrice": 6.083437,
-        "label": "80,000 sheets (full pallet)"
+        "minQty": 1120000,
+        "unitPrice": 0.017381,
+        "label": "80,000 Sheets (Full Pallet)"
       }
     ],
     "uses": [
@@ -5629,119 +6370,10 @@
       "p-sl-2rc",
       "p-sl-20c"
     ],
-    "sortRank": 69,
+    "sortRank": 75,
     "createdAt": "2024-03-06",
-    "isDemoPrice": true
-  },
-  {
-    "id": "p-sl-2h",
-    "sku": "BL-SL-2H",
-    "slug": "2-labels-per-sheet-8-50-x-5-50",
-    "name": "2 Labels Per Sheet – 8.50″ x 5.50″",
-    "shortName": "2-up 8.5x5.5",
-    "categoryId": "sheet-labels",
-    "format": "sheet",
-    "material": "laser-inkjet",
-    "widthIn": 8.5,
-    "lengthIn": 5.5,
-    "coreIn": null,
-    "labelsPerUnit": 50,
-    "unitName": "pack",
-    "labelsPerSheet": 2,
-    "printers": [
-      "laser-inkjet"
-    ],
-    "tiers": [
-      {
-        "minQty": 1,
-        "unitPrice": 12.97,
-        "label": "25 sheets"
-      },
-      {
-        "minQty": 2,
-        "unitPrice": 12.153537,
-        "label": "50 sheets"
-      },
-      {
-        "minQty": 4,
-        "unitPrice": 11.38847,
-        "label": "100 sheets"
-      },
-      {
-        "minQty": 10,
-        "unitPrice": 10.450516,
-        "label": "250 sheets"
-      },
-      {
-        "minQty": 20,
-        "unitPrice": 9.792655,
-        "label": "500 sheets"
-      },
-      {
-        "minQty": 40,
-        "unitPrice": 9.176206,
-        "label": "1,000 sheets"
-      },
-      {
-        "minQty": 100,
-        "unitPrice": 8.420454,
-        "label": "2,500 sheets"
-      },
-      {
-        "minQty": 240,
-        "unitPrice": 7.75659,
-        "label": "6,000 sheets"
-      },
-      {
-        "minQty": 1600,
-        "unitPrice": 6.492117,
-        "label": "40,000 sheets (half pallet)"
-      },
-      {
-        "minQty": 3200,
-        "unitPrice": 6.083437,
-        "label": "80,000 sheets (full pallet)"
-      }
-    ],
-    "uses": [
-      "shipping"
-    ],
-    "description": "2 8.5\" x 5.5\" labels per 8.5\" x 11\" sheet, for any laser or inkjet printer.",
-    "details": "8.50″ x 5.50″ Labels on Sheets\n\n2 Labels per sheet for use in any Laser or Inkjet Printer\n\nWe manufacture all of our labels with a high quality USA made material\n\nCompatible Templates: 5126™, 15516, 18126, 48126, 5138, 5526, 5912, 5917, 6440, 8126, 8426, 95526, 95900, 95930\n\nBlankLabels.com does not sell Avery-branded Labels. Avery Dennison®, Avery® and SKU trademarks are trademarks of Avery Dennison Corporation. Avery Dennison does not sponsor or endorse any products made or sold by BlankLabels.com.",
-    "features": [
-      "2 Labels per sheet for use in any Laser or Inkjet Printer",
-      "We manufacture all of our labels with a high quality USA made material",
-      "Made in Charlotte, NC"
-    ],
-    "specs": {
-      "Format": "Sheet",
-      "Sheet size": "8.5\" x 11\"",
-      "Labels per sheet": "2",
-      "Label size": "8.5\" x 5.5\"",
-      "Sheets per pack": "25",
-      "Selling unit": "Pack of 25 sheets; choose a quantity tier below",
-      "Material": "Laser/inkjet label paper",
-      "Adhesive": "Permanent",
-      "Compatible templates": "5126™, 15516, 18126, 48126, 5138, 5526, 5912, 5917, 6440, 8126, 8426, 95526, 95900, 95930",
-      "SKU": "BL-SL-2H"
-    },
-    "badges": [
-      "made-in-usa",
-      "best-seller"
-    ],
-    "bestSeller": true,
-    "bestSellerGroup": "sheets",
-    "rating": 0,
-    "reviewCount": 0,
-    "assumed": true,
-    "relatedIds": [
-      "p-sl-2rc",
-      "p-sl-20c",
-      "p-sl-20"
-    ],
-    "sortRank": 10,
-    "createdAt": "2024-03-07",
-    "isDemoPrice": true
+    "isDemoPrice": true,
+    "optionName": "Sheet Quantity"
   },
   {
     "id": "p-sl-2rc",
@@ -5752,65 +6384,65 @@
     "categoryId": "sheet-labels",
     "format": "sheet",
     "material": "laser-inkjet",
-    "widthIn": 8.0,
-    "lengthIn": 5.0,
+    "widthIn": 8,
+    "lengthIn": 5,
     "coreIn": null,
-    "labelsPerUnit": 50,
-    "unitName": "pack",
+    "labelsPerUnit": 2,
+    "unitName": "sheet",
     "labelsPerSheet": 2,
     "printers": [
       "laser-inkjet"
     ],
     "tiers": [
       {
-        "minQty": 1,
-        "unitPrice": 12.97,
-        "label": "25 sheets"
-      },
-      {
-        "minQty": 2,
-        "unitPrice": 12.153537,
-        "label": "50 sheets"
-      },
-      {
-        "minQty": 4,
-        "unitPrice": 11.38847,
-        "label": "100 sheets"
-      },
-      {
-        "minQty": 10,
-        "unitPrice": 10.450516,
-        "label": "250 sheets"
-      },
-      {
-        "minQty": 20,
-        "unitPrice": 9.792655,
-        "label": "500 sheets"
-      },
-      {
-        "minQty": 40,
-        "unitPrice": 9.176206,
-        "label": "1,000 sheets"
+        "minQty": 50,
+        "unitPrice": 0.2594,
+        "label": "25 Sheets"
       },
       {
         "minQty": 100,
-        "unitPrice": 8.420454,
-        "label": "2,500 sheets"
+        "unitPrice": 0.243071,
+        "label": "50 Sheets"
       },
       {
-        "minQty": 240,
-        "unitPrice": 7.75659,
-        "label": "6,000 sheets"
+        "minQty": 200,
+        "unitPrice": 0.227769,
+        "label": "100 Sheets"
       },
       {
-        "minQty": 1600,
-        "unitPrice": 6.492117,
-        "label": "40,000 sheets (half pallet)"
+        "minQty": 500,
+        "unitPrice": 0.20901,
+        "label": "250 Sheets"
       },
       {
-        "minQty": 3200,
-        "unitPrice": 6.083437,
-        "label": "80,000 sheets (full pallet)"
+        "minQty": 1000,
+        "unitPrice": 0.195853,
+        "label": "500 Sheets"
+      },
+      {
+        "minQty": 2000,
+        "unitPrice": 0.183524,
+        "label": "1,000 Sheets"
+      },
+      {
+        "minQty": 5000,
+        "unitPrice": 0.168409,
+        "label": "2,500 Sheets"
+      },
+      {
+        "minQty": 12000,
+        "unitPrice": 0.155132,
+        "label": "6,000 Sheets"
+      },
+      {
+        "minQty": 80000,
+        "unitPrice": 0.129842,
+        "label": "40,000 Sheets (Half Pallet)"
+      },
+      {
+        "minQty": 160000,
+        "unitPrice": 0.121669,
+        "label": "80,000 Sheets (Full Pallet)"
       }
     ],
     "uses": [
@@ -5847,9 +6479,10 @@
       "p-sl-20",
       "p-sl-22"
     ],
-    "sortRank": 70,
+    "sortRank": 76,
     "createdAt": "2024-03-08",
-    "isDemoPrice": true
+    "isDemoPrice": true,
+    "optionName": "Sheet Quantity"
   },
   {
     "id": "p-sl-20c",
@@ -5860,65 +6493,65 @@
     "categoryId": "sheet-labels",
     "format": "sheet",
     "material": "laser-inkjet",
-    "widthIn": 2.0,
-    "lengthIn": 2.0,
+    "widthIn": 2,
+    "lengthIn": 2,
     "coreIn": null,
-    "labelsPerUnit": 500,
-    "unitName": "pack",
+    "labelsPerUnit": 20,
+    "unitName": "sheet",
     "labelsPerSheet": 20,
     "printers": [
       "laser-inkjet"
     ],
     "tiers": [
       {
-        "minQty": 1,
-        "unitPrice": 12.97,
-        "label": "25 sheets"
+        "minQty": 500,
+        "unitPrice": 0.02594,
+        "label": "25 Sheets"
       },
       {
-        "minQty": 2,
-        "unitPrice": 12.153537,
-        "label": "50 sheets"
+        "minQty": 1000,
+        "unitPrice": 0.024307,
+        "label": "50 Sheets"
       },
       {
-        "minQty": 4,
-        "unitPrice": 11.38847,
-        "label": "100 sheets"
+        "minQty": 2000,
+        "unitPrice": 0.022777,
+        "label": "100 Sheets"
       },
       {
-        "minQty": 10,
-        "unitPrice": 10.450516,
-        "label": "250 sheets"
+        "minQty": 5000,
+        "unitPrice": 0.020901,
+        "label": "250 Sheets"
       },
       {
-        "minQty": 20,
-        "unitPrice": 9.792655,
-        "label": "500 sheets"
+        "minQty": 10000,
+        "unitPrice": 0.019585,
+        "label": "500 Sheets"
       },
       {
-        "minQty": 40,
-        "unitPrice": 9.176206,
-        "label": "1,000 sheets"
+        "minQty": 20000,
+        "unitPrice": 0.018352,
+        "label": "1,000 Sheets"
       },
       {
-        "minQty": 100,
-        "unitPrice": 8.420454,
-        "label": "2,500 sheets"
+        "minQty": 50000,
+        "unitPrice": 0.016841,
+        "label": "2,500 Sheets"
       },
       {
-        "minQty": 240,
-        "unitPrice": 7.75659,
-        "label": "6,000 sheets"
+        "minQty": 120000,
+        "unitPrice": 0.015513,
+        "label": "6,000 Sheets"
       },
       {
-        "minQty": 1600,
-        "unitPrice": 6.492117,
-        "label": "40,000 sheets (half pallet)"
+        "minQty": 800000,
+        "unitPrice": 0.012984,
+        "label": "40,000 Sheets (Half Pallet)"
       },
       {
-        "minQty": 3200,
-        "unitPrice": 6.083437,
-        "label": "80,000 sheets (full pallet)"
+        "minQty": 1600000,
+        "unitPrice": 0.012167,
+        "label": "80,000 Sheets (Full Pallet)"
       }
     ],
     "uses": [
@@ -5954,9 +6587,10 @@
       "p-sl-22",
       "p-sl-3v"
     ],
-    "sortRank": 71,
+    "sortRank": 77,
     "createdAt": "2024-03-09",
-    "isDemoPrice": true
+    "isDemoPrice": true,
+    "optionName": "Sheet Quantity"
   },
   {
     "id": "p-sl-20",
@@ -5967,65 +6601,65 @@
     "categoryId": "sheet-labels",
     "format": "sheet",
     "material": "laser-inkjet",
-    "widthIn": 4.0,
-    "lengthIn": 1.0,
+    "widthIn": 4,
+    "lengthIn": 1,
     "coreIn": null,
-    "labelsPerUnit": 500,
-    "unitName": "pack",
+    "labelsPerUnit": 20,
+    "unitName": "sheet",
     "labelsPerSheet": 20,
     "printers": [
       "laser-inkjet"
     ],
     "tiers": [
       {
-        "minQty": 1,
-        "unitPrice": 12.97,
-        "label": "25 sheets"
+        "minQty": 500,
+        "unitPrice": 0.02594,
+        "label": "25 Sheets"
       },
       {
-        "minQty": 2,
-        "unitPrice": 12.153537,
-        "label": "50 sheets"
+        "minQty": 1000,
+        "unitPrice": 0.024307,
+        "label": "50 Sheets"
       },
       {
-        "minQty": 4,
-        "unitPrice": 11.38847,
-        "label": "100 sheets"
+        "minQty": 2000,
+        "unitPrice": 0.022777,
+        "label": "100 Sheets"
       },
       {
-        "minQty": 10,
-        "unitPrice": 10.450516,
-        "label": "250 sheets"
+        "minQty": 5000,
+        "unitPrice": 0.020901,
+        "label": "250 Sheets"
       },
       {
-        "minQty": 20,
-        "unitPrice": 9.792655,
-        "label": "500 sheets"
+        "minQty": 10000,
+        "unitPrice": 0.019585,
+        "label": "500 Sheets"
       },
       {
-        "minQty": 40,
-        "unitPrice": 9.176206,
-        "label": "1,000 sheets"
+        "minQty": 20000,
+        "unitPrice": 0.018352,
+        "label": "1,000 Sheets"
       },
       {
-        "minQty": 100,
-        "unitPrice": 8.420454,
-        "label": "2,500 sheets"
+        "minQty": 50000,
+        "unitPrice": 0.016841,
+        "label": "2,500 Sheets"
       },
       {
-        "minQty": 240,
-        "unitPrice": 7.75659,
-        "label": "6,000 sheets"
+        "minQty": 120000,
+        "unitPrice": 0.015513,
+        "label": "6,000 Sheets"
       },
       {
-        "minQty": 1600,
-        "unitPrice": 6.492117,
-        "label": "40,000 sheets (half pallet)"
+        "minQty": 800000,
+        "unitPrice": 0.012984,
+        "label": "40,000 Sheets (Half Pallet)"
       },
       {
-        "minQty": 3200,
-        "unitPrice": 6.083437,
-        "label": "80,000 sheets (full pallet)"
+        "minQty": 1600000,
+        "unitPrice": 0.012167,
+        "label": "80,000 Sheets (Full Pallet)"
       }
     ],
     "uses": [
@@ -6062,9 +6696,10 @@
       "p-sl-3v",
       "p-sl-3h"
     ],
-    "sortRank": 72,
+    "sortRank": 78,
     "createdAt": "2024-03-10",
-    "isDemoPrice": true
+    "isDemoPrice": true,
+    "optionName": "Sheet Quantity"
   },
   {
     "id": "p-sl-22",
@@ -6076,64 +6711,64 @@
     "format": "sheet",
     "material": "laser-inkjet",
     "widthIn": 4.25,
-    "lengthIn": 1.0,
+    "lengthIn": 1,
     "coreIn": null,
-    "labelsPerUnit": 550,
-    "unitName": "pack",
+    "labelsPerUnit": 22,
+    "unitName": "sheet",
     "labelsPerSheet": 22,
     "printers": [
       "laser-inkjet"
     ],
     "tiers": [
       {
-        "minQty": 1,
-        "unitPrice": 12.97,
-        "label": "25 sheets"
+        "minQty": 550,
+        "unitPrice": 0.023582,
+        "label": "25 Sheets"
       },
       {
-        "minQty": 2,
-        "unitPrice": 12.153537,
-        "label": "50 sheets"
+        "minQty": 1100,
+        "unitPrice": 0.022097,
+        "label": "50 Sheets"
       },
       {
-        "minQty": 4,
-        "unitPrice": 11.38847,
-        "label": "100 sheets"
+        "minQty": 2200,
+        "unitPrice": 0.020706,
+        "label": "100 Sheets"
       },
       {
-        "minQty": 10,
-        "unitPrice": 10.450516,
-        "label": "250 sheets"
+        "minQty": 5500,
+        "unitPrice": 0.019001,
+        "label": "250 Sheets"
       },
       {
-        "minQty": 20,
-        "unitPrice": 9.792655,
-        "label": "500 sheets"
+        "minQty": 11000,
+        "unitPrice": 0.017805,
+        "label": "500 Sheets"
       },
       {
-        "minQty": 40,
-        "unitPrice": 9.176206,
-        "label": "1,000 sheets"
+        "minQty": 22000,
+        "unitPrice": 0.016684,
+        "label": "1,000 Sheets"
       },
       {
-        "minQty": 100,
-        "unitPrice": 8.420454,
-        "label": "2,500 sheets"
+        "minQty": 55000,
+        "unitPrice": 0.01531,
+        "label": "2,500 Sheets"
       },
       {
-        "minQty": 240,
-        "unitPrice": 7.75659,
-        "label": "6,000 sheets"
+        "minQty": 132000,
+        "unitPrice": 0.014103,
+        "label": "6,000 Sheets"
       },
       {
-        "minQty": 1600,
-        "unitPrice": 6.492117,
-        "label": "40,000 sheets (half pallet)"
+        "minQty": 880000,
+        "unitPrice": 0.011804,
+        "label": "40,000 Sheets (Half Pallet)"
       },
       {
-        "minQty": 3200,
-        "unitPrice": 6.083437,
-        "label": "80,000 sheets (full pallet)"
+        "minQty": 1760000,
+        "unitPrice": 0.011061,
+        "label": "80,000 Sheets (Full Pallet)"
       }
     ],
     "uses": [
@@ -6169,9 +6804,10 @@
       "p-sl-3h",
       "p-sl-30c"
     ],
-    "sortRank": 73,
+    "sortRank": 79,
     "createdAt": "2024-03-11",
-    "isDemoPrice": true
+    "isDemoPrice": true,
+    "optionName": "Sheet Quantity"
   },
   {
     "id": "p-sl-3v",
@@ -6183,64 +6819,64 @@
     "format": "sheet",
     "material": "laser-inkjet",
     "widthIn": 2.83,
-    "lengthIn": 11.0,
+    "lengthIn": 11,
     "coreIn": null,
-    "labelsPerUnit": 75,
-    "unitName": "pack",
+    "labelsPerUnit": 3,
+    "unitName": "sheet",
     "labelsPerSheet": 3,
     "printers": [
       "laser-inkjet"
     ],
     "tiers": [
       {
-        "minQty": 1,
-        "unitPrice": 12.97,
-        "label": "25 sheets"
+        "minQty": 75,
+        "unitPrice": 0.172933,
+        "label": "25 Sheets"
       },
       {
-        "minQty": 2,
-        "unitPrice": 12.153537,
-        "label": "50 sheets"
+        "minQty": 150,
+        "unitPrice": 0.162047,
+        "label": "50 Sheets"
       },
       {
-        "minQty": 4,
-        "unitPrice": 11.38847,
-        "label": "100 sheets"
+        "minQty": 300,
+        "unitPrice": 0.151846,
+        "label": "100 Sheets"
       },
       {
-        "minQty": 10,
-        "unitPrice": 10.450516,
-        "label": "250 sheets"
+        "minQty": 750,
+        "unitPrice": 0.13934,
+        "label": "250 Sheets"
       },
       {
-        "minQty": 20,
-        "unitPrice": 9.792655,
-        "label": "500 sheets"
+        "minQty": 1500,
+        "unitPrice": 0.130569,
+        "label": "500 Sheets"
       },
       {
-        "minQty": 40,
-        "unitPrice": 9.176206,
-        "label": "1,000 sheets"
+        "minQty": 3000,
+        "unitPrice": 0.122349,
+        "label": "1,000 Sheets"
       },
       {
-        "minQty": 100,
-        "unitPrice": 8.420454,
-        "label": "2,500 sheets"
+        "minQty": 7500,
+        "unitPrice": 0.112273,
+        "label": "2,500 Sheets"
       },
       {
-        "minQty": 240,
-        "unitPrice": 7.75659,
-        "label": "6,000 sheets"
+        "minQty": 18000,
+        "unitPrice": 0.103421,
+        "label": "6,000 Sheets"
       },
       {
-        "minQty": 1600,
-        "unitPrice": 6.492117,
-        "label": "40,000 sheets (half pallet)"
+        "minQty": 120000,
+        "unitPrice": 0.086562,
+        "label": "40,000 Sheets (Half Pallet)"
       },
       {
-        "minQty": 3200,
-        "unitPrice": 6.083437,
-        "label": "80,000 sheets (full pallet)"
+        "minQty": 240000,
+        "unitPrice": 0.081112,
+        "label": "80,000 Sheets (Full Pallet)"
       }
     ],
     "uses": [
@@ -6276,9 +6912,10 @@
       "p-sl-30c",
       "p-sl-30"
     ],
-    "sortRank": 74,
+    "sortRank": 80,
     "createdAt": "2024-03-12",
-    "isDemoPrice": true
+    "isDemoPrice": true,
+    "optionName": "Sheet Quantity"
   },
   {
     "id": "p-sl-3h",
@@ -6292,62 +6929,62 @@
     "widthIn": 8.5,
     "lengthIn": 3.67,
     "coreIn": null,
-    "labelsPerUnit": 75,
-    "unitName": "pack",
+    "labelsPerUnit": 3,
+    "unitName": "sheet",
     "labelsPerSheet": 3,
     "printers": [
       "laser-inkjet"
     ],
     "tiers": [
       {
-        "minQty": 1,
-        "unitPrice": 12.97,
-        "label": "25 sheets"
+        "minQty": 75,
+        "unitPrice": 0.172933,
+        "label": "25 Sheets"
       },
       {
-        "minQty": 2,
-        "unitPrice": 12.153537,
-        "label": "50 sheets"
+        "minQty": 150,
+        "unitPrice": 0.162047,
+        "label": "50 Sheets"
       },
       {
-        "minQty": 4,
-        "unitPrice": 11.38847,
-        "label": "100 sheets"
+        "minQty": 300,
+        "unitPrice": 0.151846,
+        "label": "100 Sheets"
       },
       {
-        "minQty": 10,
-        "unitPrice": 10.450516,
-        "label": "250 sheets"
+        "minQty": 750,
+        "unitPrice": 0.13934,
+        "label": "250 Sheets"
       },
       {
-        "minQty": 20,
-        "unitPrice": 9.792655,
-        "label": "500 sheets"
+        "minQty": 1500,
+        "unitPrice": 0.130569,
+        "label": "500 Sheets"
       },
       {
-        "minQty": 40,
-        "unitPrice": 9.176206,
-        "label": "1,000 sheets"
+        "minQty": 3000,
+        "unitPrice": 0.122349,
+        "label": "1,000 Sheets"
       },
       {
-        "minQty": 100,
-        "unitPrice": 8.420454,
-        "label": "2,500 sheets"
+        "minQty": 7500,
+        "unitPrice": 0.112273,
+        "label": "2,500 Sheets"
       },
       {
-        "minQty": 240,
-        "unitPrice": 7.75659,
-        "label": "6,000 sheets"
+        "minQty": 18000,
+        "unitPrice": 0.103421,
+        "label": "6,000 Sheets"
       },
       {
-        "minQty": 1600,
-        "unitPrice": 6.492117,
-        "label": "40,000 sheets (half pallet)"
+        "minQty": 120000,
+        "unitPrice": 0.086562,
+        "label": "40,000 Sheets (Half Pallet)"
       },
       {
-        "minQty": 3200,
-        "unitPrice": 6.083437,
-        "label": "80,000 sheets (full pallet)"
+        "minQty": 240000,
+        "unitPrice": 0.081112,
+        "label": "80,000 Sheets (Full Pallet)"
       }
     ],
     "uses": [
@@ -6383,9 +7020,10 @@
       "p-sl-30",
       "p-sl-33"
     ],
-    "sortRank": 75,
+    "sortRank": 81,
     "createdAt": "2024-03-13",
-    "isDemoPrice": true
+    "isDemoPrice": true,
+    "optionName": "Sheet Quantity"
   },
   {
     "id": "p-sl-30c",
@@ -6399,62 +7037,62 @@
     "widthIn": 1.5,
     "lengthIn": 1.5,
     "coreIn": null,
-    "labelsPerUnit": 750,
-    "unitName": "pack",
+    "labelsPerUnit": 30,
+    "unitName": "sheet",
     "labelsPerSheet": 30,
     "printers": [
       "laser-inkjet"
     ],
     "tiers": [
       {
-        "minQty": 1,
-        "unitPrice": 12.97,
-        "label": "25 sheets"
+        "minQty": 750,
+        "unitPrice": 0.017293,
+        "label": "25 Sheets"
       },
       {
-        "minQty": 2,
-        "unitPrice": 12.153537,
-        "label": "50 sheets"
+        "minQty": 1500,
+        "unitPrice": 0.016205,
+        "label": "50 Sheets"
       },
       {
-        "minQty": 4,
-        "unitPrice": 11.38847,
-        "label": "100 sheets"
+        "minQty": 3000,
+        "unitPrice": 0.015185,
+        "label": "100 Sheets"
       },
       {
-        "minQty": 10,
-        "unitPrice": 10.450516,
-        "label": "250 sheets"
+        "minQty": 7500,
+        "unitPrice": 0.013934,
+        "label": "250 Sheets"
       },
       {
-        "minQty": 20,
-        "unitPrice": 9.792655,
-        "label": "500 sheets"
+        "minQty": 15000,
+        "unitPrice": 0.013057,
+        "label": "500 Sheets"
       },
       {
-        "minQty": 40,
-        "unitPrice": 9.176206,
-        "label": "1,000 sheets"
+        "minQty": 30000,
+        "unitPrice": 0.012235,
+        "label": "1,000 Sheets"
       },
       {
-        "minQty": 100,
-        "unitPrice": 8.420454,
-        "label": "2,500 sheets"
+        "minQty": 75000,
+        "unitPrice": 0.011227,
+        "label": "2,500 Sheets"
       },
       {
-        "minQty": 240,
-        "unitPrice": 7.75659,
-        "label": "6,000 sheets"
+        "minQty": 180000,
+        "unitPrice": 0.010342,
+        "label": "6,000 Sheets"
       },
       {
-        "minQty": 1600,
-        "unitPrice": 6.492117,
-        "label": "40,000 sheets (half pallet)"
+        "minQty": 1200000,
+        "unitPrice": 0.008656,
+        "label": "40,000 Sheets (Half Pallet)"
       },
       {
-        "minQty": 3200,
-        "unitPrice": 6.083437,
-        "label": "80,000 sheets (full pallet)"
+        "minQty": 2400000,
+        "unitPrice": 0.008111,
+        "label": "80,000 Sheets (Full Pallet)"
       }
     ],
     "uses": [
@@ -6490,119 +7128,10 @@
       "p-sl-33",
       "p-sl-4-2"
     ],
-    "sortRank": 76,
+    "sortRank": 82,
     "createdAt": "2024-03-14",
-    "isDemoPrice": true
-  },
-  {
-    "id": "p-sl-30",
-    "sku": "BL-SL-30",
-    "slug": "30-labels-per-sheet-2-625-x-1-00",
-    "name": "30 Labels Per Sheet – 2.625″ x 1.00″",
-    "shortName": "30-up 2.625x1",
-    "categoryId": "sheet-labels",
-    "format": "sheet",
-    "material": "laser-inkjet",
-    "widthIn": 2.625,
-    "lengthIn": 1.0,
-    "coreIn": null,
-    "labelsPerUnit": 750,
-    "unitName": "pack",
-    "labelsPerSheet": 30,
-    "printers": [
-      "laser-inkjet"
-    ],
-    "tiers": [
-      {
-        "minQty": 1,
-        "unitPrice": 12.97,
-        "label": "25 sheets"
-      },
-      {
-        "minQty": 2,
-        "unitPrice": 12.153537,
-        "label": "50 sheets"
-      },
-      {
-        "minQty": 4,
-        "unitPrice": 11.38847,
-        "label": "100 sheets"
-      },
-      {
-        "minQty": 10,
-        "unitPrice": 10.450516,
-        "label": "250 sheets"
-      },
-      {
-        "minQty": 20,
-        "unitPrice": 9.792655,
-        "label": "500 sheets"
-      },
-      {
-        "minQty": 40,
-        "unitPrice": 9.176206,
-        "label": "1,000 sheets"
-      },
-      {
-        "minQty": 100,
-        "unitPrice": 8.420454,
-        "label": "2,500 sheets"
-      },
-      {
-        "minQty": 240,
-        "unitPrice": 7.75659,
-        "label": "6,000 sheets"
-      },
-      {
-        "minQty": 1600,
-        "unitPrice": 6.492117,
-        "label": "40,000 sheets (half pallet)"
-      },
-      {
-        "minQty": 3200,
-        "unitPrice": 6.083437,
-        "label": "80,000 sheets (full pallet)"
-      }
-    ],
-    "uses": [
-      "address"
-    ],
-    "description": "30 2.625\" x 1\" labels per 8.5\" x 11\" sheet, for any laser or inkjet printer.",
-    "details": "2.625″ x 1.00″ Labels on Sheets\n\n30 Labels per sheet for use in any Laser or Inkjet Printer\n\nWe manufacture all of our labels with a high quality USA made material\n\nCompatible Templates: 5160™, 5260™, 5970™, 5971™, 5972™, 5979™, 5980™, 8160™, 8460™\n\nBlankLabels.com does not sell Avery-branded Labels. Avery Dennison®, Avery® and SKU trademarks are trademarks of Avery Dennison Corporation. Avery Dennison does not sponsor or endorse any products made or sold by BlankLabels.com.",
-    "features": [
-      "30 Labels per sheet for use in any Laser or Inkjet Printer",
-      "We manufacture all of our labels with a high quality USA made material",
-      "Made in Charlotte, NC"
-    ],
-    "specs": {
-      "Format": "Sheet",
-      "Sheet size": "8.5\" x 11\"",
-      "Labels per sheet": "30",
-      "Label size": "2.625\" x 1\"",
-      "Sheets per pack": "25",
-      "Selling unit": "Pack of 25 sheets; choose a quantity tier below",
-      "Material": "Laser/inkjet label paper",
-      "Adhesive": "Permanent",
-      "Compatible templates": "5160™, 5260™, 5970™, 5971™, 5972™, 5979™, 5980™, 8160™, 8460™",
-      "SKU": "BL-SL-30"
-    },
-    "badges": [
-      "made-in-usa",
-      "best-seller"
-    ],
-    "bestSeller": true,
-    "bestSellerGroup": "sheets",
-    "rating": 0,
-    "reviewCount": 0,
-    "assumed": true,
-    "relatedIds": [
-      "p-sl-33",
-      "p-sl-4-2",
-      "p-sl-4"
-    ],
-    "sortRank": 11,
-    "createdAt": "2024-03-15",
-    "isDemoPrice": true
+    "isDemoPrice": true,
+    "optionName": "Sheet Quantity"
   },
   {
     "id": "p-sl-33",
@@ -6614,64 +7143,64 @@
     "format": "sheet",
     "material": "laser-inkjet",
     "widthIn": 2.83,
-    "lengthIn": 1.0,
+    "lengthIn": 1,
     "coreIn": null,
-    "labelsPerUnit": 825,
-    "unitName": "pack",
+    "labelsPerUnit": 33,
+    "unitName": "sheet",
     "labelsPerSheet": 33,
     "printers": [
       "laser-inkjet"
     ],
     "tiers": [
       {
-        "minQty": 1,
-        "unitPrice": 12.97,
-        "label": "25 sheets"
+        "minQty": 825,
+        "unitPrice": 0.015721,
+        "label": "25 Sheets"
       },
       {
-        "minQty": 2,
-        "unitPrice": 12.153537,
-        "label": "50 sheets"
+        "minQty": 1650,
+        "unitPrice": 0.014732,
+        "label": "50 Sheets"
       },
       {
-        "minQty": 4,
-        "unitPrice": 11.38847,
-        "label": "100 sheets"
+        "minQty": 3300,
+        "unitPrice": 0.013804,
+        "label": "100 Sheets"
       },
       {
-        "minQty": 10,
-        "unitPrice": 10.450516,
-        "label": "250 sheets"
+        "minQty": 8250,
+        "unitPrice": 0.012667,
+        "label": "250 Sheets"
       },
       {
-        "minQty": 20,
-        "unitPrice": 9.792655,
-        "label": "500 sheets"
+        "minQty": 16500,
+        "unitPrice": 0.01187,
+        "label": "500 Sheets"
       },
       {
-        "minQty": 40,
-        "unitPrice": 9.176206,
-        "label": "1,000 sheets"
+        "minQty": 33000,
+        "unitPrice": 0.011123,
+        "label": "1,000 Sheets"
       },
       {
-        "minQty": 100,
-        "unitPrice": 8.420454,
-        "label": "2,500 sheets"
+        "minQty": 82500,
+        "unitPrice": 0.010207,
+        "label": "2,500 Sheets"
       },
       {
-        "minQty": 240,
-        "unitPrice": 7.75659,
-        "label": "6,000 sheets"
+        "minQty": 198000,
+        "unitPrice": 0.009402,
+        "label": "6,000 Sheets"
       },
       {
-        "minQty": 1600,
-        "unitPrice": 6.492117,
-        "label": "40,000 sheets (half pallet)"
+        "minQty": 1320000,
+        "unitPrice": 0.007869,
+        "label": "40,000 Sheets (Half Pallet)"
       },
       {
-        "minQty": 3200,
-        "unitPrice": 6.083437,
-        "label": "80,000 sheets (full pallet)"
+        "minQty": 2640000,
+        "unitPrice": 0.007374,
+        "label": "80,000 Sheets (Full Pallet)"
       }
     ],
     "uses": [
@@ -6707,9 +7236,10 @@
       "p-sl-4",
       "p-sl-4sc"
     ],
-    "sortRank": 77,
+    "sortRank": 83,
     "createdAt": "2024-03-16",
-    "isDemoPrice": true
+    "isDemoPrice": true,
+    "optionName": "Sheet Quantity"
   },
   {
     "id": "p-sl-4-2",
@@ -6721,64 +7251,64 @@
     "format": "sheet",
     "material": "laser-inkjet",
     "widthIn": 3.5,
-    "lengthIn": 5.0,
+    "lengthIn": 5,
     "coreIn": null,
-    "labelsPerUnit": 100,
-    "unitName": "pack",
+    "labelsPerUnit": 4,
+    "unitName": "sheet",
     "labelsPerSheet": 4,
     "printers": [
       "laser-inkjet"
     ],
     "tiers": [
       {
-        "minQty": 1,
-        "unitPrice": 12.97,
-        "label": "25 sheets"
-      },
-      {
-        "minQty": 2,
-        "unitPrice": 12.153537,
-        "label": "50 sheets"
-      },
-      {
-        "minQty": 4,
-        "unitPrice": 11.38847,
-        "label": "100 sheets"
-      },
-      {
-        "minQty": 10,
-        "unitPrice": 10.450516,
-        "label": "250 sheets"
-      },
-      {
-        "minQty": 20,
-        "unitPrice": 9.792655,
-        "label": "500 sheets"
-      },
-      {
-        "minQty": 40,
-        "unitPrice": 9.176206,
-        "label": "1,000 sheets"
-      },
-      {
         "minQty": 100,
-        "unitPrice": 8.420454,
-        "label": "2,500 sheets"
+        "unitPrice": 0.1297,
+        "label": "25 Sheets"
       },
       {
-        "minQty": 240,
-        "unitPrice": 7.75659,
-        "label": "6,000 sheets"
+        "minQty": 200,
+        "unitPrice": 0.121535,
+        "label": "50 Sheets"
       },
       {
-        "minQty": 1600,
-        "unitPrice": 6.492117,
-        "label": "40,000 sheets (half pallet)"
+        "minQty": 400,
+        "unitPrice": 0.113885,
+        "label": "100 Sheets"
       },
       {
-        "minQty": 3200,
-        "unitPrice": 6.083437,
-        "label": "80,000 sheets (full pallet)"
+        "minQty": 1000,
+        "unitPrice": 0.104505,
+        "label": "250 Sheets"
+      },
+      {
+        "minQty": 2000,
+        "unitPrice": 0.097927,
+        "label": "500 Sheets"
+      },
+      {
+        "minQty": 4000,
+        "unitPrice": 0.091762,
+        "label": "1,000 Sheets"
+      },
+      {
+        "minQty": 10000,
+        "unitPrice": 0.084205,
+        "label": "2,500 Sheets"
+      },
+      {
+        "minQty": 24000,
+        "unitPrice": 0.077566,
+        "label": "6,000 Sheets"
+      },
+      {
+        "minQty": 160000,
+        "unitPrice": 0.064921,
+        "label": "40,000 Sheets (Half Pallet)"
+      },
+      {
+        "minQty": 320000,
+        "unitPrice": 0.060834,
+        "label": "80,000 Sheets (Full Pallet)"
       }
     ],
     "uses": [
@@ -6814,9 +7344,10 @@
       "p-sl-4sc",
       "p-sl-50"
     ],
-    "sortRank": 78,
+    "sortRank": 84,
     "createdAt": "2024-03-17",
-    "isDemoPrice": true
+    "isDemoPrice": true,
+    "optionName": "Sheet Quantity"
   },
   {
     "id": "p-sl-4",
@@ -6827,65 +7358,65 @@
     "categoryId": "sheet-labels",
     "format": "sheet",
     "material": "laser-inkjet",
-    "widthIn": 4.0,
-    "lengthIn": 5.0,
+    "widthIn": 4,
+    "lengthIn": 5,
     "coreIn": null,
-    "labelsPerUnit": 100,
-    "unitName": "pack",
+    "labelsPerUnit": 4,
+    "unitName": "sheet",
     "labelsPerSheet": 4,
     "printers": [
       "laser-inkjet"
     ],
     "tiers": [
       {
-        "minQty": 1,
-        "unitPrice": 12.97,
-        "label": "25 sheets"
-      },
-      {
-        "minQty": 2,
-        "unitPrice": 12.153537,
-        "label": "50 sheets"
-      },
-      {
-        "minQty": 4,
-        "unitPrice": 11.38847,
-        "label": "100 sheets"
-      },
-      {
-        "minQty": 10,
-        "unitPrice": 10.450516,
-        "label": "250 sheets"
-      },
-      {
-        "minQty": 20,
-        "unitPrice": 9.792655,
-        "label": "500 sheets"
-      },
-      {
-        "minQty": 40,
-        "unitPrice": 9.176206,
-        "label": "1,000 sheets"
-      },
-      {
         "minQty": 100,
-        "unitPrice": 8.420454,
-        "label": "2,500 sheets"
+        "unitPrice": 0.1297,
+        "label": "25 Sheets"
       },
       {
-        "minQty": 240,
-        "unitPrice": 7.75659,
-        "label": "6,000 sheets"
+        "minQty": 200,
+        "unitPrice": 0.121535,
+        "label": "50 Sheets"
       },
       {
-        "minQty": 1600,
-        "unitPrice": 6.492117,
-        "label": "40,000 sheets (half pallet)"
+        "minQty": 400,
+        "unitPrice": 0.113885,
+        "label": "100 Sheets"
       },
       {
-        "minQty": 3200,
-        "unitPrice": 6.083437,
-        "label": "80,000 sheets (full pallet)"
+        "minQty": 1000,
+        "unitPrice": 0.104505,
+        "label": "250 Sheets"
+      },
+      {
+        "minQty": 2000,
+        "unitPrice": 0.097927,
+        "label": "500 Sheets"
+      },
+      {
+        "minQty": 4000,
+        "unitPrice": 0.091762,
+        "label": "1,000 Sheets"
+      },
+      {
+        "minQty": 10000,
+        "unitPrice": 0.084205,
+        "label": "2,500 Sheets"
+      },
+      {
+        "minQty": 24000,
+        "unitPrice": 0.077566,
+        "label": "6,000 Sheets"
+      },
+      {
+        "minQty": 160000,
+        "unitPrice": 0.064921,
+        "label": "40,000 Sheets (Half Pallet)"
+      },
+      {
+        "minQty": 320000,
+        "unitPrice": 0.060834,
+        "label": "80,000 Sheets (Full Pallet)"
       }
     ],
     "uses": [
@@ -6922,9 +7453,10 @@
       "p-sl-50",
       "p-sl-6"
     ],
-    "sortRank": 79,
+    "sortRank": 85,
     "createdAt": "2024-03-18",
-    "isDemoPrice": true
+    "isDemoPrice": true,
+    "optionName": "Sheet Quantity"
   },
   {
     "id": "p-sl-4sc",
@@ -6938,62 +7470,62 @@
     "widthIn": 4.25,
     "lengthIn": 5.5,
     "coreIn": null,
-    "labelsPerUnit": 100,
-    "unitName": "pack",
+    "labelsPerUnit": 4,
+    "unitName": "sheet",
     "labelsPerSheet": 4,
     "printers": [
       "laser-inkjet"
     ],
     "tiers": [
       {
-        "minQty": 1,
-        "unitPrice": 12.97,
-        "label": "25 sheets"
-      },
-      {
-        "minQty": 2,
-        "unitPrice": 12.153537,
-        "label": "50 sheets"
-      },
-      {
-        "minQty": 4,
-        "unitPrice": 11.38847,
-        "label": "100 sheets"
-      },
-      {
-        "minQty": 10,
-        "unitPrice": 10.450516,
-        "label": "250 sheets"
-      },
-      {
-        "minQty": 20,
-        "unitPrice": 9.792655,
-        "label": "500 sheets"
-      },
-      {
-        "minQty": 40,
-        "unitPrice": 9.176206,
-        "label": "1,000 sheets"
-      },
-      {
         "minQty": 100,
-        "unitPrice": 8.420454,
-        "label": "2,500 sheets"
+        "unitPrice": 0.1297,
+        "label": "25 Sheets"
       },
       {
-        "minQty": 240,
-        "unitPrice": 7.75659,
-        "label": "6,000 sheets"
+        "minQty": 200,
+        "unitPrice": 0.121535,
+        "label": "50 Sheets"
       },
       {
-        "minQty": 1600,
-        "unitPrice": 6.492117,
-        "label": "40,000 sheets (half pallet)"
+        "minQty": 400,
+        "unitPrice": 0.113885,
+        "label": "100 Sheets"
       },
       {
-        "minQty": 3200,
-        "unitPrice": 6.083437,
-        "label": "80,000 sheets (full pallet)"
+        "minQty": 1000,
+        "unitPrice": 0.104505,
+        "label": "250 Sheets"
+      },
+      {
+        "minQty": 2000,
+        "unitPrice": 0.097927,
+        "label": "500 Sheets"
+      },
+      {
+        "minQty": 4000,
+        "unitPrice": 0.091762,
+        "label": "1,000 Sheets"
+      },
+      {
+        "minQty": 10000,
+        "unitPrice": 0.084205,
+        "label": "2,500 Sheets"
+      },
+      {
+        "minQty": 24000,
+        "unitPrice": 0.077566,
+        "label": "6,000 Sheets"
+      },
+      {
+        "minQty": 160000,
+        "unitPrice": 0.064921,
+        "label": "40,000 Sheets (Half Pallet)"
+      },
+      {
+        "minQty": 320000,
+        "unitPrice": 0.060834,
+        "label": "80,000 Sheets (Full Pallet)"
       }
     ],
     "uses": [
@@ -7029,9 +7561,10 @@
       "p-sl-6",
       "p-sl-8"
     ],
-    "sortRank": 80,
+    "sortRank": 86,
     "createdAt": "2024-03-19",
-    "isDemoPrice": true
+    "isDemoPrice": true,
+    "optionName": "Sheet Quantity"
   },
   {
     "id": "p-sl-50",
@@ -7043,64 +7576,64 @@
     "format": "sheet",
     "material": "laser-inkjet",
     "widthIn": 1.5,
-    "lengthIn": 1.0,
+    "lengthIn": 1,
     "coreIn": null,
-    "labelsPerUnit": 1250,
-    "unitName": "pack",
+    "labelsPerUnit": 50,
+    "unitName": "sheet",
     "labelsPerSheet": 50,
     "printers": [
       "laser-inkjet"
     ],
     "tiers": [
       {
-        "minQty": 1,
-        "unitPrice": 12.97,
-        "label": "25 sheets"
+        "minQty": 1250,
+        "unitPrice": 0.010376,
+        "label": "25 Sheets"
       },
       {
-        "minQty": 2,
-        "unitPrice": 12.153537,
-        "label": "50 sheets"
+        "minQty": 2500,
+        "unitPrice": 0.009723,
+        "label": "50 Sheets"
       },
       {
-        "minQty": 4,
-        "unitPrice": 11.38847,
-        "label": "100 sheets"
+        "minQty": 5000,
+        "unitPrice": 0.009111,
+        "label": "100 Sheets"
       },
       {
-        "minQty": 10,
-        "unitPrice": 10.450516,
-        "label": "250 sheets"
+        "minQty": 12500,
+        "unitPrice": 0.00836,
+        "label": "250 Sheets"
       },
       {
-        "minQty": 20,
-        "unitPrice": 9.792655,
-        "label": "500 sheets"
+        "minQty": 25000,
+        "unitPrice": 0.007834,
+        "label": "500 Sheets"
       },
       {
-        "minQty": 40,
-        "unitPrice": 9.176206,
-        "label": "1,000 sheets"
+        "minQty": 50000,
+        "unitPrice": 0.007341,
+        "label": "1,000 Sheets"
       },
       {
-        "minQty": 100,
-        "unitPrice": 8.420454,
-        "label": "2,500 sheets"
+        "minQty": 125000,
+        "unitPrice": 0.006736,
+        "label": "2,500 Sheets"
       },
       {
-        "minQty": 240,
-        "unitPrice": 7.75659,
-        "label": "6,000 sheets"
+        "minQty": 300000,
+        "unitPrice": 0.006205,
+        "label": "6,000 Sheets"
       },
       {
-        "minQty": 1600,
-        "unitPrice": 6.492117,
-        "label": "40,000 sheets (half pallet)"
+        "minQty": 2000000,
+        "unitPrice": 0.005194,
+        "label": "40,000 Sheets (Half Pallet)"
       },
       {
-        "minQty": 3200,
-        "unitPrice": 6.083437,
-        "label": "80,000 sheets (full pallet)"
+        "minQty": 4000000,
+        "unitPrice": 0.004867,
+        "label": "80,000 Sheets (Full Pallet)"
       }
     ],
     "uses": [
@@ -7136,9 +7669,10 @@
       "p-sl-8",
       "p-sl-80"
     ],
-    "sortRank": 81,
+    "sortRank": 87,
     "createdAt": "2024-03-20",
-    "isDemoPrice": true
+    "isDemoPrice": true,
+    "optionName": "Sheet Quantity"
   },
   {
     "id": "p-sl-6",
@@ -7149,65 +7683,65 @@
     "categoryId": "sheet-labels",
     "format": "sheet",
     "material": "laser-inkjet",
-    "widthIn": 4.0,
+    "widthIn": 4,
     "lengthIn": 3.33,
     "coreIn": null,
-    "labelsPerUnit": 150,
-    "unitName": "pack",
+    "labelsPerUnit": 6,
+    "unitName": "sheet",
     "labelsPerSheet": 6,
     "printers": [
       "laser-inkjet"
     ],
     "tiers": [
       {
-        "minQty": 1,
-        "unitPrice": 12.97,
-        "label": "25 sheets"
+        "minQty": 150,
+        "unitPrice": 0.086467,
+        "label": "25 Sheets"
       },
       {
-        "minQty": 2,
-        "unitPrice": 12.153537,
-        "label": "50 sheets"
+        "minQty": 300,
+        "unitPrice": 0.081024,
+        "label": "50 Sheets"
       },
       {
-        "minQty": 4,
-        "unitPrice": 11.38847,
-        "label": "100 sheets"
+        "minQty": 600,
+        "unitPrice": 0.075923,
+        "label": "100 Sheets"
       },
       {
-        "minQty": 10,
-        "unitPrice": 10.450516,
-        "label": "250 sheets"
+        "minQty": 1500,
+        "unitPrice": 0.06967,
+        "label": "250 Sheets"
       },
       {
-        "minQty": 20,
-        "unitPrice": 9.792655,
-        "label": "500 sheets"
+        "minQty": 3000,
+        "unitPrice": 0.065284,
+        "label": "500 Sheets"
       },
       {
-        "minQty": 40,
-        "unitPrice": 9.176206,
-        "label": "1,000 sheets"
+        "minQty": 6000,
+        "unitPrice": 0.061175,
+        "label": "1,000 Sheets"
       },
       {
-        "minQty": 100,
-        "unitPrice": 8.420454,
-        "label": "2,500 sheets"
+        "minQty": 15000,
+        "unitPrice": 0.056136,
+        "label": "2,500 Sheets"
       },
       {
-        "minQty": 240,
-        "unitPrice": 7.75659,
-        "label": "6,000 sheets"
+        "minQty": 36000,
+        "unitPrice": 0.051711,
+        "label": "6,000 Sheets"
       },
       {
-        "minQty": 1600,
-        "unitPrice": 6.492117,
-        "label": "40,000 sheets (half pallet)"
+        "minQty": 240000,
+        "unitPrice": 0.043281,
+        "label": "40,000 Sheets (Half Pallet)"
       },
       {
-        "minQty": 3200,
-        "unitPrice": 6.083437,
-        "label": "80,000 sheets (full pallet)"
+        "minQty": 480000,
+        "unitPrice": 0.040556,
+        "label": "80,000 Sheets (Full Pallet)"
       }
     ],
     "uses": [
@@ -7246,9 +7780,10 @@
       "p-sl-80",
       "p-sl-63c"
     ],
-    "sortRank": 12,
+    "sortRank": 88,
     "createdAt": "2024-03-21",
-    "isDemoPrice": true
+    "isDemoPrice": true,
+    "optionName": "Sheet Quantity"
   },
   {
     "id": "p-sl-8",
@@ -7259,65 +7794,65 @@
     "categoryId": "sheet-labels",
     "format": "sheet",
     "material": "laser-inkjet",
-    "widthIn": 4.0,
+    "widthIn": 4,
     "lengthIn": 2.5,
     "coreIn": null,
-    "labelsPerUnit": 200,
-    "unitName": "pack",
+    "labelsPerUnit": 8,
+    "unitName": "sheet",
     "labelsPerSheet": 8,
     "printers": [
       "laser-inkjet"
     ],
     "tiers": [
       {
-        "minQty": 1,
-        "unitPrice": 12.97,
-        "label": "25 sheets"
+        "minQty": 200,
+        "unitPrice": 0.06485,
+        "label": "25 Sheets"
       },
       {
-        "minQty": 2,
-        "unitPrice": 12.153537,
-        "label": "50 sheets"
+        "minQty": 400,
+        "unitPrice": 0.060768,
+        "label": "50 Sheets"
       },
       {
-        "minQty": 4,
-        "unitPrice": 11.38847,
-        "label": "100 sheets"
+        "minQty": 800,
+        "unitPrice": 0.056942,
+        "label": "100 Sheets"
       },
       {
-        "minQty": 10,
-        "unitPrice": 10.450516,
-        "label": "250 sheets"
+        "minQty": 2000,
+        "unitPrice": 0.052253,
+        "label": "250 Sheets"
       },
       {
-        "minQty": 20,
-        "unitPrice": 9.792655,
-        "label": "500 sheets"
+        "minQty": 4000,
+        "unitPrice": 0.048963,
+        "label": "500 Sheets"
       },
       {
-        "minQty": 40,
-        "unitPrice": 9.176206,
-        "label": "1,000 sheets"
+        "minQty": 8000,
+        "unitPrice": 0.045881,
+        "label": "1,000 Sheets"
       },
       {
-        "minQty": 100,
-        "unitPrice": 8.420454,
-        "label": "2,500 sheets"
+        "minQty": 20000,
+        "unitPrice": 0.042102,
+        "label": "2,500 Sheets"
       },
       {
-        "minQty": 240,
-        "unitPrice": 7.75659,
-        "label": "6,000 sheets"
+        "minQty": 48000,
+        "unitPrice": 0.038783,
+        "label": "6,000 Sheets"
       },
       {
-        "minQty": 1600,
-        "unitPrice": 6.492117,
-        "label": "40,000 sheets (half pallet)"
+        "minQty": 320000,
+        "unitPrice": 0.032461,
+        "label": "40,000 Sheets (Half Pallet)"
       },
       {
-        "minQty": 3200,
-        "unitPrice": 6.083437,
-        "label": "80,000 sheets (full pallet)"
+        "minQty": 640000,
+        "unitPrice": 0.030417,
+        "label": "80,000 Sheets (Full Pallet)"
       }
     ],
     "uses": [
@@ -7353,9 +7888,10 @@
       "p-sl-63c",
       "p-sl-cd"
     ],
-    "sortRank": 82,
+    "sortRank": 89,
     "createdAt": "2024-03-22",
-    "isDemoPrice": true
+    "isDemoPrice": true,
+    "optionName": "Sheet Quantity"
   },
   {
     "id": "p-sl-80",
@@ -7369,62 +7905,62 @@
     "widthIn": 1.75,
     "lengthIn": 0.5,
     "coreIn": null,
-    "labelsPerUnit": 2000,
-    "unitName": "pack",
+    "labelsPerUnit": 80,
+    "unitName": "sheet",
     "labelsPerSheet": 80,
     "printers": [
       "laser-inkjet"
     ],
     "tiers": [
       {
-        "minQty": 1,
-        "unitPrice": 12.97,
-        "label": "25 sheets"
+        "minQty": 2000,
+        "unitPrice": 0.006485,
+        "label": "25 Sheets"
       },
       {
-        "minQty": 2,
-        "unitPrice": 12.153537,
-        "label": "50 sheets"
+        "minQty": 4000,
+        "unitPrice": 0.006077,
+        "label": "50 Sheets"
       },
       {
-        "minQty": 4,
-        "unitPrice": 11.38847,
-        "label": "100 sheets"
+        "minQty": 8000,
+        "unitPrice": 0.005694,
+        "label": "100 Sheets"
       },
       {
-        "minQty": 10,
-        "unitPrice": 10.450516,
-        "label": "250 sheets"
+        "minQty": 20000,
+        "unitPrice": 0.005225,
+        "label": "250 Sheets"
       },
       {
-        "minQty": 20,
-        "unitPrice": 9.792655,
-        "label": "500 sheets"
+        "minQty": 40000,
+        "unitPrice": 0.004896,
+        "label": "500 Sheets"
       },
       {
-        "minQty": 40,
-        "unitPrice": 9.176206,
-        "label": "1,000 sheets"
+        "minQty": 80000,
+        "unitPrice": 0.004588,
+        "label": "1,000 Sheets"
       },
       {
-        "minQty": 100,
-        "unitPrice": 8.420454,
-        "label": "2,500 sheets"
+        "minQty": 200000,
+        "unitPrice": 0.00421,
+        "label": "2,500 Sheets"
       },
       {
-        "minQty": 240,
-        "unitPrice": 7.75659,
-        "label": "6,000 sheets"
+        "minQty": 480000,
+        "unitPrice": 0.003878,
+        "label": "6,000 Sheets"
       },
       {
-        "minQty": 1600,
-        "unitPrice": 6.492117,
-        "label": "40,000 sheets (half pallet)"
+        "minQty": 3200000,
+        "unitPrice": 0.003246,
+        "label": "40,000 Sheets (Half Pallet)"
       },
       {
-        "minQty": 3200,
-        "unitPrice": 6.083437,
-        "label": "80,000 sheets (full pallet)"
+        "minQty": 6400000,
+        "unitPrice": 0.003042,
+        "label": "80,000 Sheets (Full Pallet)"
       }
     ],
     "uses": [
@@ -7461,9 +7997,10 @@
       "p-sl-cd",
       "p-sl-ffn"
     ],
-    "sortRank": 83,
+    "sortRank": 90,
     "createdAt": "2024-03-23",
-    "isDemoPrice": true
+    "isDemoPrice": true,
+    "optionName": "Sheet Quantity"
   },
   {
     "id": "p-sl-63c",
@@ -7474,65 +8011,65 @@
     "categoryId": "sheet-labels",
     "format": "sheet",
     "material": "laser-inkjet",
-    "widthIn": 1.0,
-    "lengthIn": 1.0,
+    "widthIn": 1,
+    "lengthIn": 1,
     "coreIn": null,
-    "labelsPerUnit": 1575,
-    "unitName": "pack",
+    "labelsPerUnit": 63,
+    "unitName": "sheet",
     "labelsPerSheet": 63,
     "printers": [
       "laser-inkjet"
     ],
     "tiers": [
       {
-        "minQty": 1,
-        "unitPrice": 12.97,
-        "label": "25 sheets"
+        "minQty": 1575,
+        "unitPrice": 0.008235,
+        "label": "25 Sheets"
       },
       {
-        "minQty": 2,
-        "unitPrice": 12.153537,
-        "label": "50 sheets"
+        "minQty": 3150,
+        "unitPrice": 0.007717,
+        "label": "50 Sheets"
       },
       {
-        "minQty": 4,
-        "unitPrice": 11.38847,
-        "label": "100 sheets"
+        "minQty": 6300,
+        "unitPrice": 0.007231,
+        "label": "100 Sheets"
       },
       {
-        "minQty": 10,
-        "unitPrice": 10.450516,
-        "label": "250 sheets"
+        "minQty": 15750,
+        "unitPrice": 0.006635,
+        "label": "250 Sheets"
       },
       {
-        "minQty": 20,
-        "unitPrice": 9.792655,
-        "label": "500 sheets"
+        "minQty": 31500,
+        "unitPrice": 0.006218,
+        "label": "500 Sheets"
       },
       {
-        "minQty": 40,
-        "unitPrice": 9.176206,
-        "label": "1,000 sheets"
+        "minQty": 63000,
+        "unitPrice": 0.005826,
+        "label": "1,000 Sheets"
       },
       {
-        "minQty": 100,
-        "unitPrice": 8.420454,
-        "label": "2,500 sheets"
+        "minQty": 157500,
+        "unitPrice": 0.005346,
+        "label": "2,500 Sheets"
       },
       {
-        "minQty": 240,
-        "unitPrice": 7.75659,
-        "label": "6,000 sheets"
+        "minQty": 378000,
+        "unitPrice": 0.004925,
+        "label": "6,000 Sheets"
       },
       {
-        "minQty": 1600,
-        "unitPrice": 6.492117,
-        "label": "40,000 sheets (half pallet)"
+        "minQty": 2520000,
+        "unitPrice": 0.004122,
+        "label": "40,000 Sheets (Half Pallet)"
       },
       {
-        "minQty": 3200,
-        "unitPrice": 6.083437,
-        "label": "80,000 sheets (full pallet)"
+        "minQty": 5040000,
+        "unitPrice": 0.003862,
+        "label": "80,000 Sheets (Full Pallet)"
       }
     ],
     "uses": [
@@ -7568,9 +8105,10 @@
       "p-sl-ffn",
       "p-sl-ffm"
     ],
-    "sortRank": 84,
+    "sortRank": 91,
     "createdAt": "2024-03-24",
-    "isDemoPrice": true
+    "isDemoPrice": true,
+    "optionName": "Sheet Quantity"
   },
   {
     "id": "p-sl-cd",
@@ -7582,64 +8120,64 @@
     "format": "sheet",
     "material": "laser-inkjet",
     "widthIn": 8.5,
-    "lengthIn": 11.0,
+    "lengthIn": 11,
     "coreIn": null,
-    "labelsPerUnit": 50,
-    "unitName": "pack",
+    "labelsPerUnit": 2,
+    "unitName": "sheet",
     "labelsPerSheet": 2,
     "printers": [
       "laser-inkjet"
     ],
     "tiers": [
       {
-        "minQty": 1,
-        "unitPrice": 12.97,
-        "label": "25 sheets"
-      },
-      {
-        "minQty": 2,
-        "unitPrice": 12.153537,
-        "label": "50 sheets"
-      },
-      {
-        "minQty": 4,
-        "unitPrice": 11.38847,
-        "label": "100 sheets"
-      },
-      {
-        "minQty": 10,
-        "unitPrice": 10.450516,
-        "label": "250 sheets"
-      },
-      {
-        "minQty": 20,
-        "unitPrice": 9.792655,
-        "label": "500 sheets"
-      },
-      {
-        "minQty": 40,
-        "unitPrice": 9.176206,
-        "label": "1,000 sheets"
+        "minQty": 50,
+        "unitPrice": 0.2594,
+        "label": "25 Sheets"
       },
       {
         "minQty": 100,
-        "unitPrice": 8.420454,
-        "label": "2,500 sheets"
+        "unitPrice": 0.243071,
+        "label": "50 Sheets"
       },
       {
-        "minQty": 240,
-        "unitPrice": 7.75659,
-        "label": "6,000 sheets"
+        "minQty": 200,
+        "unitPrice": 0.227769,
+        "label": "100 Sheets"
       },
       {
-        "minQty": 1600,
-        "unitPrice": 6.492117,
-        "label": "40,000 sheets (half pallet)"
+        "minQty": 500,
+        "unitPrice": 0.20901,
+        "label": "250 Sheets"
       },
       {
-        "minQty": 3200,
-        "unitPrice": 6.083437,
-        "label": "80,000 sheets (full pallet)"
+        "minQty": 1000,
+        "unitPrice": 0.195853,
+        "label": "500 Sheets"
+      },
+      {
+        "minQty": 2000,
+        "unitPrice": 0.183524,
+        "label": "1,000 Sheets"
+      },
+      {
+        "minQty": 5000,
+        "unitPrice": 0.168409,
+        "label": "2,500 Sheets"
+      },
+      {
+        "minQty": 12000,
+        "unitPrice": 0.155132,
+        "label": "6,000 Sheets"
+      },
+      {
+        "minQty": 80000,
+        "unitPrice": 0.129842,
+        "label": "40,000 Sheets (Half Pallet)"
+      },
+      {
+        "minQty": 160000,
+        "unitPrice": 0.121669,
+        "label": "80,000 Sheets (Full Pallet)"
       }
     ],
     "uses": [
@@ -7679,9 +8217,10 @@
       "p-sl-ffm",
       "p-sl-cdm"
     ],
-    "sortRank": 85,
+    "sortRank": 92,
     "createdAt": "2024-03-25",
-    "isDemoPrice": true
+    "isDemoPrice": true,
+    "optionName": "Sheet Quantity"
   },
   {
     "id": "p-sl-ffn",
@@ -7693,64 +8232,64 @@
     "format": "sheet",
     "material": "laser-inkjet",
     "widthIn": 8.5,
-    "lengthIn": 11.0,
+    "lengthIn": 11,
     "coreIn": null,
-    "labelsPerUnit": 50,
-    "unitName": "pack",
+    "labelsPerUnit": 2,
+    "unitName": "sheet",
     "labelsPerSheet": 2,
     "printers": [
       "laser-inkjet"
     ],
     "tiers": [
       {
-        "minQty": 1,
-        "unitPrice": 12.97,
-        "label": "25 sheets"
-      },
-      {
-        "minQty": 2,
-        "unitPrice": 12.153537,
-        "label": "50 sheets"
-      },
-      {
-        "minQty": 4,
-        "unitPrice": 11.38847,
-        "label": "100 sheets"
-      },
-      {
-        "minQty": 10,
-        "unitPrice": 10.450516,
-        "label": "250 sheets"
-      },
-      {
-        "minQty": 20,
-        "unitPrice": 9.792655,
-        "label": "500 sheets"
-      },
-      {
-        "minQty": 40,
-        "unitPrice": 9.176206,
-        "label": "1,000 sheets"
+        "minQty": 50,
+        "unitPrice": 0.2594,
+        "label": "25 Sheets"
       },
       {
         "minQty": 100,
-        "unitPrice": 8.420454,
-        "label": "2,500 sheets"
+        "unitPrice": 0.243071,
+        "label": "50 Sheets"
       },
       {
-        "minQty": 240,
-        "unitPrice": 7.75659,
-        "label": "6,000 sheets"
+        "minQty": 200,
+        "unitPrice": 0.227769,
+        "label": "100 Sheets"
       },
       {
-        "minQty": 1600,
-        "unitPrice": 6.492117,
-        "label": "40,000 sheets (half pallet)"
+        "minQty": 500,
+        "unitPrice": 0.20901,
+        "label": "250 Sheets"
       },
       {
-        "minQty": 3200,
-        "unitPrice": 6.083437,
-        "label": "80,000 sheets (full pallet)"
+        "minQty": 1000,
+        "unitPrice": 0.195853,
+        "label": "500 Sheets"
+      },
+      {
+        "minQty": 2000,
+        "unitPrice": 0.183524,
+        "label": "1,000 Sheets"
+      },
+      {
+        "minQty": 5000,
+        "unitPrice": 0.168409,
+        "label": "2,500 Sheets"
+      },
+      {
+        "minQty": 12000,
+        "unitPrice": 0.155132,
+        "label": "6,000 Sheets"
+      },
+      {
+        "minQty": 80000,
+        "unitPrice": 0.129842,
+        "label": "40,000 Sheets (Half Pallet)"
+      },
+      {
+        "minQty": 160000,
+        "unitPrice": 0.121669,
+        "label": "80,000 Sheets (Full Pallet)"
       }
     ],
     "uses": [
@@ -7790,9 +8329,10 @@
       "p-sl-cdm",
       "p-sl-1nc"
     ],
-    "sortRank": 86,
+    "sortRank": 93,
     "createdAt": "2024-03-26",
-    "isDemoPrice": true
+    "isDemoPrice": true,
+    "optionName": "Sheet Quantity"
   },
   {
     "id": "p-sl-ffm",
@@ -7804,64 +8344,64 @@
     "format": "sheet",
     "material": "laser-inkjet",
     "widthIn": 8.5,
-    "lengthIn": 11.0,
+    "lengthIn": 11,
     "coreIn": null,
-    "labelsPerUnit": 50,
-    "unitName": "pack",
+    "labelsPerUnit": 2,
+    "unitName": "sheet",
     "labelsPerSheet": 2,
     "printers": [
       "laser-inkjet"
     ],
     "tiers": [
       {
-        "minQty": 1,
-        "unitPrice": 12.97,
-        "label": "25 sheets"
-      },
-      {
-        "minQty": 2,
-        "unitPrice": 12.153537,
-        "label": "50 sheets"
-      },
-      {
-        "minQty": 4,
-        "unitPrice": 11.38847,
-        "label": "100 sheets"
-      },
-      {
-        "minQty": 10,
-        "unitPrice": 10.450516,
-        "label": "250 sheets"
-      },
-      {
-        "minQty": 20,
-        "unitPrice": 9.792655,
-        "label": "500 sheets"
-      },
-      {
-        "minQty": 40,
-        "unitPrice": 9.176206,
-        "label": "1,000 sheets"
+        "minQty": 50,
+        "unitPrice": 0.2594,
+        "label": "25 Sheets"
       },
       {
         "minQty": 100,
-        "unitPrice": 8.420454,
-        "label": "2,500 sheets"
+        "unitPrice": 0.243071,
+        "label": "50 Sheets"
       },
       {
-        "minQty": 240,
-        "unitPrice": 7.75659,
-        "label": "6,000 sheets"
+        "minQty": 200,
+        "unitPrice": 0.227769,
+        "label": "100 Sheets"
       },
       {
-        "minQty": 1600,
-        "unitPrice": 6.492117,
-        "label": "40,000 sheets (half pallet)"
+        "minQty": 500,
+        "unitPrice": 0.20901,
+        "label": "250 Sheets"
       },
       {
-        "minQty": 3200,
-        "unitPrice": 6.083437,
-        "label": "80,000 sheets (full pallet)"
+        "minQty": 1000,
+        "unitPrice": 0.195853,
+        "label": "500 Sheets"
+      },
+      {
+        "minQty": 2000,
+        "unitPrice": 0.183524,
+        "label": "1,000 Sheets"
+      },
+      {
+        "minQty": 5000,
+        "unitPrice": 0.168409,
+        "label": "2,500 Sheets"
+      },
+      {
+        "minQty": 12000,
+        "unitPrice": 0.155132,
+        "label": "6,000 Sheets"
+      },
+      {
+        "minQty": 80000,
+        "unitPrice": 0.129842,
+        "label": "40,000 Sheets (Half Pallet)"
+      },
+      {
+        "minQty": 160000,
+        "unitPrice": 0.121669,
+        "label": "80,000 Sheets (Full Pallet)"
       }
     ],
     "uses": [
@@ -7901,9 +8441,10 @@
       "p-sl-1nc",
       "p-sl-1v"
     ],
-    "sortRank": 87,
+    "sortRank": 94,
     "createdAt": "2024-03-27",
-    "isDemoPrice": true
+    "isDemoPrice": true,
+    "optionName": "Sheet Quantity"
   },
   {
     "id": "p-sl-cdm",
@@ -7915,64 +8456,64 @@
     "format": "sheet",
     "material": "laser-inkjet",
     "widthIn": 8.5,
-    "lengthIn": 11.0,
+    "lengthIn": 11,
     "coreIn": null,
-    "labelsPerUnit": 50,
-    "unitName": "pack",
+    "labelsPerUnit": 2,
+    "unitName": "sheet",
     "labelsPerSheet": 2,
     "printers": [
       "laser-inkjet"
     ],
     "tiers": [
       {
-        "minQty": 1,
-        "unitPrice": 12.97,
-        "label": "25 sheets"
-      },
-      {
-        "minQty": 2,
-        "unitPrice": 12.153537,
-        "label": "50 sheets"
-      },
-      {
-        "minQty": 4,
-        "unitPrice": 11.38847,
-        "label": "100 sheets"
-      },
-      {
-        "minQty": 10,
-        "unitPrice": 10.450516,
-        "label": "250 sheets"
-      },
-      {
-        "minQty": 20,
-        "unitPrice": 9.792655,
-        "label": "500 sheets"
-      },
-      {
-        "minQty": 40,
-        "unitPrice": 9.176206,
-        "label": "1,000 sheets"
+        "minQty": 50,
+        "unitPrice": 0.2594,
+        "label": "25 Sheets"
       },
       {
         "minQty": 100,
-        "unitPrice": 8.420454,
-        "label": "2,500 sheets"
+        "unitPrice": 0.243071,
+        "label": "50 Sheets"
       },
       {
-        "minQty": 240,
-        "unitPrice": 7.75659,
-        "label": "6,000 sheets"
+        "minQty": 200,
+        "unitPrice": 0.227769,
+        "label": "100 Sheets"
       },
       {
-        "minQty": 1600,
-        "unitPrice": 6.492117,
-        "label": "40,000 sheets (half pallet)"
+        "minQty": 500,
+        "unitPrice": 0.20901,
+        "label": "250 Sheets"
       },
       {
-        "minQty": 3200,
-        "unitPrice": 6.083437,
-        "label": "80,000 sheets (full pallet)"
+        "minQty": 1000,
+        "unitPrice": 0.195853,
+        "label": "500 Sheets"
+      },
+      {
+        "minQty": 2000,
+        "unitPrice": 0.183524,
+        "label": "1,000 Sheets"
+      },
+      {
+        "minQty": 5000,
+        "unitPrice": 0.168409,
+        "label": "2,500 Sheets"
+      },
+      {
+        "minQty": 12000,
+        "unitPrice": 0.155132,
+        "label": "6,000 Sheets"
+      },
+      {
+        "minQty": 80000,
+        "unitPrice": 0.129842,
+        "label": "40,000 Sheets (Half Pallet)"
+      },
+      {
+        "minQty": 160000,
+        "unitPrice": 0.121669,
+        "label": "80,000 Sheets (Full Pallet)"
       }
     ],
     "uses": [
@@ -8009,8 +8550,9 @@
       "p-sl-1v",
       "p-sl-1h"
     ],
-    "sortRank": 88,
+    "sortRank": 95,
     "createdAt": "2024-03-28",
-    "isDemoPrice": true
+    "isDemoPrice": true,
+    "optionName": "Sheet Quantity"
   }
 ]

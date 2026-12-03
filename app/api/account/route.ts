@@ -16,7 +16,7 @@ export async function GET() {
       user,
       orders: orders.map((o) => ({
         orderNumber: o.number, date: o.createdAt, status: o.status, totalCents: o.totalCents, tracking: o.tracking,
-        lines: o.lines.map((l) => ({ productId: l.productId, qty: l.qty })),
+        lines: o.lines.map((l) => ({ productId: l.productId, qty: l.qty, option: l.option })),
       })),
     },
     { headers: { "Cache-Control": "no-store" } },

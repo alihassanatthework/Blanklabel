@@ -57,10 +57,16 @@ export function ShopMenuPanel() {
           </span>
         </span>
       </Link>
-      <Link href="/shop" className="col-span-4 -mt-2 inline-flex w-fit items-center gap-1.5 text-sm font-semibold text-navy-700">
-        <span className="link-underline">View all products</span>
-        <ArrowRight aria-hidden className="size-4" />
-      </Link>
+      <div className="col-span-4 -mt-2 flex flex-wrap gap-x-8 gap-y-2">
+        <Link href="/shop" className="inline-flex w-fit items-center gap-1.5 text-sm font-semibold text-navy-700">
+          <span className="link-underline">View all products</span>
+          <ArrowRight aria-hidden className="size-4" />
+        </Link>
+        <Link href="/bulk" className="inline-flex w-fit items-center gap-1.5 text-sm font-semibold text-navy-700">
+          <span className="link-underline">Bulk &amp; Business case pricing</span>
+          <ArrowRight aria-hidden className="size-4" />
+        </Link>
+      </div>
     </div>
   );
 }

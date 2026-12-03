@@ -9,8 +9,8 @@ import { ProductVisual, visualProps } from "@/components/product/ProductVisual";
 import { AnimatedNumber } from "@/components/ui/AnimatedNumber";
 import { Button } from "@/components/ui/Button";
 import { Stepper } from "@/components/ui/Stepper";
-import { cartTotals, lineTotal, perLabel, tierFor } from "@/lib/pricing";
-import { useCart } from "@/lib/store/cart";
+import { cartTotals, lineOption, linePrice, optionPerLabel } from "@/lib/pricing";
+import { lineKey, useCart } from "@/lib/store/cart";
 import { fetchQuote, useServerQuote } from "@/lib/store/quote";
 import { cn, money, perLabelMoney } from "@/lib/utils";
 import type { OrderLine, Product } from "@/types";
@@ -41,7 +41,8 @@ export function useCartTotals(opts: { delivery?: "ground" | "expedited"; state?:
       toast.error(`${promoBad.code}: ${promoBad.message}`);
     }
   }, [promoBad, setPromo]);
-  const stock: Record<string, StockInfo> = Object.fromEntries((quote?.lines ?? []).map((l) => [l.productId, { available: l.available, ok: l.ok }]));
+  // Keyed by line (product + option); availability is in the product's base unit (sheets, cases, ...).
+  const stock: Record<string, StockInfo> = Object.fromEntries((quote?.lines ?? []).map((l) => [lineKey(l), { available: l.available, ok: l.ok }]));
   return {
     lines,
     promo: quote?.promo?.valid ? quote.promo.code : null,
@@ -61,7 +62,7 @@ export function useCartTotals(opts: { delivery?: "ground" | "expedited"; state?:
 export function CartLine({ line, compact, stock }: { line: OrderLine & { product: Product }; compact?: boolean; stock?: StockInfo }) {
   const { setQty, remove, restore } = useCart();
   const p = line.product;
-  const tier = tierFor(p, line.qty);
+  const option = lineOption(p, line.option);
   return (
     <li className="flex gap-3 py-4">
       <Link href={`/product/${p.slug}`} className="w-20 shrink-0 self-start rounded-[10px] border border-line bg-bg p-1.5">
@@ -74,9 +75,9 @@ export function CartLine({ line, compact, stock }: { line: OrderLine & { product
           </Link>
           <button
             type="button"
-            aria-label={`Remove ${p.shortName}`}
+            aria-label={`Remove ${p.shortName}, ${option.label}`}
             onClick={() => {
-              const removed = remove(p.id);
+              const removed = remove(p.id, line.option);
               if (removed)
                 toast("Removed from cart", {
                   description: p.shortName,
@@ -90,17 +91,23 @@ export function CartLine({ line, compact, stock }: { line: OrderLine & { product
           </button>
         </div>
         <p className="mt-0.5 text-[13px] text-ink-600">
-          {tier.label} pricing · <span className="tabular-nums">{perLabelMoney(perLabel(p, line.qty))}</span> / label
+          {/* Option shown with the live store's wording, e.g. "Sheet Quantity: 500 Sheets" */}
+          <span className="font-medium text-ink-900">
+            {p.optionName}: {option.label}
+          </span>{" "}
+          · {money(option.price)} each · <span className="tabular-nums">{perLabelMoney(optionPerLabel(p, option))}</span> / label
         </p>
         {stock && !stock.ok && (
           <p role="alert" className="mt-1.5 flex items-center gap-1.5 text-[13px] font-medium text-danger">
             <AlertTriangle aria-hidden className="size-3.5" />
-            {stock.available > 0 ? `Only ${stock.available} in stock - lower the quantity` : "Sold out - remove to continue"}
+            {stock.available > 0
+              ? `Only ${stock.available.toLocaleString("en-US")} ${p.unitName}s in stock - lower the quantity`
+              : "Sold out - remove to continue"}
           </p>
         )}
         <div className="mt-2.5 flex items-center justify-between gap-3">
-          <Stepper size="sm" value={line.qty} onChange={(v) => setQty(p.id, v)} label={`Quantity of ${p.shortName}`} />
-          <AnimatedNumber value={lineTotal(p, line.qty)} format={money} className="text-[15px] font-semibold text-navy-900" />
+          <Stepper size="sm" value={line.qty} onChange={(v) => setQty(p.id, line.option, v)} label={`Quantity of ${p.shortName}, ${option.label}`} />
+          <AnimatedNumber value={linePrice(p, line.qty, line.option)} format={money} className="text-[15px] font-semibold text-navy-900" />
         </div>
       </div>
     </li>

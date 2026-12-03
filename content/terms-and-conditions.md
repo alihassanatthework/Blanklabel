@@ -4,7 +4,7 @@ By using BlankLabels.com and placing an order you agree to these terms. This pag
 
 ## Orders and pricing
 
-Prices are shown per pack, stack, roll or case with the per-label price alongside. Quantity tier discounts apply automatically in your cart. We may cancel an order if a pricing error occurs, and will notify you if we do.
+Prices are shown for each quantity option (for example 500 sheets or 1 case) with the per-label price alongside. We may cancel an order if a pricing error occurs, and will notify you if we do.
 
 ## Price Beat Promise
 

@@ -61,7 +61,7 @@ export function BoughtTogether({ product, companions }: { product: Product; comp
           <Button
             disabled={picked.length === 0}
             onClick={() => {
-              addMany(picked.map((p) => ({ productId: p.id, qty: p.tiers[0].minQty })));
+              addMany(picked.map((p) => ({ productId: p.id, qty: 1, option: p.tiers[0].minQty })));
               setCartOpen(true);
             }}
           >

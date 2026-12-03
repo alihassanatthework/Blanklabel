@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Builds data/products.json from the client's product spreadsheet.
+"""Builds data/catalogue-import.json (then run scripts/merge-catalogue.mjs) from the client's product spreadsheet.
 
 Usage:  python scripts/import_catalogue.py "<path to Blank lable data .xlsx>"
 Needs:  pip install openpyxl
@@ -20,7 +20,7 @@ from pathlib import Path
 import openpyxl
 
 SRC = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(r"C:\Users\pc\Downloads\Blank lable data .xlsx")
-OUT = Path(__file__).resolve().parent.parent / "data" / "products.json"
+OUT = Path(__file__).resolve().parent.parent / "data" / "catalogue-import.json"
 
 PREFIX = {
     "BL-DTF": ("direct-thermal-fanfold", "fanfold", "direct-thermal"),

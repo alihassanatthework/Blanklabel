@@ -3,17 +3,19 @@
 import { cn, money, perLabelMoney } from "@/lib/utils";
 import type { PriceTier } from "@/types";
 
-/** Tier cards (radio group): units, total and per-label price, 'Save N%' vs the first tier. */
+/** Option cards (radio group), the live store's option list made visual: option, its price, per-label price, 'Save N%' vs the smallest option. */
 export function QuantityTierSelector({
   tiers,
   value,
   onChange,
   labelsPerUnit,
+  labelledBy,
 }: {
   tiers: PriceTier[];
   value: number;
-  onChange: (qty: number) => void;
+  onChange: (units: number) => void;
   labelsPerUnit: number;
+  labelledBy?: string;
 }) {
   let activeIdx = 0;
   tiers.forEach((t, i) => {
@@ -21,7 +23,12 @@ export function QuantityTierSelector({
   });
   const move = (i: number) => onChange(tiers[(i + tiers.length) % tiers.length].minQty);
   return (
-    <div role="radiogroup" aria-label="Quantity tier" className="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
+    <div
+      role="radiogroup"
+      aria-labelledby={labelledBy}
+      aria-label={labelledBy ? undefined : "Quantity option"}
+      className="grid grid-cols-2 gap-2.5 sm:grid-cols-4"
+    >
       {tiers.map((t, i) => {
         const active = i === activeIdx;
         const save = 1 - t.unitPrice / tiers[0].unitPrice;

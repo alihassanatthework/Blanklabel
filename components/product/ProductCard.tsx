@@ -13,7 +13,7 @@ import { useCart } from "@/lib/store/cart";
 import { useCompare } from "@/lib/store/compare";
 import { useHydrated, useUi } from "@/lib/store/ui";
 import { useWishlist } from "@/lib/store/wishlist";
-import { cn, formatInt, formatSize, perLabelMoney } from "@/lib/utils";
+import { cn, formatInt, formatSize, perLabelMoney, labelsPer } from "@/lib/utils";
 import type { Product } from "@/types";
 import { CompatibilityChips } from "./CompatibilityChips";
 import { ProductVisual, visualProps } from "./ProductVisual";
@@ -36,7 +36,7 @@ export function ProductCard({
   const compact = variant === "compact";
 
   const addToCart = () => {
-    add(p.id, p.tiers[0].minQty);
+    add(p.id, 1, p.tiers[0].minQty);
     setCartOpen(true);
   };
 
@@ -107,7 +107,7 @@ export function ProductCard({
               <span className="text-lg font-bold text-action-600 tabular-nums">{perLabelMoney(fromPerLabel(p))}</span> / label
             </p>
             <p className="text-xs text-ink-600">
-              {formatInt(p.labelsPerUnit)} labels per {p.unitName}
+              {labelsPer(p)}
             </p>
           </div>
           <Button size="sm" onClick={addToCart} className="relative z-10 shrink-0" aria-label={`Add ${p.shortName} to cart`}>

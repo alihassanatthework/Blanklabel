@@ -1,5 +1,6 @@
 "use client";
 
+import { lineKey } from "@/lib/store/cart";
 import { ShoppingCart } from "lucide-react";
 import { ButtonLink } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
@@ -29,7 +30,7 @@ export function CartPageView() {
         <FreeShippingNote className="mt-5" />
         <ul className="divide-y divide-line">
           {lines.map((l) => (
-            <CartLine key={l.productId} line={l} stock={stock[l.productId]} />
+            <CartLine key={lineKey(l)} line={l} stock={stock[lineKey(l)]} />
           ))}
         </ul>
       </Card>

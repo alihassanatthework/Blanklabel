@@ -8,35 +8,41 @@ import { AnimatePresence } from "motion/react";
 import { Suspense, useEffect, useRef, useState } from "react";
 import { Button } from "@/components/ui/Button";
 import { Stepper } from "@/components/ui/Stepper";
-import { lineTotal } from "@/lib/pricing";
+import { lineOption, optionsOf } from "@/lib/pricing";
 import { toggleCompare, toggleWishlist } from "@/lib/store/actions";
 import { useCart } from "@/lib/store/cart";
 import { useCompare } from "@/lib/store/compare";
 import { flyToCart, useHydrated, useUi } from "@/lib/store/ui";
 import { useWishlist } from "@/lib/store/wishlist";
-import { cn, formatInt, money } from "@/lib/utils";
+import { cn, labelsPer, money } from "@/lib/utils";
 import type { Product, SiteConfig } from "@/types";
 import { PriceBlock } from "./PriceBlock";
 import { QuantityTierSelector } from "./QuantityTierSelector";
 
 export function BuyBox(props: { product: Product; site: SiteConfig }) {
   return (
-    <Suspense fallback={<BuyBoxInner {...props} initialQty={props.product.tiers[0].minQty} />}>
+    <Suspense fallback={<BuyBoxInner {...props} initialOption={props.product.tiers[0].minQty} />}>
       <QtyFromUrl {...props} />
     </Suspense>
   );
 }
 
-/** ?qty= preselects a tier. */
+/** ?option= (or the older ?qty=) preselects an option by its size, e.g. ?option=500 for "500 Sheets". */
 function QtyFromUrl(props: { product: Product; site: SiteConfig }) {
   const sp = useSearchParams();
-  const q = Number(sp.get("qty"));
-  const initial = Number.isFinite(q) && q >= 1 ? Math.min(10_000, Math.floor(q)) : props.product.tiers[0].minQty;
-  return <BuyBoxInner key={initial} {...props} initialQty={initial} />;
+  const wanted = Number(sp.get("option") ?? sp.get("qty"));
+  const initial = lineOption(props.product, Number.isFinite(wanted) ? wanted : undefined).units;
+  return <BuyBoxInner key={initial} {...props} initialOption={initial} />;
 }
 
-function BuyBoxInner({ product: p, site, initialQty }: { product: Product; site: SiteConfig; initialQty: number }) {
-  const [qty, setQty] = useState(initialQty);
+/**
+ * Same sequence as the live store: choose the option ("Sheet Quantity: 500 Sheets"), see its price,
+ * set the quantity, Add to Cart - with per-label prices and savings shown on every option.
+ */
+function BuyBoxInner({ product: p, site, initialOption }: { product: Product; site: SiteConfig; initialOption: number }) {
+  const [optionUnits, setOptionUnits] = useState(initialOption);
+  const [qty, setQty] = useState(1);
+  const option = lineOption(p, optionUnits);
   const [added, setAdded] = useState(false);
   const [barVisible, setBarVisible] = useState(false);
   const btnRef = useRef<HTMLButtonElement>(null);
@@ -57,11 +63,12 @@ function BuyBoxInner({ product: p, site, initialQty }: { product: Product; site:
       alive = false;
     };
   }, [p.id]);
-  const inCart = useCart((s) => s.lines.find((l) => l.productId === p.id)?.qty ?? 0);
-  const tooMany = avail !== null && qty + inCart > avail;
+  // Stock is in base units (sheets, cases ...), shared by every option of this product already in the cart.
+  const inCart = useCart((s) => s.lines.filter((l) => l.productId === p.id).reduce((n, l) => n + lineOption(p, l.option).units * l.qty, 0));
+  const tooMany = avail !== null && option.units * qty + inCart > avail;
 
   const addToCart = (from: HTMLElement | null) => {
-    add(p.id, qty);
+    add(p.id, qty, option.units);
     setAdded(true);
     flyToCart(from);
     setTimeout(() => setCartOpen(true), 450);
@@ -86,18 +93,30 @@ function BuyBoxInner({ product: p, site, initialQty }: { product: Product; site:
   return (
     <div>
       <div className="border-t border-dashed border-line pt-6">
-        <p className="mb-3 text-sm font-semibold text-navy-900">
-          Choose a quantity <span className="font-normal text-ink-600">({formatInt(p.labelsPerUnit)} labels per {p.unitName})</span>
+        <p id="option-label" className="mb-3 text-sm font-semibold text-navy-900">
+          {p.optionName}{" "}
+          <span className="font-normal text-ink-600">
+            ({labelsPer(p)})
+          </span>
         </p>
-        <QuantityTierSelector tiers={p.tiers} value={qty} onChange={setQty} labelsPerUnit={p.labelsPerUnit} />
+        <QuantityTierSelector
+          tiers={p.tiers}
+          value={optionUnits}
+          onChange={setOptionUnits}
+          labelsPerUnit={p.labelsPerUnit}
+          labelledBy="option-label"
+        />
       </div>
 
       <div className="mt-6">
-        <PriceBlock product={p} qty={qty} />
+        <PriceBlock product={p} option={option} qty={qty} onChooseOption={setOptionUnits} />
       </div>
 
-      <div className="mt-6 flex flex-wrap items-center gap-3">
-        <Stepper value={qty} onChange={setQty} label={`Number of ${p.unitName}s`} />
+      <div className="mt-6 flex flex-wrap items-end gap-3">
+        <div>
+          <p className="mb-1.5 text-sm font-medium text-navy-900">Quantity</p>
+          <Stepper value={qty} onChange={setQty} max={99} label={`Quantity of ${option.label}`} />
+        </div>
         <Button ref={btnRef} onClick={(e) => addToCart(e.currentTarget)} disabled={tooMany} className="min-w-[180px] flex-1 overflow-hidden" aria-live="polite">
           <AnimatePresence mode="wait" initial={false}>
             {added ? (
@@ -135,13 +154,13 @@ function BuyBoxInner({ product: p, site, initialQty }: { product: Product; site:
       </div>
 
       {avail !== null && (
-        <p role="status" className={cn("mt-3 text-sm font-medium", avail === 0 ? "text-danger" : avail <= 25 || tooMany ? "text-action-600" : "text-teal-600")}>
+        <p role="status" className={cn("mt-3 text-sm font-medium", avail === 0 ? "text-danger" : tooMany || avail < (optionsOf(p).at(-1)?.units ?? 0) ? "text-action-600" : "text-teal-600")}>
           {avail === 0
             ? "Sold out"
             : tooMany
-              ? `Only ${avail} available${inCart ? ` (${inCart} already in your cart)` : ""} - lower the quantity`
-              : avail <= 25
-                ? `Only ${avail} left in stock`
+              ? `Only ${avail.toLocaleString("en-US")} ${p.unitName}s available${inCart ? ` (${inCart.toLocaleString("en-US")} already in your cart)` : ""} - lower the quantity`
+              : avail < (optionsOf(p).at(-1)?.units ?? 0)
+                ? `Only ${avail.toLocaleString("en-US")} ${p.unitName}s left in stock`
                 : "In stock - ships from Charlotte, NC"}
         </p>
       )}
@@ -173,7 +192,7 @@ function BuyBoxInner({ product: p, site, initialQty }: { product: Product; site:
           <div className="min-w-0 flex-1">
             <p className="truncate text-sm font-semibold text-navy-900">{p.shortName}</p>
             <p className="text-sm text-ink-600 tabular-nums">
-              {qty} × {p.unitName} · <span className="font-bold text-navy-900">{money(lineTotal(p, qty))}</span>
+              {qty} × {option.label} · <span className="font-bold text-navy-900">{money(option.price * qty)}</span>
             </p>
           </div>
           <Button size="sm" disabled={tooMany} onClick={(e) => addToCart(e.currentTarget)}>

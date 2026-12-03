@@ -2,7 +2,7 @@
 //   npx tsx --conditions=react-server --env-file=.env.local scripts/sync-catalogue.mts [--dry-run] [--stock=<units per product>]
 // - Products in the file are inserted or updated by SKU (existing stock levels are kept).
 // - Products in the database but NOT in the file are removed (their open reservations are released first).
-// - New products get stock from --stock, else SEED_STOCK, else a dev default (packs 4000, cases 250). In production use
+// - New products get stock from --stock, else SEED_STOCK, else a dev default (250 of the smallest option). In production use
 //   --stock=0 (or leave stock at 0) and enter real quantities in Admin > Inventory.
 import { readFileSync } from "node:fs";
 import { getDb } from "../lib/server/db";
@@ -12,11 +12,11 @@ const dry = process.argv.includes("--dry-run");
 const stockArg = process.argv.find((a) => a.startsWith("--stock="))?.split("=")[1];
 const products = JSON.parse(readFileSync(new URL("../data/products.json", import.meta.url), "utf8")) as Product[];
 const prod = process.env.NODE_ENV === "production";
+// Stock is held in base units (sheets, cases ...); the count is in units of the product's smallest option (default 250).
 const defaultStock = (p: Product) => {
   const v = stockArg ?? process.env.SEED_STOCK?.trim();
-  if (v !== undefined && v !== "") return Number(v);
-  if (prod) return 0;
-  return p.unitName === "pack" ? 4000 : 250;
+  const n = v !== undefined && v !== "" ? Number(v) : prod ? 0 : 250;
+  return n * p.tiers[0].minQty;
 };
 
 const db = await getDb();
