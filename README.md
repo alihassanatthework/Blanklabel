@@ -28,8 +28,8 @@ Set `DEMO_NOINDEX=false` at build and start time to turn indexing on (for SEO au
 
 | Path | What |
 | --- | --- |
-| `data/*.json` | Mock catalogue and content: `products.json` (16), `categories.json` (8), `printers.json`, `materials.json`, `faqs.json`, `reviews.json`, `news.json`, `account.json`, `site.json` |
-| `scripts/build-products.mjs` | Source table that generates `data/products.json` (`node scripts/build-products.mjs`) |
+| `data/*.json` | Catalogue and content: `products.json` (88 products from the client spreadsheet), `categories.json` (8), `printers.json`, `materials.json`, `faqs.json`, `reviews.json`, `news.json`, `account.json`, `site.json` |
+| `scripts/import_catalogue.py` → `scripts/normalize-catalogue.mjs` → `scripts/sync-catalogue.mts` | Spreadsheet → `data/products.json` (options in sheets or cases, live-store wording and verified prices) → database |
 | `content/*.md` | Policy pages; `{{tokens}}` are filled from `site.json` (shipping/returns values) |
 | `lib/data/` | **Data access layer** — the only way components read data |
 | `lib/pricing.ts` | Tier pricing: `tierFor`, `unitPrice`, `lineTotal`, `perLabel`, `savingsPct`, `nextTierNudge`, `fromPerLabel`, `cartTotals` |
@@ -77,7 +77,7 @@ Returning customers should recognise their store. These parts deliberately follo
 | Product options | A named dropdown per product: **Sheet Quantity** 25 / 50 / 100 / 250 / 500 / 1,000 / 2,000 / 6,000 Sheets, **Case Quantity** 1 Case / 2 Cases / 30 or 60 Cases on a Pallet; then Quantity; then Add to Cart | Same option names, option sets and order of steps, shown as cards with per-label price and savings. Each option has its exact price; the cart line stores the option (`option` = base units) and quantity, and the server prices `option price × quantity`. |
 | URLs | `/product/{slug}`, `/shop/category/...`, `/refund_returns`, `/wp-login.php`, `/my-account/...` | Live product slugs kept; old paths 301 to their pages (redirects table + `next.config.ts`). |
 
-Prices for eBay / PayPal Labels and the 2 x 1 direct thermal case are the live prices (`isDemoPrice: false`). Other products reuse the same option sets with assumed prices until the WooCommerce export is imported (plan F-01).
+Prices for eBay / PayPal Labels and the 2 x 1 direct thermal case are the live prices (`isDemoPrice: false`). The other products' option sets come from the client spreadsheet; their in-between option prices are estimates (`isDemoPrice: true`) until confirmed (plan F-01).
 Stock is counted in base units (sheets, stacks, rolls, cases). Migration 3 converts earlier pack-based data, saved carts and order lines.
 
 ## Production backend (P0 launch blockers, plan section 4)
