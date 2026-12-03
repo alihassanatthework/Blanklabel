@@ -26,8 +26,6 @@ const CASE_SLUGS = [
   "2-x-1-direct-thermal-labels-on-1-cores-32-rolls-in-case",
 ];
 
-export const revalidate = 60;
-
 export default async function BulkPage() {
   const [site, ...items] = await Promise.all([getSiteConfig(), ...CASE_SLUGS.map(getProductBySlug)]);
   const products = items.filter((p): p is Product => !!p);

@@ -10,8 +10,6 @@ export const metadata: Metadata = pageMetadata({
   path: "/printer-finder",
 });
 
-export const revalidate = 60;
-
 export default async function PrinterFinderPage() {
   const printers = await getPrinters();
   return (

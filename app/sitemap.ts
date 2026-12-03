@@ -3,8 +3,6 @@ import { SITE_URL } from "@/lib/config";
 import { getAllProducts, getCategories, getNews } from "@/lib/data";
 import { categoryHref } from "@/lib/data/categories";
 
-export const revalidate = 60;
-
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const [products, categories, news] = await Promise.all([getAllProducts(), getCategories(), getNews()]);
   const staticPaths = [
