@@ -7,7 +7,7 @@ import { ChevronDown, GitCompareArrows, Heart, Menu, Search, ShoppingCart } from
 import * as m from "motion/react-m";
 import { useReducedMotion } from "motion/react";
 import { useEffect, useRef, useState } from "react";
-import { NAV_LINKS } from "@/lib/nav";
+import { ABOUT_MENU, CONTACT_LINK, NAV_LINKS } from "@/lib/nav";
 import { useAuth } from "@/lib/store/auth";
 import { useCart } from "@/lib/store/cart";
 import { useCompare } from "@/lib/store/compare";
@@ -22,14 +22,14 @@ import { PrinterMenuPanel, ShopMenuPanel } from "./MegaMenu";
 const SearchOverlay = dynamic(() => import("./SearchOverlay").then((m) => m.SearchOverlay), { ssr: false });
 const MobileNav = dynamic(() => import("./MobileNav").then((m) => m.MobileNav), { ssr: false });
 
-type MenuId = "shop" | "printer";
+type MenuId = "shop" | "printer" | "about";
 
 export function Header() {
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState<MenuId | null>(null);
   const hoverTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const triggers = useRef<Record<MenuId, HTMLButtonElement | null>>({ shop: null, printer: null });
+  const triggers = useRef<Record<MenuId, HTMLButtonElement | null>>({ shop: null, printer: null, about: null });
   const panelRef = useRef<HTMLDivElement>(null);
   const navRef = useRef<HTMLElement>(null);
   const reduce = useReducedMotion();
@@ -121,8 +121,23 @@ export function Header() {
     } else if (e.key === "Escape") close(id);
   };
 
-  const menuButton = (id: MenuId, label: string) => (
-    <li className="relative" onMouseEnter={() => hoverOpen(id)} onMouseLeave={() => hoverOpen(null)}>
+  const navText = "text-[14px] font-medium whitespace-nowrap text-ink-900 hover:text-navy-700";
+
+  /**
+   * A menu item. With `href` the label is a real link (as on the live store, where "Shop" and
+   * "About" open their pages) and the chevron opens the menu; hover opens it too.
+   */
+  const menuItem = (id: MenuId, label: string, href?: string, dropdown?: React.ReactNode) => (
+    <li className="relative flex items-center" onMouseEnter={() => hoverOpen(id)} onMouseLeave={() => hoverOpen(null)}>
+      {href && (
+        <Link
+          href={href}
+          aria-current={pathname === href ? "page" : undefined}
+          className={cn("link-underline ml-2 inline-flex h-10 items-center", navText, open === id && "text-navy-700")}
+        >
+          {label}
+        </Link>
+      )}
       <button
         ref={(el) => {
           triggers.current[id] = el;
@@ -130,20 +145,42 @@ export function Header() {
         type="button"
         aria-expanded={open === id}
         aria-controls={`menu-${id}`}
+        aria-label={href ? `${label} menu` : undefined}
         onClick={() => setOpen(open === id ? null : id)}
         onKeyDown={(e) => onTriggerKey(e, id)}
         className={cn(
-          "flex h-10 items-center gap-1 rounded-md px-2 text-[14px] font-medium whitespace-nowrap xl:px-3 xl:text-[15px] text-ink-900 hover:text-navy-700",
+          "flex h-10 items-center gap-1 rounded-md",
+          href ? "mr-0.5 pl-0.5 pr-1 text-ink-600 hover:text-navy-700" : cn("px-2", navText),
           open === id && "text-navy-700",
         )}
       >
-        {label}
-        <ChevronDown
-          aria-hidden
-          className={cn("size-4 transition-transform duration-200", open === id && "rotate-180")}
-        />
+        {!href && label}
+        <ChevronDown aria-hidden className={cn("size-4 transition-transform duration-200", open === id && "rotate-180")} />
       </button>
+      {open === id && dropdown}
     </li>
+  );
+
+  const aboutDropdown = (
+    <m.div
+      ref={panelRef}
+      id="menu-about"
+      initial={{ opacity: 0, y: reduce ? 0 : 8 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.18 }}
+      onKeyDown={(e) => onPanelKey(e, "about")}
+      className="absolute top-full left-0 z-50 mt-1 w-56 rounded-[12px] border border-line bg-white p-2 shadow-lg"
+    >
+      <ul>
+        {ABOUT_MENU.map((l) => (
+          <li key={l.href}>
+            <Link href={l.href} className="flex min-h-10 items-center rounded-[8px] px-3 text-[14px] font-medium text-ink-900 hover:bg-navy-50 focus-visible:bg-navy-50">
+              {l.label}
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </m.div>
   );
 
   return (
@@ -164,23 +201,39 @@ export function Header() {
             <Logo />
           </Link>
 
-          <nav ref={navRef} aria-label="Main" className="ml-2 hidden xl:ml-4 flex-1 lg:block">
+          <nav ref={navRef} aria-label="Main" className="ml-1 hidden flex-1 lg:block">
             <ul className="flex items-center gap-0.5">
-              {menuButton("shop", "Shop")}
-              {menuButton("printer", "Shop by Printer")}
+              {/* Below xl the logo is the home link, to make room */}
+              <li className="hidden xl:block">
+                <Link href="/" aria-current={pathname === "/" ? "page" : undefined} className={cn("link-underline mx-2 inline-flex h-10 items-center", navText)}>
+                  Home
+                </Link>
+              </li>
+              {menuItem("shop", "Shop", "/shop")}
+              {menuItem("printer", "Shop by Printer")}
               {NAV_LINKS.map((l) => (
-                <li key={l.href}>
+                <li key={l.href} className={l.wideOnly ? "hidden xl:block" : undefined}>
                   <Link
                     href={l.href}
                     aria-current={pathname === l.href ? "page" : undefined}
-                    className="link-underline mx-2 inline-flex h-10 items-center text-[14px] font-medium whitespace-nowrap text-ink-900 hover:text-navy-700 xl:mx-3 xl:text-[15px]"
+                    className={cn("link-underline mx-2 inline-flex h-10 items-center", navText)}
                   >
                     {l.label}
                   </Link>
                 </li>
               ))}
+              {menuItem("about", "About", "/about", aboutDropdown)}
+              <li>
+                <Link
+                  href={CONTACT_LINK.href}
+                  aria-current={pathname === CONTACT_LINK.href ? "page" : undefined}
+                  className={cn("link-underline mx-2 inline-flex h-10 items-center", navText)}
+                >
+                  {CONTACT_LINK.label}
+                </Link>
+              </li>
             </ul>
-            {open && (
+            {(open === "shop" || open === "printer") && (
               <m.div
                 ref={panelRef}
                 id={`menu-${open}`}
@@ -215,7 +268,17 @@ export function Header() {
               <Heart aria-hidden className="size-5" strokeWidth={1.75} />
               {hydrated && wishCount > 0 && <CountBadge n={wishCount} tone="navy" />}
             </IconLink>
-            <IconButton id="cart-button" label={`Cart (${hydrated ? cartCount : 0} items)`} onClick={() => setCartOpen(true)}>
+            <IconButton
+              id="cart-button"
+              label={`Cart (${hydrated ? cartCount : 0} items)`}
+              onClick={() => setCartOpen(true)}
+              className="xl:w-auto xl:gap-1.5 xl:rounded-full xl:px-3"
+              after={
+                <span aria-hidden className="hidden text-[14px] font-medium whitespace-nowrap text-ink-900 tabular-nums xl:inline">
+                  {hydrated ? cartCount : 0} {(hydrated ? cartCount : 0) === 1 ? "Item" : "Items"}
+                </span>
+              }
+            >
               <ShoppingCart aria-hidden className="size-5" strokeWidth={1.75} />
               {hydrated && cartCount > 0 && (
                 <m.span
@@ -223,7 +286,7 @@ export function Header() {
                   initial={reduce ? false : { scale: 1 }}
                   animate={{ scale: [1, 1.25, 1] }}
                   transition={{ duration: 0.35 }}
-                  className="absolute -top-0.5 -right-0.5"
+                  className="absolute -top-2.5 -right-3 xl:hidden"
                 >
                   <CountBadge n={cartCount} tone="orange" static />
                 </m.span>
@@ -263,11 +326,13 @@ function IconButton({
   label,
   className,
   children,
+  after,
   ...props
-}: React.ButtonHTMLAttributes<HTMLButtonElement> & { label: string }) {
+}: React.ButtonHTMLAttributes<HTMLButtonElement> & { label: string; after?: React.ReactNode }) {
   return (
     <button type="button" aria-label={label} title={label} className={cn(iconCls, className)} {...props}>
-      {children}
+      <span className="relative flex items-center justify-center">{children}</span>
+      {after}
     </button>
   );
 }

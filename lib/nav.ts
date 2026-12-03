@@ -1,12 +1,28 @@
 import type { PrinterId } from "@/types";
 
-// Header navigation (spec 3: Header and navigation).
-export const NAV_LINKS = [
+// Header navigation. Mirrors the live store's menu (Home, Shop, About, My account, Contact Us)
+// so returning customers find things where they expect, plus the redesign's buying tools.
+export const NAV_LINKS: { label: string; href: string; wideOnly?: boolean }[] = [
   { label: "Custom Labels", href: "/custom-labels" },
-  { label: "Bulk & Business", href: "/bulk" },
+  // Shown from xl; below that it lives in the Shop menu (space).
+  { label: "Bulk & Business", href: "/bulk", wideOnly: true },
+];
+
+/** Live store: About is a dropdown holding News and Materials & Colors. */
+export const ABOUT_MENU = [
+  { label: "About Us", href: "/about" },
+  { label: "News", href: "/news" },
   { label: "Materials & Colors", href: "/materials-colors" },
-  { label: "About", href: "/about" },
-  { label: "Contact", href: "/contact" },
+];
+
+export const CONTACT_LINK = { label: "Contact Us", href: "/contact" };
+
+/** Live store: the My account menu lists Cart, Checkout, Wishlist and Compare. */
+export const ACCOUNT_LINKS = [
+  { label: "Cart", href: "/cart" },
+  { label: "Checkout", href: "/checkout" },
+  { label: "Wishlist", href: "/wishlist" },
+  { label: "Compare", href: "/compare" },
 ];
 
 /** One-line descriptions for the Shop mega menu. */
@@ -29,20 +45,21 @@ export const PRINTER_MENU: { id: PrinterId; label: string }[] = [
   { id: "laser-inkjet", label: "Laser/Inkjet" },
 ];
 
+// Footer columns follow the live store: Company / Shop / Contact (same links, same names).
 export const FOOTER_COMPANY = [
   { label: "About", href: "/about" },
   { label: "Materials & Colors", href: "/materials-colors" },
   { label: "News", href: "/news" },
-  { label: "Custom Labels", href: "/custom-labels" },
-  { label: "Bulk & Business", href: "/bulk" },
-  { label: "Contact", href: "/contact" },
-];
-
-export const FOOTER_HELP = [
-  { label: "My account", href: "/account" },
-  { label: "Cart", href: "/cart" },
-  { label: "Shipping and Deliveries", href: "/shipping" },
-  { label: "Returns and Refunds", href: "/returns" },
   { label: "Privacy Policy", href: "/privacy-policy" },
   { label: "Terms & Conditions", href: "/terms-and-conditions" },
+  { label: "Custom Labels", href: "/custom-labels" },
+  { label: "Bulk & Business", href: "/bulk" },
+];
+
+export const FOOTER_SHOP = [
+  { label: "Login / Register", href: "/login" },
+  { label: "My Account", href: "/account" },
+  { label: "Cart", href: "/cart" },
+  { label: "Returns and Refunds", href: "/returns" },
+  { label: "Shipping and Deliveries", href: "/shipping" },
 ];

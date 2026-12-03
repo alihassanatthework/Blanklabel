@@ -3,28 +3,38 @@ import { CreditCard, Flag, Mail, MapPin, Phone, Smartphone, Wallet } from "lucid
 import { LazyNewsletterForm } from "@/components/forms/LazyForms";
 import { getCategories, getSiteConfig } from "@/lib/data";
 import { categoryHref } from "@/lib/data/categories";
-import { FOOTER_COMPANY, FOOTER_HELP } from "@/lib/nav";
+import { FOOTER_COMPANY, FOOTER_SHOP } from "@/lib/nav";
 import { Logo } from "./Logo";
 
+const colCls = "lg:border-l lg:border-dashed lg:border-white/15 lg:pl-8";
+
+function ColTitle({ children }: { children: React.ReactNode }) {
+  return (
+    <h2 className="text-sm font-semibold tracking-[0.12em] uppercase" style={{ color: "rgb(255 255 255 / .6)" }}>
+      {children}
+    </h2>
+  );
+}
+
+function LinkList({ links }: { links: { label: string; href: string }[] }) {
+  return (
+    <ul className="mt-4 space-y-2.5">
+      {links.map((l) => (
+        <li key={l.href + l.label}>
+          <Link href={l.href} className="link-underline text-[15px] text-white/85 hover:text-white">
+            {l.label}
+          </Link>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+/** Columns and link names follow the live store (Company / Shop / Contact) so returning customers find them; Products is new. */
 export async function Footer() {
   const [site, categories] = await Promise.all([getSiteConfig(), getCategories()]);
   const leaves = categories.filter((c) => !c.isGroup);
-  const col = (title: string, links: { label: string; href: string }[]) => (
-    <div>
-      <h2 className="text-sm font-semibold tracking-[0.12em] text-white/60 uppercase" style={{ color: "rgb(255 255 255 / .6)" }}>
-        {title}
-      </h2>
-      <ul className="mt-4 space-y-2.5">
-        {links.map((l) => (
-          <li key={l.href}>
-            <Link href={l.href} className="link-underline text-[15px] text-white/85 hover:text-white">
-              {l.label}
-            </Link>
-          </li>
-        ))}
-      </ul>
-    </div>
-  );
+  const addressLine = `${site.address.line1}, ${site.address.city}, ${site.address.state} ${site.address.zip}`;
 
   return (
     <footer className="bg-navy-900 text-white">
@@ -41,50 +51,76 @@ export async function Footer() {
         </div>
       </section>
 
-      <div className="container-x grid gap-10 py-14 md:grid-cols-2 lg:grid-cols-[1.4fr_auto_1fr_auto_1fr_auto_1fr] lg:gap-8">
+      <div className="container-x grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-[1.3fr_1fr_1fr_1.2fr_1fr] lg:gap-8">
         <div>
           <Logo invert />
           <p className="mt-4 max-w-xs text-[15px] text-white/75">
-            Blank and custom labels, manufactured in Charlotte, NC and shipped free across the US.
+            Quality blank and printed labels, made in the USA to help your business grow.
           </p>
-          <address className="mt-5 space-y-2.5 text-[15px] text-white/85 not-italic">
-            <p className="flex gap-2.5">
-              <MapPin aria-hidden className="mt-1 size-4 shrink-0 text-white/60" />
-              <span>
-                {site.address.line1}
-                <br />
-                {site.address.city}, {site.address.state} {site.address.zip}
-              </span>
-            </p>
-            <p>
-              <a href={site.phoneHref} className="flex items-center gap-2.5 hover:text-white">
+        </div>
+
+        <div className={colCls}>
+          <ColTitle>Company</ColTitle>
+          <LinkList links={FOOTER_COMPANY} />
+        </div>
+
+        <div className={colCls}>
+          <ColTitle>Shop</ColTitle>
+          <LinkList links={FOOTER_SHOP} />
+        </div>
+
+        {/* id="contact": the live store's "Contact Us" menu item pointed at #contact */}
+        <div id="contact" className={`${colCls} scroll-mt-24`}>
+          <ColTitle>Contact</ColTitle>
+          <address className="mt-4 space-y-4 text-[15px] text-white/85 not-italic">
+            <div>
+              <p className="text-xs font-semibold tracking-wide text-white/60 uppercase">Address</p>
+              <a
+                href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(addressLine)}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-1 flex gap-2.5 hover:text-white"
+              >
+                <MapPin aria-hidden className="mt-1 size-4 shrink-0 text-white/60" />
+                <span>
+                  {site.name}
+                  <br />
+                  {site.address.line1}
+                  <br />
+                  {site.address.city}, {site.address.state} {site.address.zip}
+                  <br />
+                  {site.address.country}
+                  <span className="sr-only"> (opens Google Maps)</span>
+                </span>
+              </a>
+            </div>
+            <div>
+              <p className="text-xs font-semibold tracking-wide text-white/60 uppercase">Phone</p>
+              <a href={site.phoneHref} className="mt-1 flex items-center gap-2.5 hover:text-white">
                 <Phone aria-hidden className="size-4 text-white/60" />
                 {site.phone}
               </a>
-            </p>
-            <p>
-              <a href={`mailto:${site.email}`} className="flex items-center gap-2.5 hover:text-white">
+            </div>
+            <div>
+              <p className="text-xs font-semibold tracking-wide text-white/60 uppercase">E-Mail</p>
+              <a href={`mailto:${site.email}`} className="mt-1 flex items-center gap-2.5 hover:text-white">
                 <Mail aria-hidden className="size-4 text-white/60" />
                 {site.email}
               </a>
-            </p>
+            </div>
           </address>
         </div>
-        <div aria-hidden className="perforation-v hidden lg:block" />
-        {col(
-          "Shop",
-          leaves.map((c) => ({ label: c.name, href: categoryHref(c) })),
-        )}
-        <div aria-hidden className="perforation-v hidden lg:block" />
-        {col("Company", FOOTER_COMPANY)}
-        <div aria-hidden className="perforation-v hidden lg:block" />
-        {col("Help", FOOTER_HELP)}
+
+        <div className={colCls}>
+          <ColTitle>Products</ColTitle>
+          <LinkList links={[{ label: "All products", href: "/shop" }, ...leaves.map((c) => ({ label: c.name, href: categoryHref(c) }))]} />
+        </div>
       </div>
 
       <div className="border-t border-white/10">
         <div className="container-x flex flex-col gap-4 py-6 text-sm text-white/65 md:flex-row md:items-center md:justify-between">
           <p>
-            © {new Date().getFullYear()} {site.name}. All rights reserved. · Website demo
+            © {new Date().getFullYear()} {site.name}. All rights reserved.
           </p>
           <div className="flex flex-wrap items-center gap-2" aria-label="Accepted payment methods">
             {[
