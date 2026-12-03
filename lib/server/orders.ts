@@ -89,6 +89,8 @@ export class CheckoutError extends Error {
  * If any line is short, nothing is reserved and nothing is created.
  */
 export async function createPendingOrder(input: CheckoutInput, userId: string | null): Promise<{ order: OrderRow; quote: Quote }> {
+  // Free stock held by abandoned checkouts first: on Vercel Hobby the expiry cron can only run once a day.
+  await expireStaleOrders().catch(() => {});
   const db = await getDb();
   const settings = await getSettings(db);
   try {
