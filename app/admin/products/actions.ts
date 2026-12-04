@@ -59,7 +59,7 @@ export async function saveProductFull(fd: FormData) {
 
   const imageId = Number(fd.get("image_id")) || null;
   const gallery = str(fd, "gallery", 400).split(",").map(Number).filter(Boolean);
-  const images = [imageId, ...gallery].filter((x): x is number => !!x).map((id) => `/media/${id}/large`);
+  const images = [imageId, ...gallery].filter((x): x is number => !!x).map((id) => `/media/${id}`); // originals (full quality); cards/thumbnails pick a smaller size via mediaSize()
 
   const seo: Record<string, unknown> = {};
   for (const k of ["title", "description", "focus", "canonical", "ogTitle", "ogDescription", "ogImage"]) { const v = str(fd, `seo_${k}`, 400); if (v) seo[k] = v; }

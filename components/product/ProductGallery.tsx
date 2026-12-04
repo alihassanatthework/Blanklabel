@@ -3,7 +3,7 @@
 import * as m from "motion/react-m";
 import { AnimatePresence } from "motion/react";
 import { useState } from "react";
-import { cn } from "@/lib/utils";
+import { cn, mediaSize } from "@/lib/utils";
 import type { Product } from "@/types";
 import { ProductVisual, visualProps } from "./ProductVisual";
 
@@ -21,14 +21,14 @@ export function ProductGallery({ product: p }: { product: Product }) {
       <div className="lg:sticky lg:top-[100px]">
         <div className="relative mx-auto max-w-md overflow-hidden rounded-[20px] border border-line bg-white p-4 lg:max-w-none">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={p.images[img]} alt={p.name} className="mx-auto max-h-[520px] w-full object-contain" />
+          <img src={mediaSize(p.images[img], "full")} alt={`${p.name} - image ${img + 1}`} className="mx-auto max-h-[520px] w-full object-contain" />
         </div>
         {p.images.length > 1 && (
           <div className="mx-auto mt-3 grid max-w-md grid-cols-4 gap-3 lg:max-w-none" role="group" aria-label="Product photos">
             {p.images.map((src, i) => (
               <button key={src} type="button" aria-pressed={img === i} onClick={() => setImg(i)} className={cn("rounded-[12px] border-[1.5px] bg-white p-1", img === i ? "border-navy-700" : "border-line")}>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={src.replace(/\/large$/, "") + "/thumb"} alt="" className="aspect-square w-full object-cover" />
+                <img src={mediaSize(src, "thumb")} alt="" loading="lazy" className="aspect-square w-full object-cover" />
               </button>
             ))}
           </div>

@@ -1,6 +1,6 @@
 // Syncs data/products.json into the database (products + inventory rows). Safe to re-run.
 //   npx tsx --conditions=react-server --env-file=.env.local scripts/sync-catalogue.mts [--dry-run] [--stock=<units per product>]
-// - Products in the file are inserted or updated by SKU (existing stock levels are kept).
+// - Products in the file are inserted or updated by SKU (existing stock levels and product photos are kept).
 // - Products in the database but NOT in the file are removed (their open reservations are released first).
 // - Run scripts/normalize-catalogue.mjs first (the importer writes 25-sheet packs; the store counts sheets).
 // - New products get stock from --stock, else SEED_STOCK, else a dev default (4,000 smallest options, cases 250). In production use
@@ -37,7 +37,7 @@ await db.tx(async (t) => {
   for (const p of products) {
     await t.query(
       `insert into products(id, sku, slug, category_id, status, data) values($1,$2,$3,$4,'published',$5::jsonb)
-       on conflict (sku) do update set id = excluded.id, slug = excluded.slug, category_id = excluded.category_id, data = excluded.data, updated_at = now()`,
+       on conflict (sku) do update set id = excluded.id, slug = excluded.slug, category_id = excluded.category_id, data = excluded.data || case when products.data ? 'images' then jsonb_build_object('images', products.data->'images') else '{}'::jsonb end, updated_at = now()`,
       [p.id, p.sku, p.slug, p.categoryId, JSON.stringify(p)],
     );
   }

@@ -1,3 +1,4 @@
+import { mediaSize } from "@/lib/utils";
 import Link from "next/link";
 import { Badge, DataTable, Notice, PageHead, QuickEdit, RowActions, StatusBadge, btn, field, input } from "@/components/admin/kit";
 import { Confirm } from "@/components/admin/Confirm";
@@ -60,7 +61,7 @@ export default async function ProductsPage({ searchParams }: { searchParams: Pro
           <select name="stock" defaultValue={stock} className={field} aria-label="Stock"><option value="">Any stock</option><option value="in">In stock</option><option value="low">Low stock</option><option value="out">Out of stock</option></select>
         </>}
         cols={[
-          { key: "img", label: "", fixed: true, render: (r) => (r.data.images?.[0] ? /* eslint-disable-next-line @next/next/no-img-element */ <img src={r.data.images[0].replace(/\/large$/, "/thumb")} alt="" className="size-10 rounded object-cover" /> : <span className="block size-10 rounded bg-navy-50" />) },
+          { key: "img", label: "", fixed: true, render: (r) => (r.data.images?.[0] ? /* eslint-disable-next-line @next/next/no-img-element */ <img src={mediaSize(r.data.images[0], "thumb")} alt="" className="size-10 rounded object-cover" /> : <span className="block size-10 rounded bg-navy-50" />) },
           { key: "name", label: "Name", sort: "name", fixed: true, render: (r) => (
             <div>
               <Link href={`/admin/products/${r.id}`} className="font-semibold text-navy-900 hover:underline">{r.data.name}</Link>{r.admin.type && r.admin.type !== "simple" && <Badge tone="blue">{r.admin.type}</Badge>}

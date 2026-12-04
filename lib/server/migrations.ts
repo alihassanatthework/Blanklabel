@@ -548,4 +548,24 @@ export const MIGRATIONS: string[] = [
     add column created_by uuid;
   create index on orders(lower(email));
   `,
+  // Product image inventory: which media item is the primary thumbnail / an additional image of which SKU (and colour or pack
+  // variant). Filled by scripts/import-product-images.mts from the "Organized by SKU" folders. media.sha1 lets identical files
+  // (shared across SKUs) be stored once.
+  `
+  alter table media add column sha1 text;
+  create index on media(sha1);
+  create table product_images (
+    id bigserial primary key,
+    sku text not null,
+    variant text not null default '',
+    role text not null check (role in ('primary','additional')),
+    position int not null default 0,
+    media_id bigint not null references media(id) on delete cascade,
+    source_path text not null,
+    created_at timestamptz not null default now(),
+    unique (sku, variant, source_path)
+  );
+  create index on product_images(sku);
+  create index on product_images(media_id);
+  `,
 ];

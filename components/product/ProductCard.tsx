@@ -13,7 +13,7 @@ import { useCart } from "@/lib/store/cart";
 import { useCompare } from "@/lib/store/compare";
 import { useHydrated, useUi } from "@/lib/store/ui";
 import { useWishlist } from "@/lib/store/wishlist";
-import { cn, formatInt, formatSize, perLabelMoney, labelsPer } from "@/lib/utils";
+import { cn, mediaSize, formatInt, formatSize, perLabelMoney, labelsPer } from "@/lib/utils";
 import type { Product } from "@/types";
 import { CompatibilityChips } from "./CompatibilityChips";
 import { ProductVisual, visualProps } from "./ProductVisual";
@@ -50,7 +50,7 @@ export function ProductCard({
         <div className="transition-transform duration-[220ms] motion-safe:group-hover:scale-[1.04]">
           {p.images?.[0] ? (
             // eslint-disable-next-line @next/next/no-img-element
-            <img src={p.images[0]} alt={p.name} loading="lazy" className="mx-auto aspect-[4/3] w-full object-contain" />
+            <img src={mediaSize(p.images[0], "large")} alt={p.name} loading="lazy" className="mx-auto aspect-[4/3] w-full object-contain" />
           ) : (
             <ProductVisual {...visualProps(p)} size={compact ? "sm" : "md"} />
           )}

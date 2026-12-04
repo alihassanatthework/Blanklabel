@@ -31,3 +31,13 @@ export const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 /** "1 label per sheet" / "500 labels per stack". */
 export const labelsPer = (p: { labelsPerUnit: number; unitName: string }) =>
   `${formatInt(p.labelsPerUnit)} ${p.labelsPerUnit === 1 ? "label" : "labels"} per ${p.unitName}`;
+
+/**
+ * A media-library URL at another size: "/media/12" (original, full quality) -> "/media/12/large" etc.
+ * Non-media URLs are returned unchanged.
+ */
+export const mediaSize = (src: string, size: "full" | "large" | "medium" | "thumb") => {
+  const m = /^\/media\/(\d+)(?:\/(?:large|medium|thumb))?$/.exec(src);
+  if (!m) return src;
+  return size === "full" ? `/media/${m[1]}` : `/media/${m[1]}/${size}`;
+};

@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { getDb } from "@/lib/server/db";
-import { buf } from "@/lib/server/media";
+import { buf, isWebp } from "@/lib/server/media";
 
 export const runtime = "nodejs";
 
@@ -18,8 +18,10 @@ export async function GET(_req: Request, ctx: { params: Promise<{ id: string; si
   const r = rows[0];
   if (!r) return new NextResponse("Not found", { status: 404 });
   const body = buf(r.d) ?? buf(r.data)!; // sizes smaller than the generated ones fall back to the original
+  // Generated sizes are WebP (older uploads kept the original format); the original is served exactly as uploaded.
+  const type = col !== "data" && r.mime !== "image/svg+xml" && isWebp(body) ? "image/webp" : r.mime;
   const headers: Record<string, string> = {
-    "Content-Type": r.mime,
+    "Content-Type": type,
     "Cache-Control": "public, max-age=31536000, immutable",
     "Content-Disposition": `inline; filename="${r.filename.replace(/"/g, "")}"`,
     "X-Content-Type-Options": "nosniff",

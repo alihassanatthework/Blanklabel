@@ -1,4 +1,5 @@
 import "server-only";
+import { createHash } from "node:crypto";
 import sharp from "sharp";
 import { cfg, MEDIA_DEFAULTS } from "./config";
 import { getDb } from "./db";
@@ -21,7 +22,14 @@ export async function saveUpload(file: File, userId: string | null, opts: { titl
   return saveBuffer(data, mime, file.name, userId, opts.title);
 }
 
-export async function saveBuffer(data: Buffer, mime: string, filename: string, userId: string | null, title?: string) {
+/** Is this buffer a WebP file? (generated sizes are WebP; the original keeps its own format) */
+export const isWebp = (b: Buffer) => b.length > 12 && b.toString("ascii", 0, 4) === "RIFF" && b.toString("ascii", 8, 12) === "WEBP";
+
+/**
+ * Store a file. The original bytes are kept untouched (full quality); thumbnail/medium/large are generated as WebP for fast pages.
+ * opts.folder overrides the year/month folder (e.g. a SKU), opts.alt sets the alt text.
+ */
+export async function saveBuffer(data: Buffer, mime: string, filename: string, userId: string | null, title?: string, opts: { folder?: string; alt?: string } = {}) {
   const s = await cfg("media", MEDIA_DEFAULTS);
   let width: number | null = null, height: number | null = null;
   let thumb: Buffer | null = null, medium: Buffer | null = null, large: Buffer | null = null;
@@ -30,20 +38,20 @@ export async function saveBuffer(data: Buffer, mime: string, filename: string, u
     const meta = await img.metadata();
     width = meta.width ?? null;
     height = meta.height ?? null;
-    const fmt = mime === "image/png" ? "png" : mime === "image/webp" ? "webp" : mime === "image/gif" ? "png" : "jpeg";
-    const enc = (p: ReturnType<typeof sharp>) => (fmt === "png" ? p.png() : fmt === "webp" ? p.webp({ quality: 82 }) : p.jpeg({ quality: 82 }));
+    const enc = (p: ReturnType<typeof sharp>) => p.webp({ quality: 85 });
     thumb = await enc(sharp(data, { failOn: "none" }).rotate().resize(s.thumb, s.thumb, { fit: s.cropThumb ? "cover" : "inside", withoutEnlargement: true })).toBuffer();
     if ((width ?? 0) > s.medium || (height ?? 0) > s.medium) medium = await enc(sharp(data, { failOn: "none" }).rotate().resize(s.medium, s.medium, { fit: "inside", withoutEnlargement: true })).toBuffer();
     if ((width ?? 0) > s.large || (height ?? 0) > s.large) large = await enc(sharp(data, { failOn: "none" }).rotate().resize(s.large, s.large, { fit: "inside", withoutEnlargement: true })).toBuffer();
   }
   const now = new Date();
-  const folder = s.byMonth ? `${now.getFullYear()}/${String(now.getMonth() + 1).padStart(2, "0")}` : "";
+  const folder = opts.folder ?? (s.byMonth ? `${now.getFullYear()}/${String(now.getMonth() + 1).padStart(2, "0")}` : "");
+  const sha1 = createHash("sha1").update(data).digest("hex");
   const db = await getDb();
   const safe = filename.replace(/[^\w.\- ]+/g, "_").slice(0, 120);
   const { rows } = await db.query<{ id: number }>(
-    `insert into media(filename, mime, size, width, height, title, uploaded_by, folder, data, thumb, medium, large)
-     values($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12) returning id`,
-    [safe, mime, data.length, width, height, title ?? safe.replace(/\.[^.]+$/, ""), userId, folder, data, thumb, medium, large],
+    `insert into media(filename, mime, size, width, height, title, alt, uploaded_by, folder, data, thumb, medium, large, sha1)
+     values($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14) returning id`,
+    [safe, mime, data.length, width, height, title ?? safe.replace(/\.[^.]+$/, ""), opts.alt ?? "", userId, folder, data, thumb, medium, large, sha1],
   );
   return rows[0].id;
 }
