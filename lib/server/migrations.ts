@@ -568,4 +568,17 @@ export const MIGRATIONS: string[] = [
   create index on product_images(sku);
   create index on product_images(media_id);
   `,
+  // Verified-buyer reviews: a delivered order's customer gets one review link per product (order + product is unique);
+  // orders remember when the review email went out so it is sent once. Product star ratings now come only from approved
+  // reviews (the demo ratings are reset).
+  `
+  alter table reviews add column order_id text;
+  create unique index reviews_order_product on reviews(order_id, product_id) where order_id is not null;
+  create index on reviews(product_id, status);
+  alter table orders add column review_requested_at timestamptz;
+  update products p set data = p.data || jsonb_build_object('rating', coalesce(x.avg, 0), 'reviewCount', x.n)
+    from (select pp.id, round(avg(r.rating)::numeric, 1) as avg, count(r.id)::int as n
+          from products pp left join reviews r on r.product_id = pp.id and r.status = 'approved' group by pp.id) x
+    where x.id = p.id;
+  `,
 ];

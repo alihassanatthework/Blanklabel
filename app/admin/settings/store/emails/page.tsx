@@ -5,7 +5,7 @@ import { TEMPLATE_DEFAULTS, emailsCfg, getTemplate, renderTemplate } from "@/lib
 import { one, type SP } from "@/lib/server/kit";
 import { resetTemplate, saveEmailBranding, saveTemplate, sendTestEmail } from "./actions";
 
-const SAMPLE = { order_number: "BL-100123", customer_name: "Alex Sample", total: "$124.50", items: "2 × Sample Label - $124.50", order_url: "https://example.com/order", order_admin_url: "https://example.com/admin", refund_amount: "$20.00", note: "Sample note", link: "https://example.com/link", product: "Sample Label", sku: "SAMPLE-1", qty: "3" };
+const SAMPLE = { order_number: "BL-100123", customer_name: "Alex Sample", total: "$124.50", items: "2 × Sample Label - $124.50", order_url: "https://example.com/order", order_admin_url: "https://example.com/admin", refund_amount: "$20.00", note: "Sample note", link: "https://example.com/link", product: "Sample Label", sku: "SAMPLE-1", qty: "3", review_url: "https://example.com/review", rating: "5", author: "Alex S.", body: "Great labels, printed perfectly.", admin_url: "https://example.com/admin/products/reviews" };
 
 export default async function Emails({ searchParams }: { searchParams: Promise<SP> }) {
   await requireStaff("settings");
@@ -18,7 +18,7 @@ export default async function Emails({ searchParams }: { searchParams: Promise<S
     <div>
       <PageHead title="Store settings: Emails"><Link href="/admin/settings/store/inventory" className="text-sm text-navy-700 hover:underline">← Store settings</Link></PageHead>
       <Notice sp={sp} />
-      <p className="mb-3 text-sm text-ink-600">Placeholders: {"{order_number} {customer_name} {total} {items} {order_url} {note} {refund_amount} {site}"}. Emails are logged to the server console until RESEND_API_KEY is set.</p>
+      <p className="mb-3 text-sm text-ink-600">Placeholders: {"{order_number} {customer_name} {total} {items} {order_url} {note} {refund_amount} {site}"}; review emails also use {"{review_url}"}, and the new-review notice uses {"{product} {rating} {author} {body} {admin_url}"}. Emails are logged to the server console until RESEND_API_KEY is set.</p>
       <div className="grid max-w-5xl gap-5">
         <Card title="Email templates">
           <ul className="divide-y divide-line">

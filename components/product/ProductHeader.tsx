@@ -5,7 +5,7 @@ import type { Product } from "@/types";
 import { CompatibilityChips } from "./CompatibilityChips";
 
 /** Static product summary (server-rendered so the title paints with the first HTML). */
-export function ProductHeader({ product: p }: { product: Product }) {
+export function ProductHeader({ product: p, showRating = true }: { product: Product; showRating?: boolean }) {
   return (
     <div className="mb-6">
       <div className="flex flex-wrap gap-1.5">
@@ -18,10 +18,10 @@ export function ProductHeader({ product: p }: { product: Product }) {
         <span>
           SKU <span className="text-ink-900 font-medium">{p.sku}</span>
         </span>
-        {p.reviewCount > 0 && (
-          <a href="#details" className="hover:text-navy-700 flex items-center gap-1.5">
+        {showRating && p.reviewCount > 0 && (
+          <a href="#reviews" className="hover:text-navy-700 flex items-center gap-1.5">
             <Stars rating={p.rating} size={15} />
-            {p.rating} ({formatInt(p.reviewCount)} reviews · demo)
+            {p.rating} ({formatInt(p.reviewCount)} review{p.reviewCount === 1 ? "" : "s"})
           </a>
         )}
       </div>

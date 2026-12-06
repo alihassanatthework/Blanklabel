@@ -106,7 +106,16 @@ export function OrderSuccess() {
           {waited ? "Your payment is still being confirmed. You'll get an email as soon as it clears; there's no need to pay again." : "This usually takes a few seconds."}
         </p>
       )}
-      {paid && !review && <p className="mt-2 text-ink-600">A confirmation email is on its way to {order.email}.</p>}
+      {paid && !review && order.status !== "delivered" && <p className="mt-2 text-ink-600">A confirmation email is on its way to {order.email}.</p>}
+      {order.status === "delivered" && (
+        <div className="mt-5 rounded-[12px] border border-amber-200 bg-amber-50 p-4">
+          <p className="font-semibold text-navy-900">Your order has been delivered. How did we do?</p>
+          <p className="mt-1 text-sm text-ink-600">Rate the products you received and help other buyers choose.</p>
+          <ButtonLink href={`/review?order=${encodeURIComponent(order.number)}&token=${encodeURIComponent(token ?? "")}`} size="sm" className="mt-3">
+            Rate your products
+          </ButtonLink>
+        </div>
+      )}
 
       <ul className="mt-6 space-y-2 rounded-[12px] bg-bg p-4 text-left text-sm">
         {order.lines.map((l) => (

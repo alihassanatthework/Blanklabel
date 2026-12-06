@@ -175,6 +175,7 @@ export function DataTable<T>({
 }) {
   const visible = cols.filter((c) => c.fixed || !hidden.includes(c.key));
   const here = qs(base, { ...hiddenParams, status: lp.status, q: lp.q, sort: lp.sort, dir: lp.dir, page: lp.page > 1 ? lp.page : undefined });
+  const fid = `bulk-${screen ?? base.replace(/\W+/g, "-")}`;
   const sortLink = (s: string) => qs(base, { ...hiddenParams, status: lp.status, q: lp.q, sort: s, dir: lp.sort === s && lp.dir === "asc" ? "desc" : "asc" });
   return (
     <div>
@@ -186,18 +187,22 @@ export function DataTable<T>({
         {screen && <ScreenOptions screen={screen} cols={cols} hidden={hidden} perPage={lp.perPage} back={here} />}
       </div>
       {header}
-      <form action={bulk?.action}>
+      {/* The bulk form is an empty element that its controls point to (form attribute), so row actions can be forms of their own
+          (forms cannot be nested in HTML). */}
+      <form id={fid} action={bulk?.action}>
         <input type="hidden" name="back" value={here} />
         {Object.entries(formFields ?? {}).map(([k, v]) => <input key={k} type="hidden" name={k} value={v} />)}
+      </form>
+      <div>
         {bulk && (
           <div className="mb-2 flex items-center gap-2">
-            <select name="op" className={field} aria-label="Bulk action" defaultValue="">
+            <select name="op" form={fid} className={field} aria-label="Bulk action" defaultValue="">
               <option value="" disabled>Bulk actions</option>
               {bulk.ops.map((o) => <option key={o.value} value={o.value}>{o.label}</option>)}
             </select>
-            {bulk.arg && <input name="arg" list="bulk-arg-list" placeholder={bulk.arg.placeholder} className={cn(field, "w-52")} aria-label={bulk.arg.placeholder} />}
+            {bulk.arg && <input name="arg" form={fid} list="bulk-arg-list" placeholder={bulk.arg.placeholder} className={cn(field, "w-52")} aria-label={bulk.arg.placeholder} />}
             {bulk.arg?.list && <datalist id="bulk-arg-list">{bulk.arg.list.map((o) => <option key={o.value} value={o.value}>{o.label}</option>)}</datalist>}
-            <button className={btnGhost}>Apply</button>
+            <button form={fid} className={btnGhost}>Apply</button>
           </div>
         )}
         <div className="overflow-x-auto rounded-[14px] border border-line bg-white">
@@ -223,14 +228,14 @@ export function DataTable<T>({
               )}
               {rows.map((r) => (
                 <tr key={rowId(r)} className="group hover:bg-navy-50/40">
-                  {bulk && <td><input type="checkbox" name="ids" value={rowId(r)} aria-label="Select row" /></td>}
+                  {bulk && <td><input type="checkbox" name="ids" form={fid} value={rowId(r)} aria-label="Select row" /></td>}
                   {visible.map((c) => <td key={c.key} className={c.className}>{c.render(r)}</td>)}
                 </tr>
               ))}
             </tbody>
           </table>
         </div>
-      </form>
+      </div>
       <Pager base={base} lp={lp} total={total} extra={hiddenParams} />
     </div>
   );

@@ -2,13 +2,12 @@
 
 import Link from "next/link";
 import { Check, X } from "lucide-react";
-import { Stars } from "@/components/ui/misc";
 import { Tabs } from "@/components/ui/Tabs";
 import { PRINTER_LABEL, PRINTER_ORDER } from "@/lib/filters";
-import type { Product, Review, SiteConfig } from "@/types";
+import type { Product, SiteConfig } from "@/types";
 import { SpecsTable } from "./SpecsTable";
 
-export function ProductTabs({ product: p, site, reviews }: { product: Product; site: SiteConfig; reviews: Review[] }) {
+export function ProductTabs({ product: p, site }: { product: Product; site: SiteConfig }) {
   return (
     <Tabs
       label="Product details"
@@ -82,37 +81,6 @@ export function ProductTabs({ product: p, site, reviews }: { product: Product; s
                   Returns and Refunds
                 </Link>
               </p>
-            </div>
-          ),
-        },
-        {
-          id: "reviews",
-          label: "Reviews",
-          content: (
-            <div>
-              {p.reviewCount > 0 ? (
-                <>
-                  <div className="flex items-center gap-3">
-                    <Stars rating={p.rating} size={20} />
-                    <span className="text-lg font-bold text-navy-900">{p.rating} out of 5</span>
-                    <span className="text-ink-600">({p.reviewCount} reviews)</span>
-                  </div>
-                  <p className="mt-1 text-sm text-ink-600">Demo ratings and sample reviews - real reviews connect after approval.</p>
-                </>
-              ) : (
-                <p className="text-ink-600">No reviews for this product yet.</p>
-              )}
-              <ul className={p.reviewCount > 0 ? "mt-5 grid gap-4 md:grid-cols-3" : "hidden"}>
-                {reviews.slice(0, 3).map((r) => (
-                  <li key={r.id} className="rounded-[12px] border border-line p-4">
-                    <Stars rating={r.rating} size={14} />
-                    <p className="mt-2 text-[15px]">{r.text}</p>
-                    <p className="mt-2 text-sm text-ink-600">
-                      {r.name} · {r.business}
-                    </p>
-                  </li>
-                ))}
-              </ul>
             </div>
           ),
         },

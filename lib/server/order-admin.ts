@@ -3,6 +3,7 @@ import { getDb, type Queryable } from "./db";
 import { notifyOrder } from "./emails";
 import { cancelOrder, mapOrder, type OrderRow } from "./orders";
 import { refundPayment } from "./payments";
+import { requestReviews } from "./reviews";
 import { audit } from "./http";
 import { dispatch } from "./webhooks";
 
@@ -64,6 +65,7 @@ export async function setStatus(number: string, to: string, by: { id: string; em
   const fresh = (await getOrder(db, number))!;
   const mail: Record<string, string> = { processing: "processing", on_hold: "on_hold", delivered: "completed" };
   if (mail[to]) await notifyOrder(mail[to], fresh);
+  if (to === "delivered") await requestReviews(fresh);
   if (to === "cancelled") await notifyOrder("cancelled_order", fresh);
   if (to === "failed") await notifyOrder("failed_order", fresh);
   await audit(by.id || null, "order.status", "order", number, { status: o.status }, { status: to });

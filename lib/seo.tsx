@@ -74,7 +74,7 @@ export const breadcrumbJsonLd = (items: { label: string; href?: string }[]) => (
   })),
 });
 
-export const productJsonLd = (p: Product) => ({
+export const productJsonLd = (p: Product, reviews: { author: string; rating: number; body: string; createdAt: string }[] = []) => ({
   "@context": "https://schema.org",
   "@type": "Product",
   name: p.name,
@@ -88,6 +88,15 @@ export const productJsonLd = (p: Product) => ({
     availability: "https://schema.org/InStock",
     url: `${SITE_URL}/product/${p.slug}`,
   },
+  ...(reviews.length
+    ? {
+        aggregateRating: { "@type": "AggregateRating", ratingValue: (reviews.reduce((s, r) => s + r.rating, 0) / reviews.length).toFixed(1), reviewCount: reviews.length, bestRating: 5, worstRating: 1 },
+        review: reviews.slice(0, 10).map((r) => ({
+          "@type": "Review", author: { "@type": "Person", name: r.author }, datePublished: r.createdAt.slice(0, 10), reviewBody: r.body || undefined,
+          reviewRating: { "@type": "Rating", ratingValue: r.rating, bestRating: 5, worstRating: 1 },
+        })),
+      }
+    : {}),
 });
 
 export const faqJsonLd = (faqs: Faq[]) => ({

@@ -6,7 +6,7 @@ import { getDb } from "@/lib/server/db";
 import { likeOf, listParams, screenPrefs, type SP } from "@/lib/server/kit";
 import { addReview, bulkReviews, replyReview } from "./actions";
 
-interface Row { id: number; product_id: string; pname: string | null; author: string; email: string; rating: number; body: string; verified: boolean; status: string; reply: string; created_at: Date }
+interface Row { id: number; product_id: string; pname: string | null; onum: string | null; author: string; email: string; rating: number; body: string; verified: boolean; status: string; reply: string; created_at: Date }
 
 export default async function ReviewsPage({ searchParams }: { searchParams: Promise<SP> }) {
   const user = await requireStaff("reviews");
@@ -17,7 +17,7 @@ export default async function ReviewsPage({ searchParams }: { searchParams: Prom
   const where = [lp.status === "all" ? "r.status <> 'trash' and r.status <> 'spam'" : "r.status = $1"]; const params: unknown[] = lp.status === "all" ? [] : [lp.status];
   if (lp.q) { params.push(likeOf(lp.q)); where.push(`(r.author ilike $${params.length} or r.body ilike $${params.length} or r.email ilike $${params.length})`); }
   const total = (await db.query<{ n: number }>(`select count(*)::int as n from reviews r where ${where.join(" and ")}`, params)).rows[0].n;
-  const rows = (await db.query<Row>(`select r.*, p.data->>'name' as pname from reviews r left join products p on p.id = r.product_id where ${where.join(" and ")} order by ${lp.sort === "rating" ? "r.rating" : "r.id"} ${lp.dir} limit ${lp.perPage} offset ${lp.offset}`, params)).rows;
+  const rows = (await db.query<Row>(`select r.*, p.data->>'name' as pname, o.number as onum from reviews r left join products p on p.id = r.product_id left join orders o on o.id::text = r.order_id where ${where.join(" and ")} order by ${lp.sort === "rating" ? "r.rating" : "r.id"} ${lp.dir} limit ${lp.perPage} offset ${lp.offset}`, params)).rows;
   const products = (await db.query<{ id: string; name: string }>("select id, data->>'name' as name from products where status <> 'trash' order by 2")).rows;
   const back = "/admin/products/reviews";
   const all = ["pending", "approved", "spam", "trash"].reduce((n, s) => n + (s === "spam" || s === "trash" ? 0 : (counts[s] ?? 0)), 0);
@@ -29,7 +29,7 @@ export default async function ReviewsPage({ searchParams }: { searchParams: Prom
         tabs={[{ key: "all", label: "All", count: all }, ...["pending", "approved", "spam", "trash"].map((s) => ({ key: s, label: s[0].toUpperCase() + s.slice(1), count: counts[s] ?? 0 }))]}
         bulk={{ action: bulkReviews, ops: [{ value: "approved", label: "Approve" }, { value: "pending", label: "Unapprove" }, { value: "spam", label: "Mark as spam" }, { value: "trash", label: "Move to Trash" }, ...(lp.status === "trash" ? [{ value: "delete", label: "Delete permanently" }] : [])] }}
         cols={[
-          { key: "author", label: "Author", fixed: true, render: (r) => <div><strong>{r.author}</strong>{r.verified && <Badge tone="green">verified owner</Badge>}<div className="text-xs text-ink-600">{r.email}</div></div> },
+          { key: "author", label: "Author", fixed: true, render: (r) => <div><strong>{r.author}</strong>{r.verified && <Badge tone="green">verified buyer</Badge>}<div className="text-xs text-ink-600">{r.email}</div>{r.onum && <Link href={`/admin/orders/${r.onum}`} className="text-xs text-navy-700 hover:underline">Order {r.onum}</Link>}</div> },
           { key: "rating", label: "Rating", sort: "rating", render: (r) => <span className="text-amber-500">{"★".repeat(r.rating)}<span className="text-line">{"★".repeat(5 - r.rating)}</span></span> },
           { key: "review", label: "Review", fixed: true, render: (r) => (
             <div className="max-w-md"><p>{r.body || <em className="text-ink-600">No text</em>}</p>

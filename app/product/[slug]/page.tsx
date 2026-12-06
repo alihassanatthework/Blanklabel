@@ -4,11 +4,13 @@ import { BuyBox } from "@/components/product/BuyBox";
 import { ProductHeader } from "@/components/product/ProductHeader";
 import { ProductCarousel } from "@/components/product/ProductCarousel";
 import { ProductGallery } from "@/components/product/ProductGallery";
+import { ProductReviews } from "@/components/product/ProductReviews";
 import { ProductTabs } from "@/components/product/ProductTabs";
 import { Breadcrumbs } from "@/components/ui/misc";
-import { getAllProducts, getCategories, getProductBySlug, getRelatedProducts, getReviews, getSiteConfig } from "@/lib/data";
+import { getAllProducts, getCategories, getProductBySlug, getRelatedProducts, getSiteConfig } from "@/lib/data";
 import { categoryHref } from "@/lib/data/categories";
 import { redirectOrNotFound } from "@/lib/server/redirects";
+import { approvedReviews, reviewSettings } from "@/lib/server/reviews";
 import { breadcrumbJsonLd, JsonLd, pageMetadata, productJsonLd } from "@/lib/seo";
 import { fromPerLabel } from "@/lib/pricing";
 import { perLabelMoney } from "@/lib/utils";
@@ -36,7 +38,8 @@ export default async function ProductPage({ params }: { params: Promise<Params> 
   const { slug } = await params;
   const p = await getProductBySlug(slug);
   if (!p) return redirectOrNotFound(`/product/${slug}`);
-  const [categories, related, site, reviews] = await Promise.all([getCategories(), getRelatedProducts(p.id, 8), getSiteConfig(), getReviews()]);
+  const [categories, related, site, rv, rs] = await Promise.all([getCategories(), getRelatedProducts(p.id, 8), getSiteConfig(), approvedReviews(p.id), reviewSettings()]);
+  const showReviews = rs.reviewsEnabled && rv.open;
   const cat = categories.find((c) => c.id === p.categoryId)!;
   const parent = categories.find((c) => c.id === cat.parentId);
   const crumbs = [
@@ -49,21 +52,27 @@ export default async function ProductPage({ params }: { params: Promise<Params> 
 
   return (
     <div className="pb-24 lg:pb-0">
-      <JsonLd data={productJsonLd(p)} />
+      <JsonLd data={productJsonLd(p, showReviews && rs.ratingsEnabled ? rv.reviews : [])} />
       <JsonLd data={breadcrumbJsonLd(crumbs)} />
       <div className="container-x pt-6 pb-12 lg:pt-8">
         <Breadcrumbs items={crumbs} />
         <div className="mt-6 grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:gap-12">
           <ProductGallery product={p} />
           <div>
-            <ProductHeader product={p} />
+            <ProductHeader product={p} showRating={showReviews && rs.ratingsEnabled} />
             <BuyBox product={p} site={site} />
           </div>
         </div>
 
         <div id="details" className="mt-14 scroll-mt-24">
-          <ProductTabs product={p} site={site} reviews={reviews} />
+          <ProductTabs product={p} site={site} />
         </div>
+
+        {showReviews && (
+          <div className="mt-14">
+            <ProductReviews reviews={rv.reviews} ratings={rs.ratingsEnabled} />
+          </div>
+        )}
 
         <div className="mt-14">
           <BoughtTogether product={p} companions={related.slice(0, 2)} />
