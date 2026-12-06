@@ -6,7 +6,7 @@ import { getDb } from "@/lib/server/db";
 import { likeOf, listParams, screenPrefs, type SP } from "@/lib/server/kit";
 import { addReview, bulkReviews, replyReview } from "./actions";
 
-interface Row { id: number; product_id: string; pname: string | null; onum: string | null; author: string; email: string; rating: number; body: string; verified: boolean; status: string; reply: string; created_at: Date }
+interface Row { photos: string[] | null; id: number; product_id: string; pname: string | null; onum: string | null; author: string; email: string; rating: number; body: string; verified: boolean; status: string; reply: string; created_at: Date }
 
 export default async function ReviewsPage({ searchParams }: { searchParams: Promise<SP> }) {
   const user = await requireStaff("reviews");
@@ -17,7 +17,7 @@ export default async function ReviewsPage({ searchParams }: { searchParams: Prom
   const where = [lp.status === "all" ? "r.status <> 'trash' and r.status <> 'spam'" : "r.status = $1"]; const params: unknown[] = lp.status === "all" ? [] : [lp.status];
   if (lp.q) { params.push(likeOf(lp.q)); where.push(`(r.author ilike $${params.length} or r.body ilike $${params.length} or r.email ilike $${params.length})`); }
   const total = (await db.query<{ n: number }>(`select count(*)::int as n from reviews r where ${where.join(" and ")}`, params)).rows[0].n;
-  const rows = (await db.query<Row>(`select r.*, p.data->>'name' as pname, o.number as onum from reviews r left join products p on p.id = r.product_id left join orders o on o.id::text = r.order_id where ${where.join(" and ")} order by ${lp.sort === "rating" ? "r.rating" : "r.id"} ${lp.dir} limit ${lp.perPage} offset ${lp.offset}`, params)).rows;
+  const rows = (await db.query<Row>(`select r.*, p.data->>'name' as pname, o.number as onum, (select array_agg(ph.id::text order by ph.position, ph.id) from review_photos ph where ph.review_id = r.id) as photos from reviews r left join products p on p.id = r.product_id left join orders o on o.id::text = r.order_id where ${where.join(" and ")} order by ${lp.sort === "rating" ? "r.rating" : "r.id"} ${lp.dir} limit ${lp.perPage} offset ${lp.offset}`, params)).rows;
   const products = (await db.query<{ id: string; name: string }>("select id, data->>'name' as name from products where status <> 'trash' order by 2")).rows;
   const back = "/admin/products/reviews";
   const all = ["pending", "approved", "spam", "trash"].reduce((n, s) => n + (s === "spam" || s === "trash" ? 0 : (counts[s] ?? 0)), 0);
@@ -33,6 +33,9 @@ export default async function ReviewsPage({ searchParams }: { searchParams: Prom
           { key: "rating", label: "Rating", sort: "rating", render: (r) => <span className="text-amber-500">{"★".repeat(r.rating)}<span className="text-line">{"★".repeat(5 - r.rating)}</span></span> },
           { key: "review", label: "Review", fixed: true, render: (r) => (
             <div className="max-w-md"><p>{r.body || <em className="text-ink-600">No text</em>}</p>
+              {r.photos?.length ? <div className="mt-1.5 flex flex-wrap gap-1.5">{r.photos.map((ph) => <a key={ph} href={`/review-photo/${ph}`} target="_blank" rel="noreferrer" title="Open full size">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={`/review-photo/${ph}/thumb`} alt="Customer photo" className="size-14 rounded border border-line object-cover" /></a>)}</div> : null}
               {r.reply && <p className="mt-1 rounded bg-navy-50 p-2 text-xs"><strong>Reply:</strong> {r.reply}</p>}
               <RowActions>
                 <QuickEdit><form action={replyReview} className="space-y-2"><input type="hidden" name="id" value={r.id} /><input type="hidden" name="back" value={back} /><textarea name="reply" rows={2} defaultValue={r.reply} className={textarea} /><button className={btn}>Save reply</button></form></QuickEdit>

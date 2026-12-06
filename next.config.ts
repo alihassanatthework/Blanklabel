@@ -23,6 +23,8 @@ const nextConfig: NextConfig = {
   // Embedded dev database (used only when DATABASE_URL is unset) must not be bundled.
   serverExternalPackages: ["@electric-sql/pglite", "pg"],
   poweredByHeader: false,
+  // Review photos are shrunk in the browser before upload; this leaves room for up to 4 of them (Vercel caps requests at 4.5 MB).
+  experimental: { serverActions: { bodySizeLimit: "4mb" } },
   async redirects() {
     // Fixed legacy WordPress / WooCommerce patterns. Per-URL redirects live in the database (/admin/redirects).
     return [

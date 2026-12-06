@@ -13,21 +13,23 @@ export async function reviewSettings(): Promise<ReviewSettings> {
   return { reviewsEnabled: p.reviewsEnabled !== false, ratingsEnabled: p.ratingsEnabled !== false, reviewsVerifiedOnly: !!p.reviewsVerifiedOnly };
 }
 
-export interface PublicReview { id: number; author: string; rating: number; body: string; reply: string; verified: boolean; createdAt: string }
+export interface PublicReview { id: number; author: string; rating: number; body: string; reply: string; verified: boolean; createdAt: string; photos: number[] }
 
 /** Approved reviews of one product, newest first. Cached with the catalogue and refreshed when a review is moderated. */
 export const approvedReviews = unstable_cache(
   async (productId: string): Promise<{ reviews: PublicReview[]; open: boolean }> => {
     const db = await getDb();
     const [{ rows }, prod] = await Promise.all([
-      db.query<{ id: string; author: string; rating: number; body: string; reply: string; verified: boolean; created_at: Date }>(
-        "select id, author, rating, body, reply, verified, created_at from reviews where product_id = $1 and status = 'approved' order by created_at desc, id desc limit 200",
+      db.query<{ id: string; author: string; rating: number; body: string; reply: string; verified: boolean; created_at: Date; photos: string[] | null }>(
+        `select r.id, r.author, r.rating, r.body, r.reply, r.verified, r.created_at,
+                (select array_agg(ph.id::text order by ph.position, ph.id) from review_photos ph where ph.review_id = r.id) as photos
+           from reviews r where r.product_id = $1 and r.status = 'approved' order by r.created_at desc, r.id desc limit 200`,
         [productId],
       ),
       db.query<{ on: string | null }>("select admin->>'reviewsEnabled' as on from products where id = $1", [productId]),
     ]);
     return {
-      reviews: rows.map((r) => ({ id: Number(r.id), author: r.author, rating: r.rating, body: r.body, reply: r.reply, verified: r.verified, createdAt: new Date(r.created_at).toISOString() })),
+      reviews: rows.map((r) => ({ id: Number(r.id), author: r.author, rating: r.rating, body: r.body, reply: r.reply, verified: r.verified, createdAt: new Date(r.created_at).toISOString(), photos: (r.photos ?? []).map(Number) })),
       open: prod.rows[0]?.on !== "false",
     };
   },
@@ -64,4 +66,27 @@ export async function requestReviews(o: OrderRow) {
     order_number: o.number, customer_name: `${o.customer.firstName} ${o.customer.lastName}`.trim() || "there",
     items: names.map((n) => `• ${n}`).join("\n"), review_url: reviewUrl(o),
   });
+}
+
+export const MAX_REVIEW_PHOTOS = 4;
+const MAX_PHOTO_BYTES = 8 * 1024 * 1024;
+
+/** Turn uploaded files into stored photo sizes. Throws a customer-readable message for anything that is not a usable image. */
+export async function preparePhotos(files: File[]) {
+  const real = files.filter((f) => f && typeof f === "object" && f.size > 0);
+  if (real.length > MAX_REVIEW_PHOTOS) throw new Error(`You can add up to ${MAX_REVIEW_PHOTOS} photos.`);
+  const sharp = (await import("sharp")).default;
+  const out: { data: Buffer; thumb: Buffer; width: number | null; height: number | null }[] = [];
+  for (const f of real) {
+    if (f.size > MAX_PHOTO_BYTES) throw new Error("Each photo must be smaller than 8 MB.");
+    const input = Buffer.from(await f.arrayBuffer());
+    const meta = await sharp(input, { failOn: "error" }).metadata().catch(() => null);
+    if (!meta || !["jpeg", "png", "webp", "heif", "avif", "gif"].includes(meta.format ?? "")) throw new Error("Please upload photos as JPG, PNG or WebP.");
+    if ((meta.width ?? 0) * (meta.height ?? 0) > 60_000_000) throw new Error("One of the photos is too large.");
+    // Re-encoding drops EXIF data (including the GPS location phones add) and anything that is not image pixels.
+    const big = await sharp(input).rotate().resize(1600, 1600, { fit: "inside", withoutEnlargement: true }).webp({ quality: 80 }).toBuffer({ resolveWithObject: true });
+    const thumb = await sharp(input).rotate().resize(320, 320, { fit: "cover" }).webp({ quality: 75 }).toBuffer();
+    out.push({ data: big.data, thumb, width: big.info.width, height: big.info.height });
+  }
+  return out;
 }

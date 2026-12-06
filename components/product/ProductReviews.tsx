@@ -1,6 +1,7 @@
 import { BadgeCheck, MessageSquareReply } from "lucide-react";
 import { Stars } from "@/components/ui/misc";
 import type { PublicReview } from "@/lib/server/reviews";
+import { ReviewPhotoGallery } from "./ReviewPhotoGallery";
 
 const date = (iso: string) => new Date(iso).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
 
@@ -18,6 +19,7 @@ function ReviewItem({ r, ratings }: { r: PublicReview; ratings: boolean }) {
         <span className="text-ink-600 text-sm">{date(r.createdAt)}</span>
       </div>
       {r.body && <p className="text-ink-900 mt-2 text-[15px] leading-relaxed whitespace-pre-line">{r.body}</p>}
+      {r.photos.length > 0 && <div className="mt-3"><ReviewPhotoGallery photos={r.photos} label={`Photos from ${r.author}`} /></div>}
       {r.reply && (
         <div className="bg-navy-50 mt-3 rounded-[10px] p-3 text-sm">
           <p className="text-navy-900 flex items-center gap-1.5 font-semibold">
@@ -35,6 +37,7 @@ export function ProductReviews({ reviews, ratings }: { reviews: PublicReview[]; 
   const n = reviews.length;
   const avg = n ? Math.round((reviews.reduce((s, r) => s + r.rating, 0) / n) * 10) / 10 : 0;
   const first = reviews.slice(0, 5), rest = reviews.slice(5);
+  const allPhotos = reviews.flatMap((r) => r.photos);
   return (
     <section id="reviews" aria-labelledby="reviews-title" className="scroll-mt-24">
       <h2 id="reviews-title" className="text-h2 mb-6">Customer reviews</h2>
@@ -68,12 +71,18 @@ export function ProductReviews({ reviews, ratings }: { reviews: PublicReview[]; 
                 </ul>
               )}
               {!ratings && <p className="text-navy-900 font-semibold">{n} review{n > 1 ? "s" : ""}</p>}
+              {allPhotos.length > 0 && (
+                <div className="border-line mt-4 border-t pt-4">
+                  <p className="text-navy-900 mb-2 text-sm font-semibold">Customer photos ({allPhotos.length})</p>
+                  <ReviewPhotoGallery photos={allPhotos.slice(0, 12)} size="sm" label="Customer photos" />
+                </div>
+              )}
             </>
           ) : (
             <p className="text-navy-900 font-semibold">No reviews yet</p>
           )}
           <p className="text-ink-600 mt-4 text-sm">
-            Reviews come from verified buyers. After your order is delivered, we email you a link to rate what you bought.
+            Reviews come from verified buyers. After your order is delivered, we email you a link to rate what you bought and add photos.
           </p>
         </div>
         <div>

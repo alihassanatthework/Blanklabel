@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { CheckCircle2, Clock } from "lucide-react";
+import { ReviewPhotos } from "@/components/product/ReviewPhotos";
 import { StarPicker } from "@/components/product/StarPicker";
 import { buttonClass } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
@@ -59,7 +60,7 @@ export default async function ReviewPage({ searchParams }: { searchParams: SP })
   const ids = [...new Set(o.lines.map((l) => l.productId))];
   const [catalog, existing, open] = await Promise.all([
     getAllProducts(),
-    db.query<{ product_id: string; status: string; rating: number; body: string }>("select product_id, status, rating, body from reviews where order_id = $1", [o.id]),
+    db.query<{ product_id: string; status: string; rating: number; body: string; photos: number }>("select product_id, status, rating, body, (select count(*)::int from review_photos ph where ph.review_id = reviews.id) as photos from reviews where order_id = $1", [o.id]),
     db.query<{ id: string; on: string | null }>("select id, admin->>'reviewsEnabled' as on from products where id = any($1::text[])", [ids]),
   ]);
   const mine = new Map(existing.rows.map((r) => [r.product_id, r]));
@@ -96,6 +97,7 @@ export default async function ReviewPage({ searchParams }: { searchParams: SP })
                 </p>
                 <div className="mt-2"><Stars rating={r.rating} size={16} /></div>
                 {r.body && <p className="text-ink-600 mt-1 text-sm">{r.body}</p>}
+                {r.photos > 0 && <p className="text-ink-600 mt-1 text-xs">{r.photos} photo{r.photos > 1 ? "s" : ""} attached</p>}
               </div>
             ) : closed.has(id) ? (
               <p className="text-ink-600 mt-4 text-sm">Reviews are turned off for this product.</p>
@@ -110,11 +112,12 @@ export default async function ReviewPage({ searchParams }: { searchParams: SP })
                   <span className="text-navy-900 mb-1.5 block text-sm font-semibold">Your review <span className="text-ink-600 font-normal">(optional)</span></span>
                   <textarea name="body" rows={4} maxLength={4000} className={field} placeholder="How did the labels print? Did they fit your printer? Anything other buyers should know?" />
                 </label>
+                <ReviewPhotos />
                 <label className="block max-w-xs">
                   <span className="text-navy-900 mb-1.5 block text-sm font-semibold">Name shown with your review</span>
                   <input name="author" required maxLength={60} defaultValue={defaultName} className={field} />
                 </label>
-                {error === id && <p role="alert" className="text-danger text-sm">Please choose a star rating and enter your name.</p>}
+                {error === id && <p role="alert" className="text-danger text-sm">{one(sp.msg) || "Please choose a star rating and enter your name."}</p>}
                 <div className="flex flex-wrap items-center gap-3">
                   <button className={buttonClass("primary", "sm")}>Submit review</button>
                   <span className="text-ink-600 text-xs">Reviews are checked by our team before they appear on the site.</span>

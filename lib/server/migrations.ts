@@ -581,4 +581,19 @@ export const MIGRATIONS: string[] = [
           from products pp left join reviews r on r.product_id = pp.id and r.status = 'approved' group by pp.id) x
     where x.id = p.id;
   `,
+  // Customer photos attached to a review. Kept apart from the media library and served only once the review is approved
+  // (or to staff). Stored re-encoded as WebP: a display size (max 1600px) and a square thumbnail.
+  `
+  create table review_photos (
+    id bigserial primary key,
+    review_id bigint not null references reviews(id) on delete cascade,
+    position int not null default 0,
+    width int,
+    height int,
+    data bytea not null,
+    thumb bytea not null,
+    created_at timestamptz not null default now()
+  );
+  create index on review_photos(review_id);
+  `,
 ];
