@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
+import CatchAll, { generateMetadata as catchAllMetadata } from "@/app/[...slug]/page";
 import { Breadcrumbs } from "@/components/ui/misc";
 import { getPolicy, POLICIES } from "@/lib/data/policies";
 import { pageMetadata } from "@/lib/seo";
 
 type Params = { policy: string };
-export const dynamicParams = false;
+// Other one-segment paths land here too (this route wins over the catch-all), so they are handed to the
+// CMS page / redirect handler: published pages, old WordPress URLs (redirects table) and logged 404s.
+export const dynamicParams = true;
 
 export function generateStaticParams(): Params[] {
   return Object.keys(POLICIES).map((policy) => ({ policy }));
@@ -14,14 +16,14 @@ export function generateStaticParams(): Params[] {
 export async function generateMetadata({ params }: { params: Promise<Params> }): Promise<Metadata> {
   const { policy } = await params;
   const p = await getPolicy(policy);
-  if (!p) return {};
+  if (!p) return catchAllMetadata({ params: Promise.resolve({ slug: [policy] }) });
   return pageMetadata({ title: p.title, description: `${p.title} for BlankLabels.com - made in USA labels with free US shipping and 60-day returns.`, path: `/${policy}` });
 }
 
-export default async function PolicyPage({ params }: { params: Promise<Params> }) {
+export default async function PolicyPage({ params, searchParams }: { params: Promise<Params>; searchParams: Promise<{ preview?: string }> }) {
   const { policy } = await params;
   const p = await getPolicy(policy);
-  if (!p) notFound();
+  if (!p) return CatchAll({ params: Promise.resolve({ slug: [policy] }), searchParams });
   return (
     <div className="container-x py-8 lg:py-12">
       <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: p.title }]} />
