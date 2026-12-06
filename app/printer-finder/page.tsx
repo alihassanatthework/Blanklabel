@@ -5,7 +5,7 @@ import { getPrinters } from "@/lib/data";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Printer finder",
+  title: "Label Printer Finder: Labels That Fit",
   description: "Answer three quick questions and see the labels guaranteed to fit your Rollo, Zebra, Eltron, MUNBYN, Dymo, Brother or office printer.",
   path: "/printer-finder",
 });

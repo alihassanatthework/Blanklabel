@@ -64,6 +64,23 @@ export interface Product {
   images?: string[];
   /** Per-option sale: pct off the regular option prices while active (managed by admin). */
   onSale?: boolean;
+  /** Search settings from the admin SEO panel (merged in from products.admin when the catalogue loads). */
+  seo?: ProductSeo;
+  /** Admin-written questions and answers; when empty the page shows ones built from the product's specs. */
+  faqs?: { q: string; a: string }[];
+  /** Last time the product was saved (ISO), for the sitemap. */
+  updatedAt?: string;
+}
+
+export interface ProductSeo {
+  title?: string;
+  description?: string;
+  focus?: string;
+  canonical?: string;
+  ogTitle?: string;
+  ogDescription?: string;
+  ogImage?: string;
+  noindex?: boolean;
 }
 
 export interface Printer {

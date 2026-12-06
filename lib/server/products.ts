@@ -17,6 +17,7 @@ export interface AdminProduct {
   sale?: { pct: number; from: string; to: string };
   basePrices?: number[]; hiddenTiers?: Product["tiers"];
   seo?: Record<string, unknown>;
+  faqs?: { q: string; a: string }[];
 }
 
 export const PRODUCT_STATUSES = ["draft", "pending", "private", "scheduled", "published"] as const;

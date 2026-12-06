@@ -1,3 +1,4 @@
+import { defaultSeoDescription, defaultSeoTitle } from "@/lib/product-seo";
 import { AttrEditor } from "@/components/admin/AttrEditor";
 import { Card, Field, btn, input, textarea } from "@/components/admin/kit";
 import { MediaGallery, MediaPick } from "@/components/admin/MediaPick";
@@ -96,7 +97,12 @@ export async function ProductForm({ p, admin, status, publishAt, stock, lowStock
             ]}
           </Tabs>
         </Card>
-        <Card title="SEO"><SeoPanel seo={(a.seo ?? {}) as SeoData} fallbackTitle={p?.name ?? ""} fallbackDesc={p?.description ?? ""} url={`blanklabels.com/product/${p?.slug ?? "…"}`} content={p?.details ?? ""} /></Card>
+        <Card title="SEO"><SeoPanel seo={(a.seo ?? {}) as SeoData} fallbackTitle={p ? defaultSeoTitle(p) : ""} fallbackDesc={p ? defaultSeoDescription(p) : ""} url={`blanklabels.com/product/${p?.slug ?? "…"}`} content={p?.details ?? ""} /></Card>
+        <Card title="Product questions (FAQ)">
+          <Field label="One question per block: question on the first line, answer below, blank line between questions. Leave empty to show questions built from the specs.">
+            <textarea name="faqs" rows={8} defaultValue={(a.faqs ?? []).map((f) => `${f.q}\n${f.a}`).join("\n\n")} className={textarea} placeholder={"Do these labels need a ribbon?\nNo. Direct thermal labels print with heat only."} />
+          </Field>
+        </Card>
       </div>
       <aside className="space-y-5">
         <Card title="Publish">

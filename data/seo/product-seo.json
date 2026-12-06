@@ -1,0 +1,442 @@
+{
+ "BL-TTF-40010": {
+  "title": "4x1 Thermal Transfer Fanfold Labels",
+  "description": "4x1 thermal transfer fanfold labels, 22,000 per case in stacks of 11,000. Perforated, for ribbon printers. Fits Zebra. Made in USA, free shipping.",
+  "focus": "4x1 fanfold labels"
+ },
+ "BL-DTF-40020": {
+  "title": "4x2 Direct Thermal Fanfold Labels",
+  "description": "4x2 direct thermal fanfold labels, 12,000 per case in stacks of 6,000. Perforated, no ribbon needed. Fits Zebra/Eltron. Made in USA, free shipping.",
+  "focus": "4x2 fanfold labels"
+ },
+ "BL-TTF-40020": {
+  "title": "4x2 Thermal Transfer Fanfold Labels",
+  "description": "4x2 thermal transfer fanfold labels, 12,000 per case in stacks of 6,000. Perforated, for ribbon printers. Fits Zebra. Made in USA, free shipping.",
+  "focus": "4x2 fanfold labels"
+ },
+ "BL-DTF-40030": {
+  "title": "4x3 Direct Thermal Fanfold Labels",
+  "description": "4x3 direct thermal fanfold labels, 8,000 per case in stacks of 4,000. Perforated, no ribbon needed. Fits Zebra/Eltron. Made in USA, free shipping.",
+  "focus": "4x3 fanfold labels"
+ },
+ "BL-TTF-40030": {
+  "title": "4x3 Thermal Transfer Fanfold Labels",
+  "description": "4x3 thermal transfer fanfold labels, 8,000 per case in stacks of 4,000. Perforated, for ribbon printers. Fits Zebra. Made in USA, free shipping.",
+  "focus": "4x3 fanfold labels"
+ },
+ "BL-TTF-40040": {
+  "title": "4x4 Thermal Transfer Fanfold Labels",
+  "description": "4x4 thermal transfer fanfold labels, 6,000 per case in stacks of 3,000. Perforated, for ribbon printers. Fits Zebra. Made in USA, free shipping.",
+  "focus": "4x4 fanfold labels"
+ },
+ "BL-TTF-40060": {
+  "title": "4x6 Thermal Transfer Fanfold Labels",
+  "description": "4x6 thermal transfer fanfold labels, 4,000 per case in stacks of 2,000. Perforated, for ribbon printers. Fits Zebra. Made in USA, free shipping.",
+  "focus": "4x6 fanfold labels"
+ },
+ "BL-TTF-40065": {
+  "title": "4x6.5 Thermal Transfer Fanfold Labels",
+  "description": "4x6.5 thermal transfer fanfold labels, 4,000 per case in stacks of 2,000. Perforated, for ribbon printers. Fits Zebra. Made in USA, free shipping.",
+  "focus": "4x6.5 fanfold labels"
+ },
+ "BL-TTF-40080": {
+  "title": "4x8 Thermal Transfer Fanfold Labels",
+  "description": "4x8 thermal transfer fanfold labels, 3,000 per case in stacks of 1,000. Perforated, for ribbon printers. Fits Zebra. Made in USA, free shipping.",
+  "focus": "4x8 fanfold labels"
+ },
+ "BL-DTF-40040": {
+  "title": "4x4 Direct Thermal Fanfold Labels",
+  "description": "4x4 direct thermal fanfold labels, 6,000 per case in stacks of 3,000. Perforated, no ribbon needed. Fits Zebra/Eltron. Made in USA, free shipping.",
+  "focus": "4x4 fanfold labels"
+ },
+ "BL-DTF-40065": {
+  "title": "4x6.5 Direct Thermal Fanfold Labels",
+  "description": "4x6.5 direct thermal fanfold labels, 4,000 per case in stacks of 2,000. Perforated, no ribbon needed. Fits Zebra/Eltron. Made in USA, free shipping.",
+  "focus": "4x6.5 fanfold labels"
+ },
+ "BL-DTF-40060": {
+  "title": "4x6 Direct Thermal Fanfold Labels",
+  "description": "4x6 direct thermal fanfold labels, 4,000 per case in stacks of 2,000. Perforated, no ribbon needed. Fits Rollo/Zebra/Eltron. Made in USA, free shipping.",
+  "focus": "4x6 fanfold labels"
+ },
+ "BL-DTF-40080": {
+  "title": "4x8 Direct Thermal Fanfold Labels",
+  "description": "4x8 direct thermal fanfold labels, 3,000 per case in stacks of 1,000. Perforated, no ribbon needed. Fits Zebra/Eltron. Made in USA, free shipping.",
+  "focus": "4x8 fanfold labels"
+ },
+ "BL-INT-PP": {
+  "title": "eBay/PayPal Integrated Labels with Receipt",
+  "description": "Integrated 4.5\" x 7.5\" label plus paper receipt on one 8.5x11 sheet for eBay and PayPal shipping. Laser and inkjet. Made in USA, free shipping.",
+  "focus": "ebay paypal labels"
+ },
+ "BL-INT-FE": {
+  "title": "FedEx/UPS Integrated Labels with Receipt",
+  "description": "Integrated 7.5\" x 5.125\" label plus paper receipt on one 8.5x11 sheet for FedEx and UPS shipping. Laser and inkjet. Made in USA, free shipping.",
+  "focus": "integrated shipping labels with receipt"
+ },
+ "BL-INT-CNS": {
+  "title": "USPS Click-N-Ship Labels with Receipt",
+  "description": "Integrated 4.75\" x 6.812\" label plus paper receipt on one 8.5x11 sheet for USPS Click-N-Ship. Laser and inkjet. Made in USA, free shipping.",
+  "focus": "click n ship labels"
+ },
+ "BL-DTR-1-225125": {
+  "title": "2.25x1.25 Direct Thermal Labels, 1\" Core",
+  "description": "2.25x1.25 direct thermal barcode labels on 1\" cores, 32,000 per case (32 rolls of 1,000). Fits Zebra/Eltron/Rollo desktop printers. Made in USA.",
+  "focus": "2.25x1.25 direct thermal labels"
+ },
+ "BL-DTR-1-20010": {
+  "title": "2x1 Direct Thermal Barcode Labels, 1\" Core",
+  "description": "2x1 direct thermal barcode labels on 1\" cores, 44,000 per case (32 rolls of 1,375). Fits Zebra/Eltron/Rollo desktop printers. Made in USA.",
+  "focus": "2x1 direct thermal labels"
+ },
+ "BL-DTR-1-30010": {
+  "title": "3x1 Direct Thermal Barcode Labels, 1\" Core",
+  "description": "3x1 direct thermal barcode labels on 1\" cores, 33,000 per case (24 rolls of 1,375). Fits Zebra/Eltron/Rollo desktop printers. Made in USA.",
+  "focus": "3x1 direct thermal labels"
+ },
+ "BL-DTR-1-30020": {
+  "title": "3x2 Direct Thermal Barcode Labels, 1\" Core",
+  "description": "3x2 direct thermal barcode labels on 1\" cores, 18,000 per case (24 rolls of 750). Fits Zebra/Eltron/Rollo desktop printers. No ribbon needed. Made in USA.",
+  "focus": "3x2 direct thermal labels"
+ },
+ "BL-DTR-1-30030": {
+  "title": "3x3 Direct Thermal Barcode Labels, 1\" Core",
+  "description": "3x3 direct thermal barcode labels on 1\" cores, 12,000 per case (24 rolls of 500). Fits Zebra/Eltron/Rollo desktop printers. No ribbon needed. Made in USA.",
+  "focus": "3x3 direct thermal labels"
+ },
+ "BL-DTR-1-30050": {
+  "title": "3x5 Direct Thermal Barcode Labels, 1\" Core",
+  "description": "3x5 direct thermal barcode labels on 1\" cores, 7,200 per case (24 rolls of 300). Fits Zebra/Eltron/Rollo desktop printers. No ribbon needed. Made in USA.",
+  "focus": "3x5 direct thermal labels"
+ },
+ "BL-DTR-1-40010": {
+  "title": "4x1 Direct Thermal Barcode Labels, 1\" Core",
+  "description": "4x1 direct thermal barcode labels on 1\" cores, 22,000 per case (16 rolls of 1,375). Fits Zebra/Eltron/Rollo desktop printers. Made in USA.",
+  "focus": "4x1 direct thermal labels"
+ },
+ "BL-DTR-1-40020": {
+  "title": "4x2 Direct Thermal Barcode Labels, 1\" Core",
+  "description": "4x2 direct thermal barcode labels on 1\" cores, 12,000 per case (16 rolls of 750). Fits Zebra/Eltron/Rollo desktop printers. No ribbon needed. Made in USA.",
+  "focus": "4x2 direct thermal labels"
+ },
+ "BL-DTR-1-40030": {
+  "title": "4x3 Direct Thermal Barcode Labels, 1\" Core",
+  "description": "4x3 direct thermal barcode labels on 1\" cores, 8,000 per case (16 rolls of 500). Fits Zebra/Eltron/Rollo desktop printers. No ribbon needed. Made in USA.",
+  "focus": "4x3 direct thermal labels"
+ },
+ "BL-DTR-1-40040": {
+  "title": "4x4 Direct Thermal Barcode Labels, 1\" Core",
+  "description": "4x4 direct thermal barcode labels on 1\" cores, 6,000 per case (16 rolls of 375). Fits Zebra/Eltron/Rollo desktop printers. No ribbon needed. Made in USA.",
+  "focus": "4x4 direct thermal labels"
+ },
+ "BL-DTR-1-40050": {
+  "title": "4x5 Direct Thermal Shipping Labels, 1\" Core",
+  "description": "4x5 direct thermal shipping labels on 1\" cores, 4,800 per case (16 rolls of 300). Fits Zebra/Eltron/Rollo desktop printers. No ribbon needed. Made in USA.",
+  "focus": "4x5 direct thermal labels"
+ },
+ "BL-DTR-1-40060": {
+  "title": "4x6 Direct Thermal Shipping Labels, 1\" Core",
+  "description": "4x6 direct thermal shipping labels on 1\" cores, 4,000 per case (16 rolls of 250). Fits Rollo/Zebra/Eltron desktop printers. No ribbon needed. Made in USA.",
+  "focus": "4x6 direct thermal labels"
+ },
+ "BL-DTR-1-40065": {
+  "title": "4x6.5 Direct Thermal Shipping Labels, 1\" Core",
+  "description": "4x6.5 direct thermal shipping labels on 1\" cores, 3,760 per case (16 rolls of 235). Fits Zebra/Eltron/Rollo desktop printers. Made in USA.",
+  "focus": "4x6.5 direct thermal labels"
+ },
+ "BL-DTR-1-40080": {
+  "title": "4x8 Direct Thermal Shipping Labels, 1\" Core",
+  "description": "4x8 direct thermal shipping labels on 1\" cores, 3,040 per case (16 rolls of 190). Fits Zebra/Eltron/Rollo desktop printers. No ribbon needed. Made in USA.",
+  "focus": "4x8 direct thermal labels"
+ },
+ "BL-DTR-3-20010": {
+  "title": "2x1 Direct Thermal Barcode Labels, 3\" Core",
+  "description": "2x1 direct thermal barcode labels on 3\" cores, 44,000 per case (8 rolls of 5,500). Fits Zebra industrial printers. No ribbon needed. Made in USA.",
+  "focus": "2x1 direct thermal labels"
+ },
+ "BL-DTR-3-20020": {
+  "title": "2x2 Direct Thermal Barcode Labels, 3\" Core",
+  "description": "2x2 direct thermal barcode labels on 3\" cores, 24,000 per case (8 rolls of 3,000). Fits Zebra industrial printers. No ribbon needed. Made in USA.",
+  "focus": "2x2 direct thermal labels"
+ },
+ "BL-DTR-3-30030": {
+  "title": "3x3 Direct Thermal Barcode Labels, 3\" Core",
+  "description": "3x3 direct thermal barcode labels on 3\" cores, 12,000 per case (6 rolls of 2,000). Fits Zebra industrial printers. No ribbon needed. Made in USA.",
+  "focus": "3x3 direct thermal labels"
+ },
+ "BL-DTR-3-30050": {
+  "title": "3x5 Direct Thermal Barcode Labels, 3\" Core",
+  "description": "3x5 direct thermal barcode labels on 3\" cores, 7,200 per case (6 rolls of 1,200). Fits Zebra industrial printers. No ribbon needed. Made in USA.",
+  "focus": "3x5 direct thermal labels"
+ },
+ "BL-DTR-3-40010": {
+  "title": "4x1 Direct Thermal Barcode Labels, 3\" Core",
+  "description": "4x1 direct thermal barcode labels on 3\" cores, 22,000 per case (4 rolls of 5,500). Fits Zebra industrial printers. No ribbon needed. Made in USA.",
+  "focus": "4x1 direct thermal labels"
+ },
+ "BL-DTR-3-40020": {
+  "title": "4x2 Direct Thermal Barcode Labels, 3\" Core",
+  "description": "4x2 direct thermal barcode labels on 3\" cores, 12,000 per case (4 rolls of 3,000). Fits Zebra industrial printers. No ribbon needed. Made in USA.",
+  "focus": "4x2 direct thermal labels"
+ },
+ "BL-DTR-3-40025": {
+  "title": "4x2.5 Direct Thermal Barcode Labels, 3\" Core",
+  "description": "4x2.5 direct thermal barcode labels on 3\" cores, 9,600 per case (4 rolls of 2,400). Fits Zebra industrial printers. No ribbon needed. Made in USA.",
+  "focus": "4x2.5 direct thermal labels"
+ },
+ "BL-DTR-3-40030": {
+  "title": "4x3 Direct Thermal Barcode Labels, 3\" Core",
+  "description": "4x3 direct thermal barcode labels on 3\" cores, 8,000 per case (4 rolls of 2,000). Fits Zebra industrial printers. No ribbon needed. Made in USA.",
+  "focus": "4x3 direct thermal labels"
+ },
+ "BL-DTR-3-40040": {
+  "title": "4x4 Direct Thermal Barcode Labels, 3\" Core",
+  "description": "4x4 direct thermal barcode labels on 3\" cores, 6,000 per case (4 rolls of 1,500). Fits Zebra industrial printers. No ribbon needed. Made in USA.",
+  "focus": "4x4 direct thermal labels"
+ },
+ "BL-DTR-3-40050": {
+  "title": "4x5 Direct Thermal Shipping Labels, 3\" Core",
+  "description": "4x5 direct thermal shipping labels on 3\" cores, 4,800 per case (4 rolls of 1,200). Fits Zebra industrial printers. No ribbon needed. Made in USA.",
+  "focus": "4x5 direct thermal labels"
+ },
+ "BL-DTR-3-40060": {
+  "title": "4x6 Direct Thermal Shipping Labels, 3\" Core",
+  "description": "4x6 direct thermal shipping labels on 3\" cores, 4,000 per case (4 rolls of 1,000). Fits Zebra industrial printers. No ribbon needed. Made in USA.",
+  "focus": "4x6 direct thermal labels"
+ },
+ "BL-DTR-3-40065": {
+  "title": "4x6.5 Direct Thermal Shipping Labels, 3\" Core",
+  "description": "4x6.5 direct thermal shipping labels on 3\" cores, 3,700 per case (4 rolls of 925). Fits Zebra industrial printers. No ribbon needed. Made in USA.",
+  "focus": "4x6.5 direct thermal labels"
+ },
+ "BL-DTR-3-40080": {
+  "title": "4x8 Direct Thermal Shipping Labels, 3\" Core",
+  "description": "4x8 direct thermal shipping labels on 3\" cores, 3,000 per case (4 rolls of 750). Fits Zebra industrial printers. No ribbon needed. Made in USA.",
+  "focus": "4x8 direct thermal labels"
+ },
+ "BL-DTR-3-40120": {
+  "title": "4x12 Direct Thermal Barcode Labels, 3\" Core",
+  "description": "4x12 direct thermal barcode labels on 3\" cores, 2,000 per case (4 rolls of 500). Fits Zebra industrial printers. No ribbon needed. Made in USA.",
+  "focus": "4x12 direct thermal labels"
+ },
+ "BL-TTR-3-20010": {
+  "title": "2x1 Thermal Transfer Barcode Labels, 3\" Core",
+  "description": "2x1 thermal transfer barcode labels on 3\" cores, 44,000 per case (8 rolls of 5,500). Fits Zebra industrial printers. Durable ribbon print. Made in USA.",
+  "focus": "2x1 thermal transfer labels"
+ },
+ "BL-TTR-3-30010": {
+  "title": "3x1 Thermal Transfer Barcode Labels, 3\" Core",
+  "description": "3x1 thermal transfer barcode labels on 3\" cores, 33,000 per case (6 rolls of 5,500). Fits Zebra industrial printers. Durable ribbon print. Made in USA.",
+  "focus": "3x1 thermal transfer labels"
+ },
+ "BL-TTR-3-30020": {
+  "title": "3x2 Thermal Transfer Barcode Labels, 3\" Core",
+  "description": "3x2 thermal transfer barcode labels on 3\" cores, 18,000 per case (6 rolls of 3,000). Fits Zebra industrial printers. Durable ribbon print. Made in USA.",
+  "focus": "3x2 thermal transfer labels"
+ },
+ "BL-TTR-3-30030": {
+  "title": "3x3 Thermal Transfer Barcode Labels, 3\" Core",
+  "description": "3x3 thermal transfer barcode labels on 3\" cores, 12,000 per case (6 rolls of 2,000). Fits Zebra industrial printers. Durable ribbon print. Made in USA.",
+  "focus": "3x3 thermal transfer labels"
+ },
+ "BL-TTR-3-30050": {
+  "title": "3x5 Thermal Transfer Barcode Labels, 3\" Core",
+  "description": "3x5 thermal transfer barcode labels on 3\" cores, 1,200 per roll. Fits Zebra industrial printers. Durable ribbon print. Made in USA.",
+  "focus": "3x5 thermal transfer labels"
+ },
+ "BL-TTR-3-40010": {
+  "title": "4x1 Thermal Transfer Barcode Labels, 3\" Core",
+  "description": "4x1 thermal transfer barcode labels on 3\" cores, 22,000 per case (4 rolls of 5,500). Fits Zebra industrial printers. Durable ribbon print. Made in USA.",
+  "focus": "4x1 thermal transfer labels"
+ },
+ "BL-TTR-3-40020": {
+  "title": "4x2 Thermal Transfer Barcode Labels, 3\" Core",
+  "description": "4x2 thermal transfer barcode labels on 3\" cores, 12,000 per case (4 rolls of 3,000). Fits Zebra industrial printers. Durable ribbon print. Made in USA.",
+  "focus": "4x2 thermal transfer labels"
+ },
+ "BL-TTR-3-40025": {
+  "title": "4x2.5 Thermal Transfer Labels, 3\" Core",
+  "description": "4x2.5 thermal transfer barcode labels on 3\" cores, 9,600 per case (4 rolls of 2,400). Fits Zebra industrial printers. Durable ribbon print. Made in USA.",
+  "focus": "4x2.5 thermal transfer labels"
+ },
+ "BL-TTR-3-40030": {
+  "title": "4x3 Thermal Transfer Barcode Labels, 3\" Core",
+  "description": "4x3 thermal transfer barcode labels on 3\" cores, 8,000 per case (4 rolls of 2,000). Fits Zebra industrial printers. Durable ribbon print. Made in USA.",
+  "focus": "4x3 thermal transfer labels"
+ },
+ "BL-TTR-3-40040": {
+  "title": "4x4 Thermal Transfer Barcode Labels, 3\" Core",
+  "description": "4x4 thermal transfer barcode labels on 3\" cores, 6,000 per case (4 rolls of 1,500). Fits Zebra industrial printers. Durable ribbon print. Made in USA.",
+  "focus": "4x4 thermal transfer labels"
+ },
+ "BL-TTR-3-40050": {
+  "title": "4x5 Thermal Transfer Shipping Labels, 3\" Core",
+  "description": "4x5 thermal transfer shipping labels on 3\" cores, 4,800 per case (4 rolls of 1,200). Fits Zebra industrial printers. Durable ribbon print. Made in USA.",
+  "focus": "4x5 thermal transfer labels"
+ },
+ "BL-TTR-3-40060": {
+  "title": "4x6 Thermal Transfer Shipping Labels, 3\" Core",
+  "description": "4x6 thermal transfer shipping labels on 3\" cores, 4,000 per case (4 rolls of 1,000). Fits Zebra industrial printers. Durable ribbon print. Made in USA.",
+  "focus": "4x6 thermal transfer labels"
+ },
+ "BL-TTR-3-40060-NP": {
+  "title": "4x6 No-Perf Thermal Transfer Labels, 3\" Core",
+  "description": "4x6 thermal transfer labels with no perforation on 3\" cores, 4,000 per case (4 rolls of 1,000). Fits Zebra industrial printers. Made in USA.",
+  "focus": "4x6 thermal transfer labels"
+ },
+ "BL-TTR-3-40065": {
+  "title": "4x6.5 Thermal Transfer Labels, 3\" Core",
+  "description": "4x6.5 thermal transfer shipping labels on 3\" cores, 3,700 per case (4 rolls of 925). Fits Zebra industrial printers. Durable ribbon print. Made in USA.",
+  "focus": "4x6.5 thermal transfer labels"
+ },
+ "BL-TTR-3-40080": {
+  "title": "4x8 Thermal Transfer Shipping Labels, 3\" Core",
+  "description": "4x8 thermal transfer shipping labels on 3\" cores, 3,000 per case (4 rolls of 750). Fits Zebra industrial printers. Durable ribbon print. Made in USA.",
+  "focus": "4x8 thermal transfer labels"
+ },
+ "BL-TTR-3-40100": {
+  "title": "4x10 Thermal Transfer Barcode Labels, 3\" Core",
+  "description": "4x10 thermal transfer barcode labels on 3\" cores, 2,500 per case (4 rolls of 625). Fits Zebra industrial printers. Durable ribbon print. Made in USA.",
+  "focus": "4x10 thermal transfer labels"
+ },
+ "BL-SL-1NC": {
+  "title": "Full Sheet Labels 8.5x11 (5165 Compatible)",
+  "description": "8.5x11 labels, 1 per 8.5x11 sheet, for laser and inkjet printers. Same layout as 5165, 15265 templates. Made in USA, free shipping.",
+  "focus": "full sheet labels"
+ },
+ "BL-SL-1V": {
+  "title": "8.5x11 Full Sheet Labels, Vertical Back Slit",
+  "description": "8.5x11 full sheet labels with a vertical back slit for easy peeling. Laser and inkjet. Same layout as 5165 templates. Made in USA, free shipping.",
+  "focus": "full sheet labels back slit"
+ },
+ "BL-SL-1H": {
+  "title": "8.5x11 Full Sheet Labels, Horizontal Back Slit",
+  "description": "8.5x11 full sheet labels with a horizontal back slit for easy peeling. Laser and inkjet. Same layout as 5165 templates. Made in USA, free shipping.",
+  "focus": "full sheet labels back slit"
+ },
+ "BL-SL-10": {
+  "title": "4x2 Labels, 10 per Sheet (5163 Compatible)",
+  "description": "4x2 labels, 10 per 8.5x11 sheet, for laser and inkjet printers. Same layout as 5163, 15513 templates. Made in USA, free shipping.",
+  "focus": "10 labels per sheet"
+ },
+ "BL-SL-108C": {
+  "title": "3/4 Inch Round Labels, 108 per Sheet",
+  "description": "3/4\" round labels, 108 per 8.5x11 sheet, for any laser or inkjet printer. Permanent adhesive. Made in USA, free US shipping.",
+  "focus": "3/4 inch round labels"
+ },
+ "BL-SL-14": {
+  "title": "4x1.33 Labels, 14 per Sheet (5162 Compatible)",
+  "description": "4x1.33 labels, 14 per 8.5x11 sheet, for laser and inkjet printers. Same layout as 5162, 18262 templates. Made in USA, free shipping.",
+  "focus": "14 labels per sheet"
+ },
+ "BL-SL-2H": {
+  "title": "Half Sheet Labels 8.5x5.5 (5126 Compatible)",
+  "description": "8.5x5.5 labels, 2 per 8.5x11 sheet, for laser and inkjet printers. Same layout as 5126, 15516 templates. Made in USA, free shipping.",
+  "focus": "half sheet labels"
+ },
+ "BL-SL-2RC": {
+  "title": "8x5 Round Corner Labels, 2 per Sheet",
+  "description": "8x5 shipping labels, 2 per 8.5x11 sheet, for any laser or inkjet printer. Permanent adhesive. Made in USA, free US shipping.",
+  "focus": "2 labels per sheet"
+ },
+ "BL-SL-20C": {
+  "title": "2 Inch Round Labels, 20 per Sheet",
+  "description": "2\" round labels, 20 per 8.5x11 sheet, for any laser or inkjet printer. Permanent adhesive. Made in USA, free US shipping.",
+  "focus": "2 inch round labels"
+ },
+ "BL-SL-20": {
+  "title": "4x1 Labels, 20 per Sheet (5161 Compatible)",
+  "description": "4x1 labels, 20 per 8.5x11 sheet, for laser and inkjet printers. Same layout as 5161, 5261 templates. Made in USA, free shipping.",
+  "focus": "20 labels per sheet"
+ },
+ "BL-SL-22": {
+  "title": "4.25x1 Labels, 22 per Sheet",
+  "description": "4.25x1 address labels, 22 per 8.5x11 sheet, for any laser or inkjet printer. Permanent adhesive. Made in USA, free US shipping.",
+  "focus": "22 labels per sheet"
+ },
+ "BL-SL-3V": {
+  "title": "2.83x11 Labels, 3 per Sheet (Vertical)",
+  "description": "2.83x11 shipping labels, 3 per 8.5x11 sheet, for any laser or inkjet printer. Permanent adhesive. Made in USA, free US shipping.",
+  "focus": "3 labels per sheet"
+ },
+ "BL-SL-3H": {
+  "title": "8.5x3.67 Labels, 3 per Sheet",
+  "description": "8.5x3.67 shipping labels, 3 per 8.5x11 sheet, for any laser or inkjet printer. Permanent adhesive. Made in USA, free US shipping.",
+  "focus": "3 labels per sheet"
+ },
+ "BL-SL-30C": {
+  "title": "1.5 Inch Round Labels, 30 per Sheet",
+  "description": "1.5\" round labels, 30 per 8.5x11 sheet, for any laser or inkjet printer. Permanent adhesive. Made in USA, free US shipping.",
+  "focus": "1.5 inch round labels"
+ },
+ "BL-SL-30": {
+  "title": "2.625x1 Labels, 30 per Sheet (5160 Compatible)",
+  "description": "2.625x1 labels, 30 per 8.5x11 sheet, for laser and inkjet printers. Same layout as 5160, 5260 templates. Made in USA, free shipping.",
+  "focus": "30 labels per sheet"
+ },
+ "BL-SL-33": {
+  "title": "2.83x1 Labels, 33 per Sheet",
+  "description": "2.83x1 address labels, 33 per 8.5x11 sheet, for any laser or inkjet printer. Permanent adhesive. Made in USA, free US shipping.",
+  "focus": "33 labels per sheet"
+ },
+ "BL-SL-4-2": {
+  "title": "3.5x5 Labels, 4 per Sheet",
+  "description": "3.5x5 shipping labels, 4 per 8.5x11 sheet, for any laser or inkjet printer. Permanent adhesive. Made in USA, free US shipping.",
+  "focus": "4 labels per sheet"
+ },
+ "BL-SL-4": {
+  "title": "4x5 Labels, 4 per Sheet",
+  "description": "4x5 shipping labels, 4 per 8.5x11 sheet, for any laser or inkjet printer. Permanent adhesive. Made in USA, free US shipping.",
+  "focus": "4 labels per sheet"
+ },
+ "BL-SL-4SC": {
+  "title": "4.25x5.5 Labels, 4 per Sheet, Square Corners",
+  "description": "4.25x5.5 shipping labels, 4 per 8.5x11 sheet, for any laser or inkjet printer. Permanent adhesive. Made in USA, free US shipping.",
+  "focus": "4 labels per sheet"
+ },
+ "BL-SL-50": {
+  "title": "1.5x1 Labels, 50 per Sheet",
+  "description": "1.5x1 address labels, 50 per 8.5x11 sheet, for any laser or inkjet printer. Permanent adhesive. Made in USA, free US shipping.",
+  "focus": "50 labels per sheet"
+ },
+ "BL-SL-6": {
+  "title": "4x3.33 Labels, 6 per Sheet (5164 Compatible)",
+  "description": "4x3.33 labels, 6 per 8.5x11 sheet, for laser and inkjet printers. Same layout as 5164, 15264 templates. Made in USA, free shipping.",
+  "focus": "6 labels per sheet"
+ },
+ "BL-SL-8": {
+  "title": "4x2.5 Labels, 8 per Sheet",
+  "description": "4x2.5 address labels, 8 per 8.5x11 sheet, for any laser or inkjet printer. Permanent adhesive. Made in USA, free US shipping.",
+  "focus": "8 labels per sheet"
+ },
+ "BL-SL-80": {
+  "title": "1.75x.5 Labels, 80 per Sheet (5167 Compatible)",
+  "description": "1.75x.5 labels, 80 per 8.5x11 sheet, for laser and inkjet printers. Same layout as 5167, 15667 templates. Made in USA, free shipping.",
+  "focus": "80 labels per sheet"
+ },
+ "BL-SL-63C": {
+  "title": "1 Inch Round Labels, 63 per Sheet",
+  "description": "1\" round labels, 63 per 8.5x11 sheet, for any laser or inkjet printer. Permanent adhesive. Made in USA, free US shipping.",
+  "focus": "1 inch round labels"
+ },
+ "BL-SL-CD": {
+  "title": "CD/DVD Labels, Large Center, 2 per Sheet",
+  "description": "CD/DVD labels with a large center hole, 2 per 8.5x11 sheet, for inkjet and laser printers. Permanent adhesive. Made in USA, free US shipping.",
+  "focus": "cd dvd labels"
+ },
+ "BL-SL-FFN": {
+  "title": "Full Face CD/DVD Labels, 2 per Sheet",
+  "description": "Full face CD/DVD labels with a small center hole, 2 per sheet, printing edge to edge on inkjet and laser printers. Made in USA, free shipping.",
+  "focus": "full face cd labels"
+ },
+ "BL-SL-FFM": {
+  "title": "Memorex Style Full Face CD/DVD Labels",
+  "description": "Memorex-style full face CD/DVD labels, 2 per sheet, with a small center hole. Fits Memorex label templates. Made in USA, free US shipping.",
+  "focus": "memorex cd labels"
+ },
+ "BL-SL-CDM": {
+  "title": "Memorex Style CD/DVD Labels, Large Center",
+  "description": "Memorex-style CD/DVD labels with a large center hole, 2 per sheet, for inkjet and laser printers. Fits Memorex templates. Made in USA.",
+  "focus": "memorex dvd labels"
+ }
+}

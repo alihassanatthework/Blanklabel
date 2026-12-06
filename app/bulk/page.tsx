@@ -15,7 +15,7 @@ import { money, perLabelMoney } from "@/lib/utils";
 import type { Product } from "@/types";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Bulk & Business",
+  title: "Bulk & Wholesale Shipping Labels",
   description: "Case pricing for warehouses, 3PLs and high-volume sellers. Tiered savings on 4x6 fanfold and thermal rolls, plus a free sample pack.",
   path: "/bulk",
 });

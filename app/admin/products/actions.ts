@@ -64,6 +64,8 @@ export async function saveProductFull(fd: FormData) {
   const seo: Record<string, unknown> = {};
   for (const k of ["title", "description", "focus", "canonical", "ogTitle", "ogDescription", "ogImage"]) { const v = str(fd, `seo_${k}`, 400); if (v) seo[k] = v; }
   if (bool(fd, "seo_noindex")) seo.noindex = true;
+  const faqs = str(fd, "faqs", 8000).split(/\r?\n\s*\r?\n/).map((b) => b.trim().split(/\r?\n/)).filter((l) => l.length > 1 && l[0].trim())
+    .map(([q, ...a]) => ({ q: q.trim().slice(0, 200), a: a.join(" ").trim().slice(0, 1200) })).filter((f) => f.a).slice(0, 20);
 
   const sale = Number(fd.get("sale_pct")) > 0 ? { pct: Math.min(95, Number(fd.get("sale_pct"))), from: str(fd, "sale_from", 12), to: str(fd, "sale_to", 12) } : undefined;
   const admin: AdminProduct = {
@@ -80,7 +82,7 @@ export async function saveProductFull(fd: FormData) {
     externalUrl: str(fd, "external_url", 300), buttonText: str(fd, "button_text", 60), purchaseNote: str(fd, "purchase_note", 1000),
     reviewsEnabled: bool(fd, "reviews_enabled"), visibility: (str(fd, "visibility", 10) || "visible") as AdminProduct["visibility"],
     featured: bool(fd, "featured"), password: str(fd, "password", 60),
-    attributes, image: imageId, gallery, sale, basePrices: tt.base, hiddenTiers: tt.hidden, seo,
+    attributes, image: imageId, gallery, sale, basePrices: tt.base, hiddenTiers: tt.hidden, seo, faqs,
   };
 
   const base: Product = prev?.data ?? {

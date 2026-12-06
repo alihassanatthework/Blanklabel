@@ -11,7 +11,7 @@ import { getFaqs } from "@/lib/data";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Custom printed labels",
+  title: "Custom Printed Labels, Made in USA",
   description: "Custom labels printed with your graphics in Charlotte, NC. Send artwork, approve a proof, and we print and ship. Request a free quote.",
   path: "/custom-labels",
 });

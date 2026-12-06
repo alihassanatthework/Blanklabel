@@ -7,7 +7,7 @@ import { getMaterials } from "@/lib/data";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Materials & Colors",
+  title: "Direct Thermal vs Thermal Transfer Labels",
   description: "Compare direct thermal, thermal transfer and laser/inkjet label materials - ribbon, durability, best uses and printers - plus label colours.",
   path: "/materials-colors",
 });

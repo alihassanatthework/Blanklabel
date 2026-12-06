@@ -7,7 +7,7 @@ import { excerptOf, runPostSchedule, type PostRow } from "@/lib/server/posts";
 import { pageMetadata } from "@/lib/seo";
 
 export const dynamic = "force-dynamic";
-export const metadata: Metadata = pageMetadata({ title: "Blog", description: "Label guides, shipping tips and news from BlankLabels.", path: "/blog" });
+export const metadata: Metadata = pageMetadata({ title: "Label Printing Guides & Tips", description: "Guides to blank labels, thermal printing, sheet labels and shipping from the BlankLabels team in Charlotte, NC.", path: "/blog" });
 
 export default async function Blog({ searchParams }: { searchParams: Promise<{ page?: string; tag?: string; cat?: string }> }) {
   await runPostSchedule();

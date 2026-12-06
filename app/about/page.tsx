@@ -9,7 +9,7 @@ import { getSiteConfig } from "@/lib/data";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
-  title: "About us",
+  title: "About BlankLabels: USA Label Manufacturer",
   description: "BlankLabels is a USA label manufacturer in Charlotte, NC with 20+ years of experience, quantity discounts and a Price Beat Promise.",
   path: "/about",
 });

@@ -11,9 +11,13 @@ import { getAllProducts, getCategories, getProductBySlug, getRelatedProducts, ge
 import { categoryHref } from "@/lib/data/categories";
 import { redirectOrNotFound } from "@/lib/server/redirects";
 import { approvedReviews, reviewSettings } from "@/lib/server/reviews";
-import { breadcrumbJsonLd, JsonLd, pageMetadata, productJsonLd } from "@/lib/seo";
+import { unstable_cache } from "next/cache";
+import { ProductFaqs } from "@/components/product/ProductFaqs";
+import { availability } from "@/lib/server/inventory";
+import { defaultSeoDescription, defaultSeoTitle, productFaqs } from "@/lib/product-seo";
+import { breadcrumbJsonLd, JsonLd, ogImageUrl, pageMetadata, productJsonLd } from "@/lib/seo";
 import { fromPerLabel } from "@/lib/pricing";
-import { perLabelMoney } from "@/lib/utils";
+import { mediaSize, perLabelMoney } from "@/lib/utils";
 
 type Params = { slug: string };
 
@@ -27,20 +31,31 @@ export async function generateStaticParams(): Promise<Params[]> {
 export async function generateMetadata({ params }: { params: Promise<Params> }): Promise<Metadata> {
   const p = await getProductBySlug((await params).slug);
   if (!p) return {};
+  const s = p.seo ?? {};
+  const fallbackDesc = `${defaultSeoDescription(p)} From ${perLabelMoney(fromPerLabel(p))} per label.`;
   return pageMetadata({
-    title: p.name,
-    description: `${p.name}. From ${perLabelMoney(fromPerLabel(p))} per label. Made in the USA with free US shipping. SKU ${p.sku}.`,
+    title: s.title || defaultSeoTitle(p),
+    description: s.description || (fallbackDesc.length <= 155 ? fallbackDesc : defaultSeoDescription(p)),
     path: `/product/${p.slug}`,
+    canonical: s.canonical,
+    ogTitle: s.ogTitle,
+    ogDescription: s.ogDescription,
+    image: s.ogImage || (p.images?.length ? mediaSize(p.images[0], "large") : ogImageUrl(p.name, `From ${perLabelMoney(fromPerLabel(p))} per label · Made in USA`)),
+    noindex: s.noindex,
   });
 }
+
+// Stock for structured data; refreshed every few minutes rather than on every request.
+const stockFor = unstable_cache(async (sku: string) => (await availability([sku]))[sku] ?? null, ["seo-stock"], { revalidate: 300, tags: ["catalog"] });
 
 export default async function ProductPage({ params }: { params: Promise<Params> }) {
   const { slug } = await params;
   const p = await getProductBySlug(slug);
   if (!p) return redirectOrNotFound(`/product/${slug}`);
-  const [categories, related, site, rv, rs] = await Promise.all([getCategories(), getRelatedProducts(p.id, 8), getSiteConfig(), approvedReviews(p.id), reviewSettings()]);
+  const [categories, related, site, rv, rs, stock] = await Promise.all([getCategories(), getRelatedProducts(p.id, 8), getSiteConfig(), approvedReviews(p.id), reviewSettings(), stockFor(p.sku)]);
   const showReviews = rs.reviewsEnabled && rv.open;
   const cat = categories.find((c) => c.id === p.categoryId)!;
+  const faqs = productFaqs(p, { returnsDays: site.returnsDays, freeShipping: site.freeShipping });
   const parent = categories.find((c) => c.id === cat.parentId);
   const crumbs = [
     { label: "Home", href: "/" },
@@ -52,7 +67,7 @@ export default async function ProductPage({ params }: { params: Promise<Params> 
 
   return (
     <div className="pb-24 lg:pb-0">
-      <JsonLd data={productJsonLd(p, showReviews && rs.ratingsEnabled ? rv.reviews : [])} />
+      <JsonLd data={productJsonLd(p, showReviews && rs.ratingsEnabled ? rv.reviews : [], { available: stock, category: [parent?.name, cat.name].filter(Boolean).join(" > "), freeShipping: site.freeShipping, returnsDays: site.returnsDays })} />
       <JsonLd data={breadcrumbJsonLd(crumbs)} />
       <div className="container-x pt-6 pb-12 lg:pt-8">
         <Breadcrumbs items={crumbs} />
@@ -73,6 +88,10 @@ export default async function ProductPage({ params }: { params: Promise<Params> 
             <ProductReviews reviews={rv.reviews} ratings={rs.ratingsEnabled} />
           </div>
         )}
+
+        <div className="mt-14">
+          <ProductFaqs faqs={faqs} />
+        </div>
 
         <div className="mt-14">
           <BoughtTogether product={p} companions={related.slice(0, 2)} />

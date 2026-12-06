@@ -1,3 +1,6 @@
+import productSeo from "@/data/seo/product-seo.json";
+import wpPosts from "@/data/seo/wp-posts.json";
+
 // Append-only list of migrations. Never edit an applied entry; add a new one.
 export const MIGRATIONS: string[] = [
   `
@@ -595,5 +598,67 @@ export const MIGRATIONS: string[] = [
     created_at timestamptz not null default now()
   );
   create index on review_photos(review_id);
+  `,
+  // SEO: search titles, descriptions and focus keywords for every product (only where an admin has not set any),
+  // the 15 WordPress blog posts moved to /blog, and 301s from every old WordPress URL that changed.
+  `
+  update products p set admin = p.admin || jsonb_build_object('seo', x.value), updated_at = now()
+    from jsonb_each($seo$${JSON.stringify(productSeo)}$seo$::jsonb) x
+   where p.sku = x.key and coalesce(p.admin->'seo', '{}'::jsonb) = '{}'::jsonb;
+
+  insert into posts(type, title, slug, content, excerpt, status, published_at, created_at, updated_at, seo, comments_open)
+  select 'post', x->>'title', x->>'slug', x->'blocks', x->>'excerpt', 'published',
+         (x->>'date')::timestamptz, (x->>'date')::timestamptz, (x->>'modified')::timestamptz, x->'seo', true
+    from jsonb_array_elements($wp$${JSON.stringify(wpPosts)}$wp$::jsonb) x
+  on conflict (type, slug) do nothing;
+
+  insert into redirects(from_path, to_path, code, note) values
+    ('/product/4-x-1-fanfold-thermal-transfer-labels', '/product/4-x-1-thermal-transfer-labels-fanfolded', 301, 'WordPress URL (SEO migration)'),
+    ('/product/4-x-2-fanfold-thermal-transfer-labels', '/product/4-x-2-thermal-transfer-labels-fanfolded', 301, 'WordPress URL (SEO migration)'),
+    ('/product/4-x-3-fanfold-thermal-transfer-labels', '/product/4-x-3-thermal-transfer-labels-fanfolded', 301, 'WordPress URL (SEO migration)'),
+    ('/product/4-x-4-fanfold-thermal-transfer-labels', '/product/4-x-4-thermal-transfer-labels-fanfolded', 301, 'WordPress URL (SEO migration)'),
+    ('/product/4-x-6-fanfold-thermal-transfer-labels', '/product/4-x-6-thermal-transfer-labels-fanfolded', 301, 'WordPress URL (SEO migration)'),
+    ('/product/4-x-6-5-fanfold-thermal-transfer-labels', '/product/4-x-6-5-thermal-transfer-labels-fanfolded', 301, 'WordPress URL (SEO migration)'),
+    ('/product/4-x-8-fanfold-thermal-transfer-labels', '/product/4-x-8-thermal-transfer-labels-fanfolded', 301, 'WordPress URL (SEO migration)'),
+    ('/product/4-x-2-fanfold-direct-thermal-labels', '/product/4-x-2-direct-thermal-labels-fanfolded', 301, 'WordPress URL (SEO migration)'),
+    ('/product/4-x-3-fanfold-direct-thermal-labels', '/product/4-x-3-direct-thermal-labels-fanfolded', 301, 'WordPress URL (SEO migration)'),
+    ('/product/4-x-4-fanfold-direct-thermal-labels', '/product/4-x-4-direct-thermal-labels-fanfolded', 301, 'WordPress URL (SEO migration)'),
+    ('/product/4-x-6-fanfold-direct-thermal-labels', '/product/4-x-6-direct-thermal-labels-fanfolded', 301, 'WordPress URL (SEO migration)'),
+    ('/product/4-x-6-50-fanfold-direct-thermal-labels', '/product/4-x-6-50-direct-thermal-labels-fanfolded', 301, 'WordPress URL (SEO migration)'),
+    ('/product/4-x-8-fanfold-direct-thermal-labels', '/product/4-x-8-direct-thermal-labels-fanfolded', 301, 'WordPress URL (SEO migration)'),
+    ('/product/3-x-1-direct-thermal-labels-on-3-cores', '/shop/rolls/direct-thermal-rolls', 301, 'WordPress URL (SEO migration)'),
+    ('/product/3-x-2-direct-thermal-labels-on-3-cores', '/shop/rolls/direct-thermal-rolls', 301, 'WordPress URL (SEO migration)'),
+    ('/labeling-hacks-how-to-make-your-own-stickers-at-home', '/blog/labeling-hacks-how-to-make-your-own-stickers-at-home', 301, 'WordPress URL (SEO migration)'),
+    ('/how-small-businesses-can-use-labels-for-diy-packaging', '/blog/how-small-businesses-can-use-labels-for-diy-packaging', 301, 'WordPress URL (SEO migration)'),
+    ('/how-custom-printed-labels-can-increase-sales', '/blog/how-custom-printed-labels-can-increase-sales', 301, 'WordPress URL (SEO migration)'),
+    ('/creative-ways-to-use-blank-labels-for-promotions-and-events', '/blog/creative-ways-to-use-blank-labels-for-promotions-and-events', 301, 'WordPress URL (SEO migration)'),
+    ('/diy-custom-labels-how-to-print-professional-quality-labels-at-home', '/blog/diy-custom-labels-how-to-print-professional-quality-labels-at-home', 301, 'WordPress URL (SEO migration)'),
+    ('/label-printing-mistakes-to-avoid-tips-for-a-smooth-printing-process', '/blog/label-printing-mistakes-to-avoid-tips-for-a-smooth-printing-process', 301, 'WordPress URL (SEO migration)'),
+    ('/how-to-properly-store-blank-labels-to-prevent-damage', '/blog/how-to-properly-store-blank-labels-to-prevent-damage', 301, 'WordPress URL (SEO migration)'),
+    ('/choosing-the-right-labels-for-warehouse-and-inventory-management', '/blog/choosing-the-right-labels-for-warehouse-and-inventory-management', 301, 'WordPress URL (SEO migration)'),
+    ('/best-blank-labels-for-e-commerce-and-small-businesses', '/blog/best-blank-labels-for-e-commerce-and-small-businesses', 301, 'WordPress URL (SEO migration)'),
+    ('/10-creative-uses-for-blank-labels-you-havent-thought-of', '/blog/10-creative-uses-for-blank-labels-you-havent-thought-of', 301, 'WordPress URL (SEO migration)'),
+    ('/a-comprehensive-guide-to-sheet-labels-for-desktop-and-office-printers', '/blog/a-comprehensive-guide-to-sheet-labels-for-desktop-and-office-printers', 301, 'WordPress URL (SEO migration)'),
+    ('/common-printing-mistakes-and-how-to-avoid-them-best-practices-for-label-printing', '/blog/common-printing-mistakes-and-how-to-avoid-them-best-practices-for-label-printing', 301, 'WordPress URL (SEO migration)'),
+    ('/choosing-the-right-label-material-a-guide-to-paper-weatherproof-and-specialty-labels', '/blog/choosing-the-right-label-material-a-guide-to-paper-weatherproof-and-specialty-labels', 301, 'WordPress URL (SEO migration)'),
+    ('/top-10-uses-for-sheet-labels-in-personal-and-professional-projects', '/blog/top-10-uses-for-sheet-labels-in-personal-and-professional-projects', 301, 'WordPress URL (SEO migration)'),
+    ('/comprehensive-guide-to-blank-labels', '/blog/comprehensive-guide-to-blank-labels', 301, 'WordPress URL (SEO migration)'),
+    ('/custom-orders', '/custom-labels', 301, 'WordPress URL (SEO migration)'),
+    ('/sample-page', '/', 301, 'WordPress URL (SEO migration)'),
+    ('/home', '/', 301, 'WordPress URL (SEO migration)'),
+    ('/my-account', '/', 301, 'WordPress URL (SEO migration)'),
+    ('/category/news', '/blog', 301, 'WordPress URL (SEO migration)'),
+    ('/category', '/blog', 301, 'WordPress URL (SEO migration)'),
+    ('/tag', '/blog', 301, 'WordPress URL (SEO migration)'),
+    ('/author', '/blog', 301, 'WordPress URL (SEO migration)'),
+    ('/feed', '/blog', 301, 'WordPress URL (SEO migration)'),
+    ('/collections/4x6-thermal-labels', '/product/4-x-6-direct-thermal-labels-fanfolded', 301, 'WordPress URL (SEO migration)'),
+    ('/collections/sheet-labels', '/shop/sheet-labels', 301, 'WordPress URL (SEO migration)'),
+    ('/collections/thermal-labels', '/shop/rolls', 301, 'WordPress URL (SEO migration)'),
+    ('/collections', '/shop', 301, 'WordPress URL (SEO migration)'),
+    ('/templates', '/shop/sheet-labels', 301, 'WordPress URL (SEO migration)'),
+    ('/product-category', '/shop', 301, 'WordPress URL (SEO migration)'),
+    ('/shop/thermal-transfer-labels', '/shop/rolls/thermal-transfer-rolls', 301, 'WordPress URL (SEO migration)')
+  on conflict (from_path) do nothing;
   `,
 ];

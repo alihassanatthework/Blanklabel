@@ -28,6 +28,8 @@ const nextConfig: NextConfig = {
   async redirects() {
     // Fixed legacy WordPress / WooCommerce patterns. Per-URL redirects live in the database (/admin/redirects).
     return [
+      // WordPress categories that have no products here.
+      { source: "/shop/category/:c(featured-products|thermal-transfer-ribbons|uncategorized)/:rest*", destination: "/shop", permanent: true },
       { source: "/shop/category/:path*", destination: "/shop/:path*", permanent: true },
       // Customer accounts were removed; staff sign in at /login.
       { source: "/account", destination: "/", permanent: false },

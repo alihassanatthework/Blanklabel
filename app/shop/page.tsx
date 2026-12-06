@@ -5,9 +5,9 @@ import { getProducts } from "@/lib/data";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Shop all labels",
+  title: "Shop Blank Labels: Thermal, Fanfold & Sheet",
   description:
-    "Fanfold, rolls, integrated shipping and sheet labels made in the USA. Filter by printer, size and material and see the real per-label price.",
+    "Shop every blank label size: 4x6 shipping, thermal rolls, fanfold, integrated and sheet labels. Filter by printer and size. Made in USA, free shipping.",
   path: "/shop",
 });
 

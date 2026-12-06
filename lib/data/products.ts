@@ -7,7 +7,11 @@ import type { Product } from "@/types";
 export const loadProducts = unstable_cache(
   async (): Promise<Product[]> => {
     const db = await getDb();
-    const { rows } = await db.query<{ data: Product }>("select data from products where status = 'published' order by (data->>'sortRank')::numeric, id");
+    // SEO fields and FAQs are edited in the admin (products.admin) but shown on the storefront, so they ride along with the data.
+    const { rows } = await db.query<{ data: Product }>(
+      `select data || jsonb_strip_nulls(jsonb_build_object('seo', admin->'seo', 'faqs', admin->'faqs', 'updatedAt', to_char(updated_at at time zone 'UTC', 'YYYY-MM-DD"T"HH24:MI:SS"Z"'))) as data
+         from products where status = 'published' order by (data->>'sortRank')::numeric, id`,
+    );
     return rows.map((r) => r.data);
   },
   ["catalog-products"],

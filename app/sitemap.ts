@@ -1,7 +1,9 @@
 import type { MetadataRoute } from "next";
 import { SITE_URL } from "@/lib/config";
 import { getAllProducts, getCategories, getNews } from "@/lib/data";
-import { categoryHref } from "@/lib/data/categories";
+import { categoryHref, leafIdsOf } from "@/lib/data/categories";
+import { absUrl } from "@/lib/seo";
+import { mediaSize } from "@/lib/utils";
 import { getDb } from "@/lib/server/db";
 import { getSeo } from "@/lib/server/seo";
 
@@ -21,6 +23,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     "/materials-colors",
     "/about",
     "/news",
+    "/blog",
     "/contact",
     "/shipping",
     "/returns",
@@ -29,10 +32,19 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   ];
   return [
     ...staticPaths.map((p) => ({ url: `${SITE_URL}${p}`, changeFrequency: "weekly" as const, priority: p === "/" ? 1 : 0.7 })),
-    ...categories.map((c) => ({ url: `${SITE_URL}${categoryHref(c)}`, changeFrequency: "weekly" as const, priority: 0.8 })),
+    ...categories.map((c) => {
+      const inCat = products.filter((p) => leafIdsOf(c.id).includes(p.categoryId) && p.updatedAt).map((p) => p.updatedAt!).sort();
+      return { url: `${SITE_URL}${categoryHref(c)}`, ...(inCat.length ? { lastModified: inCat[inCat.length - 1] } : {}), changeFrequency: "weekly" as const, priority: 0.8 };
+    }),
     ...(seo.sitemapPosts ? cms.filter((r) => r.type === "post").map((r) => ({ url: `${SITE_URL}/blog/${r.slug}`, lastModified: r.at, priority: 0.5 })) : []),
     ...(seo.sitemapPages ? cms.filter((r) => r.type === "page").map((r) => ({ url: `${SITE_URL}/${r.slug}`, lastModified: r.at, priority: 0.6 })) : []),
-    ...(seo.sitemapProducts ? products : []).map((p) => ({ url: `${SITE_URL}/product/${p.slug}`, changeFrequency: "weekly" as const, priority: 0.9 })),
+    ...(seo.sitemapProducts ? products.filter((p) => !p.seo?.noindex) : []).map((p) => ({
+      url: `${SITE_URL}/product/${p.slug}`,
+      ...(p.updatedAt ? { lastModified: p.updatedAt } : {}),
+      changeFrequency: "weekly" as const,
+      priority: 0.9,
+      ...(p.images?.length ? { images: p.images.slice(0, 5).map((i) => absUrl(mediaSize(i, "large"))) } : {}),
+    })),
     ...news.map((n) => ({ url: `${SITE_URL}/news/${n.slug}`, lastModified: n.date, priority: 0.5 })),
   ];
 }

@@ -1,6 +1,7 @@
 import "server-only";
 import { randomBytes } from "node:crypto";
 import productsJson from "@/data/products.json";
+import productSeoJson from "@/data/seo/product-seo.json";
 import siteJson from "@/data/site.json";
 import type { Product } from "@/types";
 import type { Db } from "./db";
@@ -34,12 +35,14 @@ export async function seedIfEmpty(db: Db) {
     for (const p of productsJson as unknown as Product[]) {
       // Counted in the product's smallest option (25-sheet lots, single cases); dev defaults cover the pallet options.
       const stock = override ? Number(override) : prod ? 0 : p.unitName === "sheet" ? 4000 : 250;
-      await t.query(`insert into products(id, sku, slug, category_id, status, data) values($1,$2,$3,$4,'published',$5::jsonb)`, [
+      const seo = (productSeoJson as Record<string, object>)[p.sku];
+      await t.query(`insert into products(id, sku, slug, category_id, status, data, admin) values($1,$2,$3,$4,'published',$5::jsonb,$6::jsonb)`, [
         p.id,
         p.sku,
         p.slug,
         p.categoryId,
         JSON.stringify(p),
+        JSON.stringify(seo ? { seo } : {}),
       ]);
       // Stock is held in base units (sheets, cases ...); SEED_STOCK counts the product's smallest option.
       const units = stock * p.tiers[0].minQty;

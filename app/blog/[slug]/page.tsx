@@ -7,7 +7,7 @@ import { DISCUSSION_DEFAULTS, cfg } from "@/lib/server/config";
 import { getCurrentUser } from "@/lib/server/auth";
 import { getDb } from "@/lib/server/db";
 import { type PostRow, runPostSchedule } from "@/lib/server/posts";
-import { pageMetadata } from "@/lib/seo";
+import { articleJsonLd, breadcrumbJsonLd, JsonLd, pageMetadata } from "@/lib/seo";
 import type { Block } from "@/lib/blocks";
 
 export const dynamic = "force-dynamic";
@@ -22,7 +22,7 @@ async function load(slug: string, preview: boolean) {
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const p = await load((await params).slug, true);
   if (!p) return {};
-  const m = pageMetadata({ title: p.seo.title || p.title, description: p.seo.description || p.excerpt || p.title, path: `/blog/${p.slug}` });
+  const m = pageMetadata({ title: p.seo.title || p.title, description: p.seo.description || p.excerpt || p.title, path: `/blog/${p.slug}`, canonical: p.seo.canonical, image: p.seo.og || (p.featured_id ? `/media/${p.featured_id}/large` : undefined), type: "article" });
   return p.seo.noindex || p.status !== "published" ? { ...m, robots: { index: false, follow: false } } : m;
 }
 export default async function PostPage({ params, searchParams }: { params: Promise<{ slug: string }>; searchParams: Promise<{ preview?: string }> }) {
@@ -39,6 +39,8 @@ export default async function PostPage({ params, searchParams }: { params: Promi
       {depth < s.threadDepth && <ul className="ml-5 border-l border-line pl-4">{render(c.id, depth + 1)}</ul>}</li>));
   return (
     <article className="container-x max-w-3xl py-8 lg:py-12">
+      <JsonLd data={articleJsonLd({ title: post.title, description: post.seo.description || post.excerpt || post.title, path: `/blog/${post.slug}`, published: post.published_at ?? post.created_at, modified: post.updated_at, author: post.author_name, image: post.featured_id ? `/media/${post.featured_id}/large` : undefined })} />
+      <JsonLd data={breadcrumbJsonLd([{ label: "Home", href: "/" }, { label: "Blog", href: "/blog" }, { label: post.title }])} />
       <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "Blog", href: "/blog" }, { label: post.title }]} />
       <h1 className="text-h1 mt-4">{post.title}</h1>
       <p className="mt-2 text-sm text-ink-600">{post.author_name ? `By ${post.author_name} · ` : ""}{new Date(post.published_at ?? post.created_at).toLocaleDateString("en-US", { dateStyle: "long" })}</p>

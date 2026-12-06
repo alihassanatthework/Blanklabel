@@ -30,7 +30,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
     default: "Made in USA Shipping & Thermal Labels | BlankLabels.com",
-    template: "%s | BlankLabels.com - Made in USA Labels",
+    template: "%s | BlankLabels.com",
   },
   description:
     "Factory-direct 4x6 shipping labels, thermal rolls, fanfold, integrated and sheet labels. Made in Charlotte, NC. Free US shipping and our Price Beat Promise.",
