@@ -378,17 +378,16 @@ h4 {
   0% { transform: translate(0, -96px); }
   30% { transform: translate(0, 0); }
   40% { transform: translate(16px, 8px) rotate(-8deg); }
-  56% { transform: translate(158px, 52px) scale(0.75); }
-  60% { transform: translate(160px, 54px) scale(0.71); }
-  64%, 74% { transform: translate(158px, 52px) scale(0.75); opacity: 1; }
-  90% { transform: translate(378px, 52px) scale(0.75); opacity: 1; }
-  91% { transform: translate(378px, 52px) scale(0.75); opacity: 0; }
+  56% { transform: translate(190px, 54px) scale(0.75); }
+  60% { transform: translate(192px, 56px) scale(0.71); }
+  64%, 74% { transform: translate(190px, 54px) scale(0.75); opacity: 1; }
+  90% { transform: translate(260px, 54px) scale(0.75); opacity: 0; }
   92% { transform: translate(0, -96px); opacity: 0; }
   93%, 100% { transform: translate(0, -96px); opacity: 1; }
 }
 @keyframes hero-box {
   0%, 74% { transform: translateX(0); opacity: 1; }
-  90% { transform: translateX(220px); opacity: 1; }
+  90% { transform: translateX(70px); opacity: 0; }
   91% { transform: translateX(-30px); opacity: 0; }
   100% { transform: translateX(0); opacity: 1; }
 }
@@ -401,7 +400,7 @@ h4 {
 @media (prefers-reduced-motion: reduce) {
   .hero-label {
     animation: none;
-    transform: translate(158px, 52px) scale(0.75);
+    transform: translate(190px, 54px) scale(0.75);
   }
   .hero-box {
     animation: none;
