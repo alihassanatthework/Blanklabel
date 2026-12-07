@@ -3,7 +3,7 @@ import { ArrowRight } from "lucide-react";
 import { Card } from "@/components/ui/Card";
 import { categoryHref } from "@/lib/data/categories";
 import { MATERIAL_LABEL } from "@/lib/filters";
-import { perLabelMoney } from "@/lib/utils";
+import { mediaSize, perLabelMoney } from "@/lib/utils";
 import type { Category, Product } from "@/types";
 import { ProductVisual, visualProps } from "./ProductVisual";
 
@@ -22,7 +22,10 @@ export function CategoryCard({
     <Card as="article" interactive className="group relative flex h-full flex-col overflow-hidden">
       <div className="overflow-hidden bg-bg p-6">
         <div className="mx-auto max-w-[260px] transition-transform duration-[220ms] motion-safe:group-hover:scale-[1.04]">
-          {sample ? (
+          {sample?.images?.[0] ? (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img src={mediaSize(sample.images[0], "large")} alt="" loading="lazy" className="aspect-[4/3] w-full object-contain" />
+          ) : sample ? (
             <ProductVisual {...visualProps(sample)} />
           ) : (
             <ProductVisual format={c.format} widthIn={4} lengthIn={6} />
