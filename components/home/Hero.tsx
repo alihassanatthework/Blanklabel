@@ -1,15 +1,15 @@
 import { BadgeDollarSign, RotateCcw, Truck } from "lucide-react";
-import { ProductVisual } from "@/components/product/ProductVisual";
 import { Badge } from "@/components/ui/Badge";
 import { ButtonLink } from "@/components/ui/Button";
 import type { Printer, SiteConfig } from "@/types";
+import { HeroScene } from "./HeroScene";
 import { PrinterFinderCard } from "./PrinterFinderCard";
 
 const H1 = "Shipping & thermal labels, made in the USA.";
 
 /**
  * Entrance is CSS-driven (rise-in with 60 ms word stagger) so the LCP heading paints without
- * waiting for hydration; float/feed loops are CSS too and switch off under reduced motion.
+ * waiting for hydration; the print-and-ship loop is CSS too and switches off under reduced motion.
  */
 export function Hero({ printers, site }: { printers: Printer[]; site: SiteConfig }) {
   const words = H1.split(" ");
@@ -37,7 +37,7 @@ export function Hero({ printers, site }: { printers: Printer[]; site: SiteConfig
             Factory-direct prices on fanfold, rolls, integrated and sheet labels - guaranteed to fit your printer, shipped free.
           </p>
           <div className="rise-in mt-7 flex flex-col gap-3 sm:flex-row" style={d(words.length + 2)}>
-            <ButtonLink href="/shop">Shop labels</ButtonLink>
+            <ButtonLink href="/shop" variant="navy" className="bg-logo-blue">Shop labels</ButtonLink>
             <ButtonLink href="/custom-labels" variant="secondary">
               Get a custom quote
             </ButtonLink>
@@ -57,37 +57,11 @@ export function Hero({ printers, site }: { printers: Printer[]; site: SiteConfig
           <PrinterFinderCard printers={printers} className="rise-in mt-8 lg:hidden" />
         </div>
 
-        <div className="relative hidden sm:block lg:col-span-6">
-          <div className="relative mx-auto aspect-[6/5] max-w-[560px] lg:-mr-4">
-            <div className="hero-float absolute top-[2%] left-[4%] w-[62%] drop-shadow-[0_24px_30px_rgba(11,31,58,0.14)]">
-              <ProductVisual format="fanfold" widthIn={4} lengthIn={6} size="lg" accent="var(--color-action-bright)" />
-              <div aria-hidden className="hero-feed absolute top-[38%] left-[52%] w-[26%]">
-                <svg viewBox="0 0 40 60" className="w-full drop-shadow-md">
-                  <rect x="0.5" y="0.5" width="39" height="59" rx="3" fill="#fff" stroke="#DCE3EC" />
-                  <rect x="5" y="6" width="16" height="3" rx="1" fill="#0B1F3A" />
-                  <rect x="5" y="12" width="26" height="2" rx="1" fill="#9CA3AF" />
-                  <rect x="5" y="16" width="22" height="2" rx="1" fill="#9CA3AF" />
-                  <g fill="#0B1F3A">
-                    <rect x="5" y="40" width="2" height="13" />
-                    <rect x="9" y="40" width="1" height="13" />
-                    <rect x="12" y="40" width="3" height="13" />
-                    <rect x="17" y="40" width="1" height="13" />
-                    <rect x="20" y="40" width="2" height="13" />
-                    <rect x="24" y="40" width="1" height="13" />
-                    <rect x="27" y="40" width="3" height="13" />
-                    <rect x="32" y="40" width="2" height="13" />
-                  </g>
-                </svg>
-              </div>
-            </div>
-            <div className="hero-float hero-float-delay absolute top-[18%] right-[0%] w-[46%] drop-shadow-[0_24px_30px_rgba(11,31,58,0.14)]">
-              <ProductVisual format="roll" widthIn={4} lengthIn={6} core={1} size="lg" />
-            </div>
+        <div className="hidden sm:block lg:col-span-6">
+          <div className="mx-auto max-w-[500px]">
+            <HeroScene />
+            <PrinterFinderCard printers={printers} className="rise-in mt-4 hidden lg:block" />
           </div>
-          <PrinterFinderCard
-            printers={printers}
-            className="rise-in relative z-10 -mt-24 hidden max-w-[460px] lg:-ml-10 lg:block"
-          />
         </div>
       </div>
     </section>
