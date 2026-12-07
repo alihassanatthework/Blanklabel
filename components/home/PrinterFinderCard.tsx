@@ -84,7 +84,7 @@ export function PrinterFinderCard({ printers, className }: { printers: Printer[]
         <p className="text-sm text-ink-600" aria-live="polite">
           <AnimatedNumber value={count} className="text-base font-bold text-navy-900" /> matching product{count === 1 ? "" : "s"}
         </p>
-        <Button type="submit" disabled={count === 0}>
+        <Button type="submit" variant="navy" className="bg-logo-blue" disabled={count === 0}>
           <Search aria-hidden className="size-4" />
           Show matching labels
         </Button>
