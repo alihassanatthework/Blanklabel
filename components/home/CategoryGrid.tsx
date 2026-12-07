@@ -14,7 +14,9 @@ export function CategoryGrid({ categories, products }: { categories: Category[];
         <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6">
           {leaves.map((c, i) => {
             const items = products.filter((p) => p.categoryId === c.id);
-            const sample = [...items].sort((a, b) => a.sortRank - b.sortRank)[0];
+            const ranked = [...items].sort((a, b) => a.sortRank - b.sortRank);
+            // Prefer a product with an uploaded photo; otherwise the card draws one.
+            const sample = ranked.find((p) => p.images?.[0]) ?? ranked[0];
             const group = categories.find((g) => g.id === c.parentId);
             return (
               <Reveal as="li" key={c.id} index={i}>
