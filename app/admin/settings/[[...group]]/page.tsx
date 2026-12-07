@@ -1,12 +1,14 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Card, Field, Notice, PageHead, btn, input, textarea } from "@/components/admin/kit";
+import { ADDONS } from "@/lib/admin/addons";
 import { GROUPS, type SField } from "@/lib/admin/settings-schema";
 import { requireStaff } from "@/lib/server/auth";
 import type { SP } from "@/lib/server/kit";
 import { findGroup, getVal, groupFields, keysOf, loadKeys } from "@/lib/server/settings-store";
 import { saveSettingsGroup } from "./actions";
 
+const blogOnly = (slug: string) => !ADDONS.blog && (slug === "reading" || slug === "discussion");
 const centsToDollars = (c: unknown) => (Number(c ?? 0) / 100).toFixed(2);
 function Control({ f, v }: { f: SField; v: unknown }) {
   switch (f.type) {
@@ -25,14 +27,14 @@ export default async function SettingsPage({ params, searchParams }: { params: P
   await requireStaff("settings");
   const slug = ((await params).group ?? []).join("/");
   const g = findGroup(slug);
-  if (!g) notFound();
+  if (!g || blogOnly(slug)) notFound();
   const sp = await searchParams;
   const all = await loadKeys(keysOf(g));
   void groupFields;
   return (
     <div>
       <PageHead title={`${slug.startsWith("store") ? "Store settings" : "Settings"}: ${g.title}`} />
-      <nav className="mb-4 flex flex-wrap gap-x-3 gap-y-1 text-sm">{GROUPS.map((x) => <Link key={x.slug} href={`/admin/settings${x.slug ? `/${x.slug}` : ""}`} className={x.slug === slug ? "font-bold text-navy-900" : "text-navy-700 hover:underline"}>{x.title}</Link>)}<Link href="/admin/settings/store/emails" className="text-navy-700 hover:underline">Emails</Link></nav>
+      <nav className="mb-4 flex flex-wrap gap-x-3 gap-y-1 text-sm">{GROUPS.filter((x) => !blogOnly(x.slug)).map((x) => <Link key={x.slug} href={`/admin/settings${x.slug ? `/${x.slug}` : ""}`} className={x.slug === slug ? "font-bold text-navy-900" : "text-navy-700 hover:underline"}>{x.title}</Link>)}<Link href="/admin/settings/store/emails" className="text-navy-700 hover:underline">Emails</Link></nav>
       <Notice sp={sp} />
       <form action={saveSettingsGroup} className="max-w-3xl space-y-5">
         <input type="hidden" name="group" value={slug} />

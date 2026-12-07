@@ -1,3 +1,4 @@
+import { ADDONS } from "@/lib/admin/addons";
 import Link from "next/link";
 import { Badge, DataTable, Notice, PageHead, RowActions, qs } from "@/components/admin/kit";
 import { allRoles, requireStaff } from "@/lib/server/auth";
@@ -46,7 +47,7 @@ export default async function UsersPage({ searchParams }: { searchParams: Promis
           ) },
           { key: "email", label: "Email", sort: "email", render: (r) => <a href={`mailto:${r.email}`} className="text-navy-700 hover:underline">{r.email}</a> },
           { key: "role", label: "Role", sort: "role", render: (r) => <Badge tone={r.role === "admin" ? "blue" : "gray"}>{roles.get(r.role)?.label ?? r.role}</Badge> },
-          { key: "posts", label: "Posts", render: (r) => (r.posts ? <Link className="text-navy-700 hover:underline" href={qs("/admin/posts", { author: r.id })}>{r.posts}</Link> : "0") },
+          ...(ADDONS.blog ? [{ key: "posts", label: "Posts", render: (r: (typeof rows)[number]) => (r.posts ? <Link className="text-navy-700 hover:underline" href={qs("/admin/posts", { author: r.id })}>{r.posts}</Link> : "0") }] : []),
           { key: "last", label: "Last login", sort: "last", render: (r) => (r.last_login_at ? when(r.last_login_at) : "Never") },
           { key: "created", label: "Registered", sort: "created", render: (r) => when(r.created_at) },
         ]}

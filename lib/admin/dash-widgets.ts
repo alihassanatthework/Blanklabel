@@ -1,1 +1,1 @@
-export const DASH_WIDGETS = ["glance", "store", "sales", "orders", "stock", "top", "activity", "draft", "health", "recent_posts"];
+export const DASH_WIDGETS = ["sales", "store", "orders", "stock", "top", "activity", "glance", "draft", "health", "recent_posts"];

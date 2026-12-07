@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Sidebar } from "@/components/admin/Sidebar";
+import { hasAddon, type Addon } from "@/lib/admin/addons";
 import { ADMIN_NAV, type NavGroup } from "@/lib/admin/nav";
 import { allRoles, capsOf, requireStaff } from "@/lib/server/auth";
 import { getDb } from "@/lib/server/db";
@@ -26,23 +27,24 @@ export default async function AdminLayout({ children }: { children: React.ReactN
     )
   ).rows[0];
   const newMenu = [
-    { href: "/admin/posts/new", label: "Post", cap: "posts" },
-    { href: "/admin/pages/new", label: "Page", cap: "pages" },
+    { href: "/admin/posts/new", label: "Post", cap: "posts", addon: "blog" },
+    { href: "/admin/pages/new", label: "Page", cap: "pages", addon: "pages" },
     { href: "/admin/products/new", label: "Product", cap: "products" },
     { href: "/admin/orders/new", label: "Order", cap: "orders" },
-    { href: "/admin/coupons/new", label: "Coupon", cap: "promos" },
+    { href: "/admin/coupons/new", label: "Coupon", cap: "promos", addon: "marketing" },
     { href: "/admin/users/new", label: "User", cap: "users" },
-  ].filter((n) => caps.has(n.cap));
+  ].filter((n) => caps.has(n.cap) && hasAddon(n.addon as Addon | undefined));
 
   return (
-    <div className="container-x py-5">
-      <div className="mb-5 flex flex-wrap items-center gap-3 rounded-[12px] border border-line bg-white px-4 py-2 text-sm">
+    <div className="container-x py-6">
+      <div className="mb-6 flex flex-wrap items-center gap-3 rounded-[14px] border border-line bg-white px-4 py-3 text-sm shadow-sm">
+        <span className="mr-1 border-r border-line pr-4 text-base font-bold text-logo-blue">Store admin</span>
         <Link href="/" className="font-semibold text-navy-900 hover:underline" target="_blank">
           View site
         </Link>
         {newMenu.length > 0 && (
           <details className="relative">
-            <summary className="cursor-pointer list-none rounded-[8px] bg-navy-700 px-3 py-1 font-semibold text-white">+ New</summary>
+            <summary className="cursor-pointer list-none rounded-[8px] bg-logo-blue px-3 py-1 font-semibold text-white">+ New</summary>
             <ul className="absolute z-30 mt-1 w-40 rounded-[10px] border border-line bg-white p-1 shadow-lg">
               {newMenu.map((n) => (
                 <li key={n.href}>
@@ -59,7 +61,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
             {badges.orders} to ship
           </Link>
         )}
-        {badges.comments > 0 && caps.has("comments") && (
+        {hasAddon("comments") && badges.comments > 0 && caps.has("comments") && (
           <Link href="/admin/comments?status=pending" className="rounded-full bg-navy-50 px-2.5 py-1 font-semibold text-navy-900">
             {badges.comments} comments pending
           </Link>

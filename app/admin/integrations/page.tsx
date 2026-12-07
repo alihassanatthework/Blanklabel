@@ -1,3 +1,4 @@
+import { ADDONS } from "@/lib/admin/addons";
 import Link from "next/link";
 import { Card, Field, Notice, PageHead, btn, input } from "@/components/admin/kit";
 import { requireStaff } from "@/lib/server/auth";
@@ -20,7 +21,7 @@ export default async function Integrations({ searchParams }: { searchParams: Pro
           <li><b>Cloudflare Turnstile</b> · <Status ok={!!process.env.TURNSTILE_SECRET_KEY} on="enabled" off="off (honeypot + rate limit)" /></li>
           <li><b>Cron secret</b> · <Status ok={!!process.env.CRON_SECRET} on="set" off="missing (scheduled actions will not run)" /></li>
         </ul><p className="mt-3 text-xs text-ink-600">Keys are server environment variables: they are never stored in the database or shown here.</p></Card>
-        <Card title="Developer"><ul className="space-y-1 text-sm text-navy-700"><li><Link className="hover:underline" href="/admin/tools/api-keys">REST API keys</Link></li><li><Link className="hover:underline" href="/admin/tools/webhooks">Webhooks</Link></li><li><Link className="hover:underline" href="/admin/forms">Forms &amp; submissions endpoint</Link></li></ul></Card>
+        <Card title="Developer"><ul className="space-y-1 text-sm text-navy-700">{ADDONS.tools && <><li><Link className="hover:underline" href="/admin/tools/api-keys">REST API keys</Link></li><li><Link className="hover:underline" href="/admin/tools/webhooks">Webhooks</Link></li></>}<li><Link className="hover:underline" href="/admin/forms">Forms &amp; submissions endpoint</Link></li></ul></Card>
       </div>
     </div>
   );

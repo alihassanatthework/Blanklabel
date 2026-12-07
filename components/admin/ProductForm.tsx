@@ -3,6 +3,7 @@ import { AttrEditor } from "@/components/admin/AttrEditor";
 import { Card, Field, btn, input, textarea } from "@/components/admin/kit";
 import { MediaGallery, MediaPick } from "@/components/admin/MediaPick";
 import { SeoPanel, type SeoData } from "@/components/admin/SeoPanel";
+import { ADDONS } from "@/lib/admin/addons";
 import { Tabs } from "@/components/admin/Tabs";
 import { TierEditor } from "@/components/admin/TierEditor";
 import { leafOptions, type AdminProduct } from "@/lib/server/products";
@@ -97,7 +98,7 @@ export async function ProductForm({ p, admin, status, publishAt, stock, lowStock
             ]}
           </Tabs>
         </Card>
-        <Card title="SEO"><SeoPanel seo={(a.seo ?? {}) as SeoData} fallbackTitle={p ? defaultSeoTitle(p) : ""} fallbackDesc={p ? defaultSeoDescription(p) : ""} url={`blanklabels.com/product/${p?.slug ?? "…"}`} content={p?.details ?? ""} /></Card>
+        {ADDONS.seo ? <Card title="SEO"><SeoPanel seo={(a.seo ?? {}) as SeoData} fallbackTitle={p ? defaultSeoTitle(p) : ""} fallbackDesc={p ? defaultSeoDescription(p) : ""} url={`blanklabels.com/product/${p?.slug ?? "…"}`} content={p?.details ?? ""} /></Card> : Object.entries((a.seo ?? {}) as Record<string, unknown>).map(([k, v]) => <input key={k} type="hidden" name={`seo_${k}`} value={v === true ? "on" : String(v)} />)}
         <Card title="Product questions (FAQ)">
           <Field label="One question per block: question on the first line, answer below, blank line between questions. Leave empty to show questions built from the specs.">
             <textarea name="faqs" rows={8} defaultValue={(a.faqs ?? []).map((f) => `${f.q}\n${f.a}`).join("\n\n")} className={textarea} placeholder={"Do these labels need a ribbon?\nNo. Direct thermal labels print with heat only."} />
