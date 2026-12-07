@@ -7,7 +7,7 @@ import { READING_DEFAULTS } from "./config";
 import type { PostRow } from "./posts";
 
 export const SECTION_LABELS: Record<string, string> = {
-  hero: "Hero & printer finder", trust: "Trust bar", categories: "Category grid", bestsellers: "Best sellers", pricing: "Pricing explainer", why: "Why choose us", printers: "Printer strip",
+  hero: "Hero & printer finder", trust: "Trust bar", bestsellers: "Best sellers", pricing: "Pricing explainer", why: "Why choose us", printers: "Printer strip",
   custom: "Custom labels band", bulk: "Bulk & samples", reviews: "Reviews", materials: "Materials teaser", faq: "FAQ", news: "News teaser", cms: "Custom content (blocks)",
 };
 export interface SectionCfg { id: string; enabled: boolean; from?: string; to?: string }

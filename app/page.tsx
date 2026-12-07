@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { BestSellers } from "@/components/home/BestSellers";
 import { BulkSample } from "@/components/home/BulkSample";
-import { CategoryGrid } from "@/components/home/CategoryGrid";
 import { CustomBand } from "@/components/home/CustomBand";
 import { FaqSection } from "@/components/home/FaqSection";
 import { Hero } from "@/components/home/Hero";
@@ -14,7 +13,6 @@ import { TrustBar } from "@/components/home/TrustBar";
 import { WhyUs } from "@/components/home/WhyUs";
 import {
   getAllProducts,
-  getCategories,
   getFaqs,
   getNews,
   getPrinters,
@@ -36,9 +34,8 @@ export const metadata: Metadata = pageMetadata({
 
 // Homepage: 16 blocks in spec order (announcement bar, header and footer come from the layout).
 export default async function Home() {
-  const [products, categories, printers, site, faqs, reviews, news, featured] = await Promise.all([
+  const [products, printers, site, faqs, reviews, news, featured] = await Promise.all([
     getAllProducts(),
-    getCategories(),
     getPrinters(),
     getSiteConfig(),
     getFaqs("home"),
@@ -52,7 +49,6 @@ export default async function Home() {
   const parts: Record<string, React.ReactNode> = {
     hero: <Hero printers={printers} site={site} />,
     trust: <TrustBar site={site} />,
-    categories: <CategoryGrid categories={categories} products={products} />,
     bestsellers: <BestSellers products={bestSellers} />,
     pricing: featured ? <PricingExplainer product={featured} /> : null,
     why: <WhyUs />,
