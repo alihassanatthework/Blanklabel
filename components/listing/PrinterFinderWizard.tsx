@@ -1,11 +1,12 @@
 "use client";
 
-import { ArrowLeft, BookmarkPlus, Check, Info, Printer as PrinterIcon, RotateCcw } from "lucide-react";
+import { ArrowLeft, BookmarkPlus, Check, Info, RotateCcw } from "lucide-react";
 import * as m from "motion/react-m";
 import { AnimatePresence, useReducedMotion } from "motion/react";
 import { useEffect, useState } from "react";
 import { toast } from "@/lib/toast";
 import { ProductCard } from "@/components/product/ProductCard";
+import { PrinterLogo } from "@/components/ui/PrinterLogo";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { useCatalog } from "@/components/layout/CatalogProvider";
@@ -114,7 +115,7 @@ export function PrinterFinderWizard({ printers }: { printers: Printer[] }) {
                         }}
                         className={cn(tile(brand?.id === p.id), "items-center text-center")}
                       >
-                        <PrinterIcon aria-hidden className="size-5 text-navy-700" strokeWidth={1.75} />
+                        <span className="flex h-7 items-center justify-center"><PrinterLogo id={p.id} height={18} /></span>
                         <span className="font-semibold text-navy-900">{p.name}</span>
                       </button>
                     ))}

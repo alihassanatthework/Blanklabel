@@ -4,6 +4,7 @@ import Link from "next/link";
 import { ArrowRight, Printer } from "lucide-react";
 import { categoryHref } from "@/lib/data/categories";
 import { MENU_TAGLINES, PRINTER_MENU } from "@/lib/nav";
+import { PrinterLogo } from "@/components/ui/PrinterLogo";
 import { CategoryIcon } from "@/components/ui/icons";
 import { useCatalog } from "./CatalogProvider";
 
@@ -82,7 +83,7 @@ export function PrinterMenuPanel() {
               href={`/shop?printer=${p.id}`}
               className="flex h-24 flex-col items-center justify-center gap-2 rounded-[12px] border border-line text-[15px] font-semibold text-navy-900 transition-colors hover:border-navy-700/30 hover:bg-navy-50 focus-visible:bg-navy-50"
             >
-              <Printer aria-hidden className="size-5 text-navy-700" strokeWidth={1.75} />
+              <span className="flex h-7 items-center justify-center px-2"><PrinterLogo id={p.id} height={18} /></span>
               {p.label}
             </Link>
           </li>
