@@ -125,13 +125,13 @@ export async function Footer() {
           </p>
           <div className="flex flex-wrap items-center gap-2" aria-label="Accepted payment methods">
             {[
-              { icon: CreditCard, label: "Cards" },
-              { icon: Wallet, label: "PayPal" },
-              { icon: Smartphone, label: "Apple Pay" },
-              { icon: Smartphone, label: "Google Pay" },
-            ].map(({ icon: Icon, label }) => (
+              { icon: CreditCard, label: "Cards", color: "text-[#FBBF24]" },
+              { icon: Wallet, label: "PayPal", color: "text-[#4FB3FF]" },
+              { icon: Smartphone, label: "Apple Pay", color: "text-white" },
+              { icon: Smartphone, label: "Google Pay", color: "text-[#4ADE80]" },
+            ].map(({ icon: Icon, label, color }) => (
               <span key={label} className="inline-flex h-7 items-center gap-1.5 rounded-[6px] bg-white/10 px-2 text-xs font-medium text-white/85">
-                <Icon aria-hidden className="size-3.5" />
+                <Icon aria-hidden className={`size-3.5 ${color}`} />
                 {label}
               </span>
             ))}
