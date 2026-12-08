@@ -126,8 +126,8 @@ export async function Footer() {
           </p>
           <div className="flex flex-wrap items-center gap-2" aria-label="Accepted payment methods">
             <PaymentLogos />
-            <span className="ml-1 inline-flex h-7 items-center gap-1.5 rounded-full bg-teal-600 px-3 text-xs font-semibold text-white">
-              <UsFlag className="h-3" />
+            <span className="ml-1 inline-flex h-9 items-center gap-2 rounded-full bg-teal-600 px-4 text-sm font-semibold text-white">
+              <UsFlag className="h-3.5" />
               Made in USA
             </span>
           </div>
