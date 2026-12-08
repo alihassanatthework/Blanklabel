@@ -8,31 +8,27 @@ import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { cn } from "@/lib/utils";
 
-const PILLARS: { icon: LucideIcon; tone: string; title: string; text: string; link: { label: string; href: string } }[] = [
+const PILLARS: { icon: LucideIcon; title: string; text: string; link: { label: string; href: string } }[] = [
   {
     icon: Factory,
-    tone: "bg-[#E6F0FF] text-[#1D5FD1]",
     title: "Made in USA, factory-direct",
     text: "Manufactured in Charlotte, NC by a team with 20+ years in labels.",
     link: { label: "Our factory", href: "/about#made-in-usa" },
   },
   {
     icon: ShieldCheck,
-    tone: "bg-[#E3F6EC] text-[#178A4C]",
     title: "Guaranteed to fit",
     text: "Built for Zebra, Rollo, Eltron and more.",
     link: { label: "How we guarantee fit", href: "/about#support" },
   },
   {
     icon: BadgeDollarSign,
-    tone: "bg-[#FFF3D6] text-[#B7791F]",
     title: "Price Beat Promise",
     text: "Seen it cheaper? We review any quote and do everything we can to beat it.",
     link: { label: "How it works", href: "/about#price-beat" },
   },
   {
     icon: Headset,
-    tone: "bg-[#F1E8FF] text-[#7A3FD1]",
     title: "Real people, real help",
     text: "Call or email our label experts - we answer.",
     link: { label: "Meet our support", href: "/about#support" },
@@ -40,7 +36,7 @@ const PILLARS: { icon: LucideIcon; tone: string; title: string; text: string; li
 ];
 
 /** Icon strokes draw in (SVG stroke animation) when revealed. */
-function DrawIcon({ icon: Icon, tone }: { icon: LucideIcon; tone: string }) {
+function DrawIcon({ icon: Icon }: { icon: LucideIcon }) {
   const ref = useRef<HTMLSpanElement>(null);
   const [drawn, setDrawn] = useState(false);
   const [armed, setArmed] = useState(false);
@@ -63,7 +59,7 @@ function DrawIcon({ icon: Icon, tone }: { icon: LucideIcon; tone: string }) {
     return () => io.disconnect();
   }, []);
   return (
-    <span ref={ref} className={cn("draw-icon flex size-16 items-center justify-center rounded-full", tone, armed && "is-armed", drawn && "is-drawn")}>
+    <span ref={ref} className={cn("draw-icon flex size-16 items-center justify-center rounded-full bg-navy-50 text-navy-700", armed && "is-armed", drawn && "is-drawn")}>
       <Icon aria-hidden className="size-8" strokeWidth={1.5} />
     </span>
   );
@@ -78,7 +74,7 @@ export function WhyUs() {
           {PILLARS.map((p, i) => (
             <Reveal as="li" key={p.title} index={i}>
               <Card className="flex h-full flex-col gap-4 p-6">
-                <DrawIcon icon={p.icon} tone={p.tone} />
+                <DrawIcon icon={p.icon} />
                 <h3 className="text-h4">{p.title}</h3>
                 <p className="text-ink-600">{p.text}</p>
                 <Link href={p.link.href} className="group mt-auto inline-flex items-center gap-1.5 text-sm font-semibold text-navy-700">
