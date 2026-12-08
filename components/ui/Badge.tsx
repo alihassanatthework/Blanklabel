@@ -1,4 +1,4 @@
-import { Flag } from "lucide-react";
+import { UsFlag } from "./UsFlag";
 import type { BadgeId } from "@/types";
 import { cn } from "@/lib/utils";
 
@@ -35,7 +35,7 @@ export function Badge({
         className,
       )}
     >
-      {variant === "made-in-usa" && <Flag aria-hidden className="size-3" strokeWidth={2} />}
+      {variant === "made-in-usa" && <UsFlag className="h-2.5" />}
       {children ?? labels[variant]}
     </span>
   );

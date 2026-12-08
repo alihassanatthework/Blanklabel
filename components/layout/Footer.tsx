@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { CreditCard, Flag, Mail, MapPin, Phone, Smartphone, Wallet } from "lucide-react";
+import { UsFlag } from "@/components/ui/UsFlag";
+import { CreditCard, Mail, MapPin, Phone, Smartphone, Wallet } from "lucide-react";
 import { LazyNewsletterForm } from "@/components/forms/LazyForms";
 import { getCategories, getSiteConfig } from "@/lib/data";
 import { categoryHref } from "@/lib/data/categories";
@@ -135,7 +136,7 @@ export async function Footer() {
               </span>
             ))}
             <span className="ml-1 inline-flex h-7 items-center gap-1.5 rounded-full bg-teal-600 px-3 text-xs font-semibold text-white">
-              <Flag aria-hidden className="size-3.5" />
+              <UsFlag className="h-3" />
               Made in USA
             </span>
           </div>
