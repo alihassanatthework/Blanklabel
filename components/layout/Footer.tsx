@@ -1,6 +1,7 @@
 import Link from "next/link";
+import { PaymentLogos } from "@/components/ui/PaymentLogos";
 import { UsFlag } from "@/components/ui/UsFlag";
-import { CreditCard, Mail, MapPin, Phone, Smartphone, Wallet } from "lucide-react";
+import { Mail, MapPin, Phone } from "lucide-react";
 import { LazyNewsletterForm } from "@/components/forms/LazyForms";
 import { getCategories, getSiteConfig } from "@/lib/data";
 import { categoryHref } from "@/lib/data/categories";
@@ -124,17 +125,7 @@ export async function Footer() {
             © {new Date().getFullYear()} {site.name}. All rights reserved.
           </p>
           <div className="flex flex-wrap items-center gap-2" aria-label="Accepted payment methods">
-            {[
-              { icon: CreditCard, label: "Cards" },
-              { icon: Wallet, label: "PayPal" },
-              { icon: Smartphone, label: "Apple Pay" },
-              { icon: Smartphone, label: "Google Pay" },
-            ].map(({ icon: Icon, label }) => (
-              <span key={label} className="inline-flex h-7 items-center gap-1.5 rounded-[6px] bg-white/10 px-2 text-xs font-medium text-white/85">
-                <Icon aria-hidden className="size-3.5" />
-                {label}
-              </span>
-            ))}
+            <PaymentLogos />
             <span className="ml-1 inline-flex h-7 items-center gap-1.5 rounded-full bg-teal-600 px-3 text-xs font-semibold text-white">
               <UsFlag className="h-3" />
               Made in USA
