@@ -54,7 +54,7 @@ export function BoughtTogether({ product, companions }: { product: Product; comp
             </li>
           ))}
         </ul>
-        <div className="flex items-center gap-4 lg:flex-col lg:items-end">
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-3 lg:flex-col lg:flex-nowrap lg:items-end">
           <p className="text-sm text-ink-600">
             Bundle total <span className="block text-2xl font-bold text-navy-900 tabular-nums">{money(total)}</span>
           </p>

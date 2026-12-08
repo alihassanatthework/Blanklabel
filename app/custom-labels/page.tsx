@@ -72,7 +72,7 @@ export default async function CustomLabelsPage() {
       </section>
 
       <section id="quote" aria-labelledby="quote-title" className="section-y scroll-mt-20">
-        <div className="container-x grid gap-10 lg:grid-cols-[minmax(0,360px)_1fr] lg:gap-16">
+        <div className="container-x grid grid-cols-[minmax(0,1fr)] gap-10 lg:grid-cols-[minmax(0,360px)_1fr] lg:gap-16">
           <div>
             <h2 id="quote-title" className="text-h2">
               Request a quote

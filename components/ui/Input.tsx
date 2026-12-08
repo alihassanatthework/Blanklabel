@@ -127,7 +127,7 @@ export const SelectControl = forwardRef<
   }
 >(function SelectControl({ options, placeholder, className, ...props }, ref) {
   return (
-    <div className="relative">
+    <div className="relative min-w-0">
       <select ref={ref} className={cn(field, "h-12 appearance-none pr-10", className)} {...props}>
         {placeholder && <option value="">{placeholder}</option>}
         {options.map((o) => {

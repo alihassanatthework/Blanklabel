@@ -55,7 +55,10 @@ export function ProductCarousel({ products, label }: { products: Product[]; labe
         </div>
       </div>
       <div className="mt-6 flex items-center justify-between gap-4">
-        <div className="flex gap-1">
+        <p className="text-sm font-medium text-ink-600 tabular-nums sm:hidden" aria-live="polite">
+          {snaps.length > 0 && `${selected + 1} / ${snaps.length}`}
+        </p>
+        <div className="hidden min-w-0 flex-wrap gap-1 sm:flex">
           {snaps.map((_, i) => (
             <button
               key={i}
@@ -74,7 +77,7 @@ export function ProductCarousel({ products, label }: { products: Product[]; labe
             </button>
           ))}
         </div>
-        <div className="flex gap-2">
+        <div className="flex shrink-0 gap-2">
           <ArrowBtn label="Previous products" disabled={!canPrev} onClick={() => api?.scrollPrev()}>
             <ChevronLeft aria-hidden className="size-5" />
           </ArrowBtn>

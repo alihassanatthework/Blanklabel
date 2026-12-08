@@ -117,7 +117,7 @@ function BuyBoxInner({ product: p, site, initialOption }: { product: Product; si
           <p className="mb-1.5 text-sm font-medium text-navy-900">Quantity</p>
           <Stepper value={qty} onChange={setQty} max={99} label={`Quantity of ${option.label}`} />
         </div>
-        <Button ref={btnRef} onClick={(e) => addToCart(e.currentTarget)} disabled={tooMany} className="min-w-[180px] flex-1 overflow-hidden" aria-live="polite">
+        <Button ref={btnRef} onClick={(e) => addToCart(e.currentTarget)} disabled={tooMany} className="min-w-[180px] max-w-full flex-1 overflow-hidden" aria-live="polite">
           <AnimatePresence mode="wait" initial={false}>
             {added ? (
               <m.span key="ok" className="flex items-center gap-2" initial={{ opacity: 0, scale: 0.6 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.2 }}>

@@ -71,7 +71,7 @@ export default async function ProductPage({ params }: { params: Promise<Params> 
       <JsonLd data={breadcrumbJsonLd(crumbs)} />
       <div className="container-x pt-6 pb-12 lg:pt-8">
         <Breadcrumbs items={crumbs} />
-        <div className="mt-6 grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:gap-12">
+        <div className="mt-6 grid grid-cols-[minmax(0,1fr)] gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:gap-12">
           <ProductGallery product={p} />
           <div>
             <ProductHeader product={p} showRating={showReviews && rs.ratingsEnabled} />

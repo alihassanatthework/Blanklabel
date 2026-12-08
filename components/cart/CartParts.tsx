@@ -105,7 +105,7 @@ export function CartLine({ line, compact, stock }: { line: OrderLine & { product
               : "Sold out - remove to continue"}
           </p>
         )}
-        <div className="mt-2.5 flex items-center justify-between gap-3">
+        <div className="mt-2.5 flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
           <Stepper size="sm" value={line.qty} onChange={(v) => setQty(p.id, line.option, v)} label={`Quantity of ${p.shortName}, ${option.label}`} />
           <AnimatedNumber value={linePrice(p, line.qty, line.option)} format={money} className="text-[15px] font-semibold text-navy-900" />
         </div>

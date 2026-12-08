@@ -2,11 +2,12 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { CreditCard, GitCompareArrows, Heart, Phone, Printer, ShoppingCart } from "lucide-react";
+import { CreditCard, GitCompareArrows, Heart, Phone, ShoppingCart } from "lucide-react";
 import { useEffect, useRef } from "react";
 import { useCompare } from "@/lib/store/compare";
 import { Accordion } from "@/components/ui/Accordion";
 import { CategoryIcon } from "@/components/ui/icons";
+import { PrinterLogo } from "@/components/ui/PrinterLogo";
 import { Sheet } from "@/components/ui/Sheet";
 import { categoryHref } from "@/lib/data/categories";
 import { ABOUT_MENU, CONTACT_LINK, NAV_LINKS, PRINTER_MENU } from "@/lib/nav";
@@ -26,11 +27,14 @@ export function MobileNav() {
   }, [pathname, setNavOpen]);
 
   const linkCls = "flex min-h-11 items-center gap-3 rounded-[10px] px-2 text-[15px] font-medium text-ink-900 hover:bg-navy-50";
+  // Top-level links line up with the accordion titles (Shop, About), keeping their hover padding.
+  const topCls = "-mx-2 flex min-h-11 items-center gap-3 rounded-[10px] px-2 text-sm font-semibold text-navy-900 hover:bg-navy-50";
+  const utilCls = `${linkCls} -mx-2`;
 
   return (
     <Sheet open={navOpen} onOpenChange={setNavOpen} title="Menu" className="!w-[85%] max-w-sm">
       <div className="px-5 pb-8">
-        <Link href="/" className={`${linkCls} mt-1`}>
+        <Link href="/" className={`${topCls} mt-1`}>
           Home
         </Link>
         <Accordion
@@ -66,7 +70,7 @@ export function MobileNav() {
                   {PRINTER_MENU.map((p) => (
                     <li key={p.id}>
                       <Link href={`/shop?printer=${p.id}`} className={linkCls}>
-                        <Printer aria-hidden className="size-4 text-navy-700" />
+                        <span className="flex w-12 shrink-0 justify-center"><PrinterLogo id={p.id} height={13} /></span>
                         {p.label}
                       </Link>
                     </li>
@@ -84,7 +88,7 @@ export function MobileNav() {
         <ul>
           {NAV_LINKS.map((l) => (
             <li key={l.href}>
-              <Link href={l.href} className={linkCls}>
+              <Link href={l.href} className={topCls}>
                 {l.label}
               </Link>
             </li>
@@ -111,27 +115,27 @@ export function MobileNav() {
             },
           ]}
         />
-        <Link href={CONTACT_LINK.href} className={linkCls}>
+        <Link href={CONTACT_LINK.href} className={topCls}>
           {CONTACT_LINK.label}
         </Link>
         <div className="mt-4 space-y-1 border-t border-line pt-4">
-          <a href={site.phoneHref} className={linkCls}>
+          <a href={site.phoneHref} className={utilCls}>
             <Phone aria-hidden className="size-4 text-navy-700" />
             {site.phone}
           </a>
-          <Link href="/cart" className={linkCls}>
+          <Link href="/cart" className={utilCls}>
             <ShoppingCart aria-hidden className="size-4 text-navy-700" />
             Cart
           </Link>
-          <Link href="/checkout" className={linkCls}>
+          <Link href="/checkout" className={utilCls}>
             <CreditCard aria-hidden className="size-4 text-navy-700" />
             Checkout
           </Link>
-          <Link href="/wishlist" className={linkCls}>
+          <Link href="/wishlist" className={utilCls}>
             <Heart aria-hidden className="size-4 text-navy-700" />
             Wishlist
           </Link>
-          <Link href="/compare" className={linkCls}>
+          <Link href="/compare" className={utilCls}>
             <GitCompareArrows aria-hidden className="size-4 text-navy-700" />
             Compare{hydrated && compareCount > 0 ? ` (${compareCount})` : ""}
           </Link>

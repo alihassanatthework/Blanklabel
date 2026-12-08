@@ -28,7 +28,7 @@ export default async function PolicyPage({ params, searchParams }: { params: Pro
     <div className="container-x py-8 lg:py-12">
       <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: p.title }]} />
       <h1 className="text-h1 mt-4">{p.title}</h1>
-      <div className="mt-10 grid gap-10 lg:grid-cols-[240px_minmax(0,1fr)]">
+      <div className="mt-10 grid grid-cols-[minmax(0,1fr)] gap-10 lg:grid-cols-[240px_minmax(0,1fr)]">
         <nav aria-label="On this page" className="lg:sticky lg:top-24 lg:self-start">
           <p className="mb-3 text-xs font-semibold tracking-[0.12em] text-ink-600 uppercase">On this page</p>
           <ol className="space-y-1 border-l border-line">

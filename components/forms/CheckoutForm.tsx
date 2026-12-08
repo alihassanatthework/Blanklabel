@@ -218,7 +218,7 @@ export function CheckoutForm() {
 
   return (
     <div className="mt-6">
-      <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_400px]">
+      <div className="grid grid-cols-[minmax(0,1fr)] gap-8 lg:grid-cols-[minmax(0,1fr)_400px]">
         <form noValidate onSubmit={onSubmit} className="space-y-4" aria-label="Checkout">
           {/* Step 1 */}
           <Card className="p-5 sm:p-6">

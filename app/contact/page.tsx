@@ -20,7 +20,7 @@ export default async function ContactPage() {
       <h1 className="text-h1 mt-4">Contact us</h1>
       <p className="mt-3 max-w-2xl text-lg text-ink-600">Questions about an order, a printer or a custom run? Our label experts are a call or email away.</p>
 
-      <div className="mt-10 grid gap-8 lg:grid-cols-[1fr_400px]">
+      <div className="mt-10 grid grid-cols-[minmax(0,1fr)] gap-8 lg:grid-cols-[1fr_400px]">
         <Card className="p-5 sm:p-8">
           <h2 className="text-h3 mb-6">Send a message</h2>
           <ContactForm />

@@ -25,7 +25,7 @@ export function CartPageView() {
     );
 
   return (
-    <div className="mt-8 grid gap-8 lg:grid-cols-[minmax(0,1fr)_380px]">
+    <div className="mt-8 grid grid-cols-[minmax(0,1fr)] gap-8 lg:grid-cols-[minmax(0,1fr)_380px]">
       <Card className="px-5 sm:px-6">
         <FreeShippingNote className="mt-5" />
         <ul className="divide-y divide-line">

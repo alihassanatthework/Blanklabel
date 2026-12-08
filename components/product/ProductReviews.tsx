@@ -41,7 +41,7 @@ export function ProductReviews({ reviews, ratings }: { reviews: PublicReview[]; 
   return (
     <section id="reviews" aria-labelledby="reviews-title" className="scroll-mt-24">
       <h2 id="reviews-title" className="text-h2 mb-6">Customer reviews</h2>
-      <div className="grid gap-8 lg:grid-cols-[280px_minmax(0,1fr)]">
+      <div className="grid grid-cols-[minmax(0,1fr)] gap-8 lg:grid-cols-[280px_minmax(0,1fr)]">
         <div className="border-line h-fit rounded-[16px] border bg-white p-5">
           {n ? (
             <>

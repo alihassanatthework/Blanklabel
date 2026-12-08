@@ -84,7 +84,7 @@ function ListingView({
   const active = activeFilterCount(filter);
 
   return (
-    <div className="grid gap-8 lg:grid-cols-[280px_minmax(0,1fr)]">
+    <div className="grid grid-cols-[minmax(0,1fr)] gap-8 lg:grid-cols-[280px_minmax(0,1fr)]">
       <aside aria-label="Filters" className="hidden lg:block">
         <div className="sticky top-[100px] max-h-[calc(100dvh-116px)] overflow-y-auto rounded-[16px] border border-line bg-white px-4 py-2 shadow-sm">
           <div className="flex items-center justify-between border-b border-line py-3">
@@ -104,21 +104,23 @@ function ListingView({
           <p className="text-[15px] text-ink-600" aria-live="polite">
             <strong className="text-navy-900">{result.total}</strong> product{result.total === 1 ? "" : "s"}
           </p>
-          <div className="flex items-center gap-2">
-            <Button variant="secondary" size="sm" className="lg:hidden" onClick={() => setSheetOpen(true)}>
+          <div className="flex min-w-0 items-center gap-2">
+            <Button variant="secondary" size="sm" className="shrink-0 lg:hidden" onClick={() => setSheetOpen(true)}>
               <SlidersHorizontal aria-hidden className="size-4" />
               Filters{active > 0 && ` (${active})`}
             </Button>
             <label htmlFor="sort" className="sr-only">
               Sort by
             </label>
-            <SelectControl
-              id="sort"
-              value={filter.sort ?? "best"}
-              onChange={(e) => change({ ...filter, sort: e.target.value as SortKey })}
-              options={SORT_OPTIONS}
-              className="h-10 w-[210px] text-sm"
-            />
+            <div className="w-[168px] min-w-0 shrink sm:w-[210px]">
+              <SelectControl
+                id="sort"
+                value={filter.sort ?? "best"}
+                onChange={(e) => change({ ...filter, sort: e.target.value as SortKey })}
+                options={SORT_OPTIONS}
+                className="h-10 w-full min-w-0 text-sm"
+              />
+            </div>
             <div className="hidden rounded-[10px] border border-line bg-white p-0.5 sm:flex" role="group" aria-label="Layout">
               {(["grid", "list"] as const).map((v) => (
                 <button

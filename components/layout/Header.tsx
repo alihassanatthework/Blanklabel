@@ -187,7 +187,7 @@ export function Header() {
           scrolled ? "h-[72px] border-transparent shadow-md" : "h-[92px] border-line",
         )}
       >
-        <div className="container-x flex h-full items-center gap-4">
+        <div className="container-x flex h-full items-center gap-2 sm:gap-4">
           <Link
             href="/"
             aria-label="BlankLabels home"
