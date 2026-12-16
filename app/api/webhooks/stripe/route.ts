@@ -2,8 +2,9 @@ import { NextResponse } from "next/server";
 import type Stripe from "stripe";
 import { getDb } from "@/lib/server/db";
 import { sendStaffNotice } from "@/lib/server/email";
+import { noteOnPaymentRef, recordStripeRefund } from "@/lib/server/order-admin";
 import { cancelOrder, markOrderPaid } from "@/lib/server/orders";
-import { stripe, stripeEnabled } from "@/lib/server/payments";
+import { stripe, stripeEnabled, stripeRefundSummary } from "@/lib/server/payments";
 
 export const runtime = "nodejs";
 
@@ -41,9 +42,23 @@ export async function POST(req: Request) {
     } else if (event.type === "payment_intent.canceled") {
       const pi = event.data.object as Stripe.PaymentIntent;
       if (pi.metadata?.orderId) await cancelOrder(pi.metadata.orderId, "Payment canceled");
-    } else if (event.type === "charge.dispute.created") {
+    } else if (event.type === "charge.refunded") {
+      // A refund made in the Stripe dashboard (admin refunds are already saved by the store).
+      const ch = event.data.object as Stripe.Charge;
+      const pi = typeof ch.payment_intent === "string" ? ch.payment_intent : ch.payment_intent?.id;
+      if (pi) {
+        const s = await stripeRefundSummary(pi);
+        const r = await recordStripeRefund(pi, s.totalCents, s.recentAdmin);
+        if (r === "recorded") await sendStaffNotice("Refund made in Stripe", `A refund on payment ${pi} was made in the Stripe dashboard and is now recorded on the order. Items were not restocked automatically.`);
+      }
+    } else if (event.type === "charge.dispute.created" || event.type === "charge.dispute.closed") {
       const d = event.data.object as Stripe.Dispute;
-      await sendStaffNotice("Stripe dispute opened", `Dispute ${d.id} for charge ${d.charge}, amount ${d.amount / 100} ${d.currency}. Reason: ${d.reason}. Respond in the Stripe dashboard.`);
+      const closed = event.type === "charge.dispute.closed";
+      const pi = typeof d.payment_intent === "string" ? d.payment_intent : d.payment_intent?.id;
+      const note = closed ? `Dispute ${d.id} closed: ${d.status === "won" ? "won" : d.status === "lost" ? "lost" : d.status}.` : `Dispute ${d.id} opened (${d.reason}).`;
+      const order = pi ? await noteOnPaymentRef(pi, note) : null;
+      await sendStaffNotice(closed ? `Stripe dispute ${d.status}` : "Stripe dispute opened",
+        `${note} Amount ${(d.amount / 100).toFixed(2)} ${d.currency.toUpperCase()}${order ? `, order ${order}` : ""}. ${closed ? "" : "Respond in the Stripe dashboard before the deadline."}`);
     }
   } catch (e) {
     // Processing failed: forget the event id so Stripe's retry is processed again.

@@ -7,7 +7,8 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "test:stock": "tsx --conditions=react-server scripts/test-oversell.mts"
+    "test:stock": "tsx --conditions=react-server scripts/test-oversell.mts",
+    "test:stripe": "tsx --conditions=react-server scripts/test-stripe-refunds.mts"
   },
   "dependencies": {
     "@electric-sql/pglite": "^0.6.1",

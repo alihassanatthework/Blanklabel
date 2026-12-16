@@ -42,8 +42,20 @@ export async function cancelPayment(provider: string | null, ref: string | null)
 
 export async function refundPayment(order: { id: string; paymentProvider: string | null; paymentRef: string | null }, amountCents: number, key: string) {
   if (order.paymentProvider === "stripe" && order.paymentRef) {
-    const r = await stripe().refunds.create({ payment_intent: order.paymentRef, amount: amountCents }, { idempotencyKey: key });
+    // Tagged so the webhook can tell a refund made here from one made in the Stripe dashboard.
+    const r = await stripe().refunds.create({ payment_intent: order.paymentRef, amount: amountCents, metadata: { source: "admin" } }, { idempotencyKey: key });
     return r.id;
   }
   return `mock_refund_${key}`;
+}
+
+/** Everything Stripe has refunded on a payment, and whether a refund from our own admin was created in the last 90 seconds. */
+export async function stripeRefundSummary(paymentIntentId: string): Promise<{ totalCents: number; recentAdmin: boolean }> {
+  const list = await stripe().refunds.list({ payment_intent: paymentIntentId, limit: 100 });
+  const live = list.data.filter((r) => r.status === "succeeded" || r.status === "pending");
+  const since = Date.now() / 1000 - 90;
+  return {
+    totalCents: live.reduce((n, r) => n + r.amount, 0),
+    recentAdmin: live.some((r) => r.metadata?.source === "admin" && r.created > since),
+  };
 }

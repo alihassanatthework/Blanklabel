@@ -109,6 +109,47 @@ export async function refundAdvanced(number: string, r: RefundInput): Promise<st
   return null;
 }
 
+/**
+ * A refund made in the Stripe dashboard: record it the way an admin refund is recorded, so reports, the order
+ * and the customer email stay right. `stripeTotalCents` is everything Stripe has refunded on the payment, so
+ * running this twice (or after an admin refund) changes nothing. Stock is not touched; staff restock by hand.
+ */
+export async function recordStripeRefund(paymentRef: string, stripeTotalCents: number, adminRefundMayBeSaving: boolean): Promise<"recorded" | "none" | "unknown"> {
+  const db = await getDb();
+  const row = (await db.query<{ number: string }>("select number from orders where payment_ref = $1", [paymentRef])).rows[0];
+  if (!row) return "unknown";
+  let amount = 0;
+  await db.tx(async (t) => {
+    const o = (await t.query<{ id: string; total_cents: number; refunded_cents: number; payment_status: string }>("select id, total_cents, refunded_cents, payment_status from orders where number = $1 for update", [row.number])).rows[0];
+    if (o.payment_status !== "paid" && o.payment_status !== "partially_refunded") return;
+    const total = Math.min(stripeTotalCents, o.total_cents);
+    amount = total - o.refunded_cents;
+    if (amount <= 0) { amount = 0; return; }
+    // A refund from our own admin is created at Stripe first and saved here a moment later: wait for it.
+    if (adminRefundMayBeSaving) throw new Error("admin refund is still being saved; retry later");
+    const full = total >= o.total_cents;
+    const credit = (await t.query<{ n: number }>("select nextval('credit_seq')::int as n")).rows[0].n;
+    await t.query("insert into refunds(order_id, amount_cents, reason, lines, restock, method, credit_no, by_user) values($1,$2,$3,'[]'::jsonb,false,'gateway',$4,null)", [o.id, amount, "Refunded in the Stripe dashboard", credit]);
+    await t.query(`update orders set refunded_cents = $2, payment_status = $3, status = case when $4 then 'refunded' else status end, timeline = timeline || $5::jsonb where id = $1`,
+      [o.id, total, full ? "refunded" : "partially_refunded", full, JSON.stringify([{ at: new Date().toISOString(), event: `Refunded $${(amount / 100).toFixed(2)} in the Stripe dashboard`, by: "Stripe" }])]);
+    await t.query("insert into order_notes(order_id, note, system, author) values($1,$2,true,'Stripe')", [o.id, `Refunded $${(amount / 100).toFixed(2)} in the Stripe dashboard. Items were not restocked automatically.`]);
+  });
+  if (!amount) return "none";
+  await notifyOrder("refunded", (await getOrder(db, row.number))!, { note: "" });
+  await dispatch("order.refunded", { number: row.number, amount_cents: amount, reason: "Refunded in the Stripe dashboard" });
+  return "recorded";
+}
+
+/** A line in the order's timeline and notes, found by Stripe payment id (used for disputes). */
+export async function noteOnPaymentRef(paymentRef: string, text: string): Promise<string | null> {
+  const db = await getDb();
+  const row = (await db.query<{ id: string; number: string }>("select id, number from orders where payment_ref = $1", [paymentRef])).rows[0];
+  if (!row) return null;
+  await db.query("update orders set timeline = timeline || $2::jsonb where id = $1", [row.id, JSON.stringify([{ at: new Date().toISOString(), event: text, by: "Stripe" }])]);
+  await db.query("insert into order_notes(order_id, note, system, author) values($1,$2,true,'Stripe')", [row.id, text]);
+  return row.number;
+}
+
 export async function ensureInvoiceNo(orderId: string): Promise<number> {
   const db = await getDb();
   const { rows } = await db.query<{ invoice_no: number }>("update orders set invoice_no = coalesce(invoice_no, nextval('invoice_seq')) where id = $1 returning invoice_no", [orderId]);
