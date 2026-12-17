@@ -1,17 +1,17 @@
 "use client";
 
 import Link from "next/link";
-import { GitCompareArrows, Heart, ShoppingCart, X } from "lucide-react";
+import { GitCompareArrows, Heart, X } from "lucide-react";
 import { useCatalog } from "@/components/layout/CatalogProvider";
 import { ProductCard } from "@/components/product/ProductCard";
+import { QuickAddButton } from "@/components/product/QuickAddButton";
 import { ProductVisual, visualProps } from "@/components/product/ProductVisual";
 import { Button, ButtonLink } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import { MATERIAL_LABEL, PRINTER_LABEL } from "@/lib/filters";
 import { fromPerLabel } from "@/lib/pricing";
 import { COMPARE_MAX, useCompare } from "@/lib/store/compare";
-import { useCart } from "@/lib/store/cart";
-import { useHydrated, useUi } from "@/lib/store/ui";
+import { useHydrated } from "@/lib/store/ui";
 import { useWishlist } from "@/lib/store/wishlist";
 import { formatSize, perLabelMoney, labelsPer } from "@/lib/utils";
 import type { Product } from "@/types";
@@ -51,8 +51,6 @@ export function CompareView() {
   const hydrated = useHydrated();
   const { ids, remove, clear } = useCompare();
   const { byId } = useCatalog();
-  const add = useCart((s) => s.add);
-  const setCartOpen = useUi((s) => s.setCartOpen);
   if (!hydrated) return <div className="mt-8 h-64 animate-pulse rounded-[16px] bg-white" aria-hidden />;
   const items = ids.map(byId).filter((p): p is Product => !!p);
   if (!items.length)
@@ -101,16 +99,7 @@ export function CompareView() {
                     <Link href={`/product/${p.slug}`} className="mt-3 block text-[15px] leading-snug font-semibold text-navy-900 hover:underline">
                       {p.name}
                     </Link>
-                    <Button
-                      size="sm"
-                      className="mt-3 w-full"
-                      onClick={() => {
-                        add(p.id, 1, p.tiers[0].minQty);
-                        setCartOpen(true);
-                      }}
-                    >
-                      <ShoppingCart aria-hidden className="size-4" /> Add
-                    </Button>
+                    <QuickAddButton product={p} className="mt-3 w-full" />
                   </div>
                 </th>
               ))}

@@ -1,22 +1,21 @@
 "use client";
 
 import Link from "next/link";
-import { GitCompareArrows, Heart, ShoppingCart } from "lucide-react";
+import { GitCompareArrows, Heart } from "lucide-react";
 import { Badge } from "@/components/ui/Badge";
-import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import { Stars } from "@/components/ui/misc";
 import { MATERIAL_LABEL } from "@/lib/filters";
 import { fromPerLabel } from "@/lib/pricing";
 import { toggleCompare, toggleWishlist } from "@/lib/store/actions";
-import { useCart } from "@/lib/store/cart";
 import { useCompare } from "@/lib/store/compare";
-import { useHydrated, useUi } from "@/lib/store/ui";
+import { useHydrated } from "@/lib/store/ui";
 import { useWishlist } from "@/lib/store/wishlist";
 import { cn, mediaSize, formatInt, formatSize, perLabelMoney, labelsPer } from "@/lib/utils";
 import type { Product } from "@/types";
 import { CompatibilityChips } from "./CompatibilityChips";
 import { ProductVisual, visualProps } from "./ProductVisual";
+import { QuickAddButton } from "./QuickAddButton";
 
 export function ProductCard({
   product: p,
@@ -30,15 +29,8 @@ export function ProductCard({
   const hydrated = useHydrated();
   const saved = useWishlist((s) => s.ids.includes(p.id));
   const comparing = useCompare((s) => s.ids.includes(p.id));
-  const add = useCart((s) => s.add);
-  const setCartOpen = useUi((s) => s.setCartOpen);
   const list = variant === "list";
   const compact = variant === "compact";
-
-  const addToCart = () => {
-    add(p.id, 1, p.tiers[0].minQty);
-    setCartOpen(true);
-  };
 
   return (
     <Card
@@ -118,10 +110,7 @@ export function ProductCard({
               {labelsPer(p)}
             </p>
           </div>
-          <Button size="sm" onClick={addToCart} className="relative z-10 shrink-0" aria-label={`Add ${p.shortName} to cart`}>
-            <ShoppingCart aria-hidden className="size-4" />
-            <span className={compact ? "sr-only sm:not-sr-only" : ""}>Add</span>
-          </Button>
+          <QuickAddButton product={p} hideTextOnPhone={compact} className="relative z-10 shrink-0" />
         </div>
       </div>
     </Card>
