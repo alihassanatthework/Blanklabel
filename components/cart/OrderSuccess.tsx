@@ -57,12 +57,15 @@ export function OrderSuccess() {
   }, [number, token, redirectStatus]);
 
   const paid = order && order.paymentStatus !== "pending" && order.paymentStatus !== "failed";
+  // Stripe sends the customer back with redirect_status=succeeded (or processing) once the card is accepted. The order only turns
+  // "paid" later, when the webhook arrives, so don't wait for that to empty the cart: the customer has already ordered.
+  const accepted = !!order && (redirectStatus === "succeeded" || redirectStatus === "processing");
   useEffect(() => {
-    if (paid && !cleared.current) {
+    if ((paid || accepted) && !cleared.current) {
       cleared.current = true;
       clear();
     }
-  }, [paid, clear]);
+  }, [paid, accepted, clear]);
 
   if (missing)
     return (
